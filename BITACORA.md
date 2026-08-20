@@ -11,9 +11,7 @@ Se instala WSL con mediano exito y se instala JAVA
 Se agregan las carpetas y archivos principales del proyecto
 
 
-###
-
-Avance del proyecto 19 / 08 / 2026
+### Avance del proyecto 19 / 08 / 2026
 
 Dominio: Estacionamiento
 
