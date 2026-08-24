@@ -6,6 +6,23 @@
 
 Se instala WSL con mediano exito y se instala JAVA
 
+
+| PID | PPID | STAT | Qué creo que es y por qué está en ese estado |
+|:---:|:----:|:----:|----------------------------------------------|
+| 250 | 1 | Ss | Es una instancia secundaria de init. Está en estado durmiente (`S`) porque esta espenado iniciar algo|
+| 251 | 250 | S | Es la shell de bash del usuario. y esta durmiendo (`S`) esperando la entrada del usuario (teclado/comandos en la terminal). |
+| 4 | 1 | Sl | Es el servicio de sistema de archivos `plan9`. Está durmiente (`S`) esperando alguna peticion y corre en varios hilos |
+
+#### Preguntas sobre la raíz del árbol:
+
+**1. ¿El proceso con PID 1, quién es y qué PPID tiene? (Explica qué significa el número en su columna PPID):**
+El proceso con PID 1 es `/init`. Su **PPID es 0**, lo cual significa que no tiene un proceso padre en el espacio de usuario; el número `0` representa directamente al núcleo o kernel del sistema operativo.
+
+**2. ¿Por qué ese proceso es el único que no pudo ser creado por otro proceso?**
+Durante la cadena de arranque, el hardware ejecuta el gestor de arranque, el cual carga e inicializa el kernel en la memoria RAM. Al finalizar su propia configuración, el kernel monta el sistema de archivos raíz y crea manualmente el proceso con PID 1 en espacio de usuario. Al no existir ningún otro proceso previo en ejecución, no pudo ser creado mediante una llamada `fork()` estándar de otro proceso.
+
+
+
 ### Avance del proyecto
 
 Se agregan las carpetas y archivos principales del proyecto
@@ -37,3 +54,6 @@ el unico que puede hacer esto es la interfaz que recibe las solicitudes, valida 
 |U4    |Se comunica con impresoras de boletos y Plumas de acceso | Los conductores no tienen acceso a los boletos y las plumas nunca se abren|
 |U5    |Guarda en disco el registro permanente de vehiculos y boletos vendidos|Si el sistema se apaga se pierde el registro de lo que se encuentra dentro y el dinero generadoe n ese dia|
 |U6    |Escucha y procesa los pagos de redes remotas como apps en los celulares de los clientes|Quedan incomunicadas las cajas de cobro y los accesos ya pagados no se pueden acceder|
+
+
+

@@ -1,0 +1,6 @@
+UID        PID  PPID  C STIME TTY          TIME CMD
+root         1     0  0 16:25 ?        00:00:00 /init
+root         4     1  0 16:25 ?        00:00:00 plan9 --control-socket 6 --log-level 4 --server-fd 7 --pipe-fd 9 --socket-path /mnt/c/Windows/System32/Ubuntu/distro/fsserver --log-truncate
+root       250     1  0 16:30 tty1     00:00:00 /init
+arso       251   250  0 16:30 tty1     00:00:00 -bash
+arso       314   251  0 16:33 tty1     00:00:00 ps -ef
