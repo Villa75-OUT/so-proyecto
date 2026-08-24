@@ -13,6 +13,36 @@ Se instala WSL con mediano exito y se instala JAVA
 | 251 | 250 | S | Es la shell de bash del usuario. y esta durmiendo (`S`) esperando la entrada del usuario (teclado/comandos en la terminal). |
 | 4 | 1 | Sl | Es el servicio de sistema de archivos `plan9`. Está durmiente (`S`) esperando alguna peticion y corre en varios hilos |
 
+### Datos del Proceso (`ps`)
+
+  PID  PPID STAT %CPU %MEM      ELAPSED CMD
+ 1801  1274 Sl    1.0  0.5        00:27 java ServidorPedidos
+
+ 1. Identificadores del Proceso (PID, PPID y Proceso Padre)
+PID : 1801
+
+Identificador único asignado por el kernel al proceso ServidorPedidos.
+
+PPID: 1274
+
+Identificador del proceso creador/padre.
+
+Quién es el padre:
+
+Corresponde al shell interactivo (por ejemplo, bash o zsh) o la sesión de terminal desde la cual se ejecutó la orden java ServidorPedidos.
+
+2. Estado del Proceso (STAT: Sl)
+El proceso se encuentra en estado Sl:
+
+S (Interruptible Sleep / Reposo interrumpible):
+El proceso se encuentra en espera de un temporizador o evento externo. Está en este estado debido a la instrucción Thread.sleep(5000), la cual suspende el hilo y cede voluntariamente la CPU al planificador del sistema operativo (evitando mantenerse en estado R / Running mediante espera activa).
+
+l (Multi-threaded):
+Indica que el proceso cuenta con múltiples hilos creados y gestionados por la Máquina Virtual de Java
+
+3. Uso de CPU (%CPU: 1.0%)
+Uso reportado: 1.0%
+
 #### Preguntas sobre la raíz del árbol:
 
 **1. ¿El proceso con PID 1, quién es y qué PPID tiene? (Explica qué significa el número en su columna PPID):**
