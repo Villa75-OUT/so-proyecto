@@ -51,7 +51,14 @@ El proceso con PID 1 es `/init`. Su **PPID es 0**, lo cual significa que no tien
 **2. ¿Por qué ese proceso es el único que no pudo ser creado por otro proceso?**
 Durante la cadena de arranque, el hardware ejecuta el gestor de arranque, el cual carga e inicializa el kernel en la memoria RAM. Al finalizar su propia configuración, el kernel monta el sistema de archivos raíz y crea manualmente el proceso con PID 1 en espacio de usuario. Al no existir ningún otro proceso previo en ejecución, no pudo ser creado mediante una llamada `fork()` estándar de otro proceso.
 
-
+| Campo | Qué es | Valor |
+| :--- | :--- | :--- |
+| **Name** | El nombre del ejecutable. Ojo: no dice `ServidorPedidos` | `java` |
+| **State** | El mismo estado que viste en `ps`, pero con su nombre completo | `S (sleeping)` |
+| **Pid / PPid** | Los que ya conoces | `118` / `30` |
+| **Threads** | Cuántos hilos tiene. Te va a sorprender el número | `18` |
+| **VmSize** | Memoria virtual que pidió | `4857256 kB` |
+| **VmRSS** | Memoria física que de verdad está ocupando | `40308 kB` |
 
 ### Avance del proyecto
 
@@ -84,6 +91,3 @@ el unico que puede hacer esto es la interfaz que recibe las solicitudes, valida 
 |U4    |Se comunica con impresoras de boletos y Plumas de acceso | Los conductores no tienen acceso a los boletos y las plumas nunca se abren|
 |U5    |Guarda en disco el registro permanente de vehiculos y boletos vendidos|Si el sistema se apaga se pierde el registro de lo que se encuentra dentro y el dinero generadoe n ese dia|
 |U6    |Escucha y procesa los pagos de redes remotas como apps en los celulares de los clientes|Quedan incomunicadas las cajas de cobro y los accesos ya pagados no se pueden acceder|
-
-
-
