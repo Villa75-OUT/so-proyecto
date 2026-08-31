@@ -60,6 +60,20 @@ Durante la cadena de arranque, el hardware ejecuta el gestor de arranque, el cua
 | **VmSize** | Memoria virtual que pidió | `4857256 kB` |
 | **VmRSS** | Memoria física que de verdad está ocupando | `40308 kB` |
 
+### Semana 3 
+
+**¿Qué es el cambio de contexto y por qué el descriptor de proceso tiene que guardar los registros del CPU?**
+
+El cambio de contexto es el momento en que el SO le quita el CPU a un proceso para dárselo a otro. Como el CPU solo puede ejecutar una instrucción a la vez, el SO reparte el tiempo entre todos los procesos activos, deteniéndolos y reanudándolos y asi parece que todos andan funcionando "al mismo tiempo".
+
+El problema es que un proceso no se detiene en un punto limpio: se detiene a media instrucción, con valores específicos en cada registro del CPU. Si el SO no guardara exactamente ese estado antes de quitarle el CPU, al reanudarlo más tarde el proceso no sabría en qué paso iba ni con qué datos estaba trabajando: sería como cerrar un libro sin marcar la página. Por eso el descriptor guarda una copia exacta de los registros: para poder restaurarlos y que el proceso continúe como si nunca lo hubieran interrumpido.
+
+ Pregunta | Qué respondería mi servidor |
+|---|---|
+| ¿Qué PID crees que tienes? | PID 1. Dentro de su namespace de PID no ve el resto de los procesos del host; el kernel le da una numeración propia que empieza desde 1, aunque afuera tenga otro PID real. |
+| ¿Cuántos procesos hay en la máquina? | Solo se ve a sí mismo. Un `ps -ef` dentro del contenedor mostraría uno o muy pocos procesos, no los cientos que sí existen en el host. |
+| ¿Qué pasa si pide 400 MB de memoria? | El cgroup se lo niega: como el límite es 256 MB, al intentar reservar más el kernel falla la asignación o lo mata, sin importar cuánta RAM libre tenga la máquina real. |
+
 ### Avance del proyecto
 
 Se agregan las carpetas y archivos principales del proyecto
