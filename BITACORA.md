@@ -60,6 +60,7 @@ Durante la cadena de arranque, el hardware ejecuta el gestor de arranque, el cua
 | **VmSize** | Memoria virtual que pidió | `4857256 kB` |
 | **VmRSS** | Memoria física que de verdad está ocupando | `40308 kB` |
 
+
 ### Semana 3 
 
 **¿Qué es el cambio de contexto y por qué el descriptor de proceso tiene que guardar los registros del CPU?**
@@ -73,6 +74,19 @@ El problema es que un proceso no se detiene en un punto limpio: se detiene a med
 | ¿Qué PID crees que tienes? | PID 1. Dentro de su namespace de PID no ve el resto de los procesos del host; el kernel le da una numeración propia que empieza desde 1, aunque afuera tenga otro PID real. |
 | ¿Cuántos procesos hay en la máquina? | Solo se ve a sí mismo. Un `ps -ef` dentro del contenedor mostraría uno o muy pocos procesos, no los cientos que sí existen en el host. |
 | ¿Qué pasa si pide 400 MB de memoria? | El cgroup se lo niega: como el límite es 256 MB, al intentar reservar más el kernel falla la asignación o lo mata, sin importar cuánta RAM libre tenga la máquina real. |
+
+
+**El PID del padre y del hijo, y cómo se ve la relación entre los dos en tu evidencia**
+
+En mi ejecución, el servidor (`ServidorPedidos`) arrancó con PID 1349, y al lanzar al hijo con `pb.start()`, el proceso `GeneradorPedidos` recibió el PID 1368. La relación padre-hijo se ve reflejada en el log del propio programa ("Lance un hijo con PID 1368" / "Yo soy el PID 1349, así que soy su padre"), y también quedaría reflejada en la columna PPID de `ps -ef`: el proceso 1368 debería mostrar 1349 como su PPID, confirmando que el kernel lo registró como hijo directo de mi servidor y no como un proceso independiente.
+
+**Qué pasaría si quitara el `waitFor()`**
+
+Si elimino `hijo.waitFor()`, el proceso padre ya no se detiene a esperar a que el hijo termine: sigue ejecutando el resto del código (el `while(true)` con los `Thread.sleep(5000)`) de inmediato, en paralelo con el hijo. Los dos procesos correrían de forma concurrente e independiente, sin que el padre tenga forma de saber cuándo ni con qué código de salida terminó el hijo. Esto también abre la puerta a que, si el padre termina antes de tiempo, el hijo podría quedar "huérfano" (reasignado a PID 1 / init) o, si termina y nadie llama a `wait()` sobre él, podría quedar como proceso zombi hasta que el padre finalmente lo consulte o termine.
+
+**Por qué el hijo no puede modificar una variable de mi servidor**
+
+Cada proceso tiene su propio espacio de direcciones: el SO le da a cada uno un mapa de memoria separado (pila, montón, datos, código) que empieza "en cero" desde su propia perspectiva, y garantiza que ningún proceso pueda leer ni escribir en el mapa de otro. Como `GeneradorPedidos` y `ServidorPedidos` son dos procesos distintos, el hijo no tiene ninguna referencia ni acceso a las variables que viven en la memoria del padre.
 
 ### Avance del proyecto
 
