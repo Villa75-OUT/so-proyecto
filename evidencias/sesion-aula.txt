@@ -431,4 +431,364 @@ Need to get 486 kB/627 kB of archives.
 After this operation, 20.5 kB disk space will be freed.
 Do you want to continue? [Y/n] y
 [33m25% [Working][0m[33m25% [Waiting for headers][0m                         Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 curl amd64 7.81.0-1ubuntu1.27 [194 kB]
-[33m25% [1 curl 3804 B/194 kB 2%][0m[33m30% [1 curl 41.6 kB/194 kB 21%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m                                                                                                                                                                       31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31
+[33m25% [1 curl 3804 B/194 kB 2%][0m[33m30% [1 curl 41.6 kB/194 kB 21%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m31% [1 curl 46.2 kB/194 kB 24%]                                                                                                                           30.2 kB/s 14s[0m[33m                                                                                                                                                                       31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31% [1 curl 46.2 kB/194 kB 24%][0m[33m31Script iniciado en 2026-09-10 12:31:30-06:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="160" LINES="37"]
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7mps -ef | wc -l[27mps -ef | wc -l
+[?2004l]133;C\]666;vte.shell.preexec!\316
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7mdocker run --rm -it eclipse-temurin:21-jdk bash[27mdocker run --rm -it eclipse-temurin:21-jdk bash
+[?2004l]133;C\]666;vte.shell.preexec!\Unable to find image 'eclipse-temurin:21-jdk' locally
+docker: Error response from daemon: failed to resolve reference "docker.io/library/eclipse-temurin:21-jdk": failed to do request: Head "https://registry-1.docker.io/v2/library/eclipse-temurin/manifests/21-jdk": dial tcp: lookup registry-1.docker.io on 127.0.0.53:53: server misbehaving
+
+Run 'docker run --help' for more information
+]666;vte.shell.postexec=125\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7msudo systemctl restart systemd-resolved[27msudo systemctl restart systemd-resolved
+[?2004l]133;C\]666;vte.shell.preexec!\[sudo: authenticate] Contraseña: ********        ********        
+[0;1;38:5:185mWarning: The unit file, source configuration file or drop-ins of systemd-resolved.service changed on disk. Run 'systemctl daemon-reload' to reload units.[0m
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7msudo nano /etc/docker/daemon.json[27msudo nano /etc/docker/daemon.json
+[?2004l]133;C\]666;vte.shell.preexec!\[?2004h[?1049h[22;0;0t[1;37r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[35;72H(B[0;7m[ Archivo nuevo ](B[m[H(B[0;7m  GNU nano 8.7.1                                                        /etc/docker/daemon.json                                                                 [1;159H(B[m[36d(B[0;7m^G(B[m Ayuda[36;17H(B[0;7m^O(B[m Guardar[33G(B[0;7m^F(B[m Buscar[49G(B[0;7m^K(B[m Cortar[65G(B[0;7m^T(B[m Ejecutar     (B[0;7m^C(B[m Ubicación    (B[0;7mM-U(B[m Deshacer    (B[0;7mM-A(B[m Poner marca (B[0;7mM-](B[m A llave     (B[0;7mM-B(B[m Anterior[37d(B[0;7m^X(B[m Salir[37;17H(B[0;7m^R(B[m Leer fich.   (B[0;7m^\(B[m Reemplazar   (B[0;7m^U(B[m Pegar[37;65H(B[0;7m^J(B[m Justificar   (B[0;7m^/(B[m Ir a línea   (B[0;7mM-E(B[m Rehacer     (B[0;7mM-6(B[m Copiar[129G(B[0;7m^B(B[m Buscar atrás (B[0;7mM-F(B[m Siguiente[2d[?12l[?25h[?25l[1;97H(B[0;7m*[35d(B[m[K[1;159H[2d(B[0;1m[31m{[3;3H[34m"dns"[31m:[35m [34m[[35m"8.8.8.8"[31m,[35m "1.1.1.1"[34m][4d[31m}[39m(B[m[?12l[?25h[?25l[36;17H          [33G(B[0;7mM-D(B[m Formato DOS          [65G(B[0;7mM-A(B[m Añadir[18X[36;99H(B[0;7mB(B[m Respaldar fichero           (B[0;7m^T(B[m Navegar[K[37;2H(B[0;7mC(B[m Cancelar[21X[37;33H(B[0;7mM-M(B[m Formato Mac         [37;65H(B[0;7mM-P(B[m Anteponer[19X[37;97H(B[0;7m^Q(B[m Descartar búfer[K[36;139H[A(B[0;7mEscribir al fichero: /etc/docker/daemon.json                                                                                                                    [35;45H(B[m[?12l[?25h[?25l[35;71H[1K (B[0;7m[ Escribiendo... ](B[m[K[1;97H(B[0;7m [159G(B[m[35;70H(B[0;7m[ 3 líneas escritas ](B[m[36;17H(B[0;7m^O(B[m Guardar[33G(B[0;7m^F(B[m Buscar       (B[0;7m^K(B[m Cortar[65G(B[0;7m^T(B[m Ejecutar     (B[0;7m^C(B[m Ubicación[99G(B[0;7mU(B[m Deshacer    (B[0;7mM-A(B[m Poner marca (B[0;7mM-](B[m A llave     (B[0;7mM-B(B[m Anterior[37;2H(B[0;7mX(B[m Salir        (B[0;7m^R(B[m Leer fich.   (B[0;7m^\(B[m Reemplazar   (B[0;7m^U(B[m Pegar[37;65H(B[0;7m^J(B[m Justificar   (B[0;7m^/(B[m Ir a línea   (B[0;7mM-E(B[m Rehacer     (B[0;7mM-6(B[m Copiar[129G(B[0;7m^B(B[m Buscar atrás (B[0;7mM-F(B[m Siguiente[?12l[?25h[4;2H[?25l[35d[J[37d[?12l[?25h[37;1H[?1049l[23;0;0t[?1l>[?2004l]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7msudo systemctl restart docker[27msudo systemctl restart docker
+[?2004l]133;C\]666;vte.shell.preexec!\[0;1;38:5:185mWarning: The unit file, source configuration file or drop-ins of docker.service changed on disk. Run 'systemctl daemon-reload' to reload units.[0m
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7mping google.com[27mping google.com
+[?2004l]133;C\]666;vte.shell.preexec!\PING google.com (172.217.72.113) 56(84) bytes of data.
+64 bytes from lcdfwna-in-f113.1e100.net (172.217.72.113): icmp_seq=1 ttl=104 time=38.9 ms
+64 bytes from lcdfwna-in-f113.1e100.net (172.217.72.113): icmp_seq=2 ttl=104 time=39.4 ms
+64 bytes from lcdfwna-in-f113.1e100.net (172.217.72.113): icmp_seq=3 ttl=104 time=41.3 ms
+64 bytes from lcdfwna-in-f113.1e100.net (172.217.72.113): icmp_seq=4 ttl=104 time=56.1 ms
+64 bytes from lcdfwna-in-f113.1e100.net (172.217.72.113): icmp_seq=5 ttl=104 time=89.9 ms
+64 bytes from lcdfwna-in-f113.1e100.net (172.217.72.113): icmp_seq=6 ttl=104 time=630 ms
+^C
+--- google.com ping statistics ---
+6 packets transmitted, 6 received, 0% packet loss, time 5007ms
+rtt min/avg/max/mdev = 38.912/149.228/629.796/215.647 ms
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ ping google.comsudo systemctl restart dockernano /etc/docker/daemon.jsonsystemctl restart systemd-resolveddocker run --rm -it eclipse-temurin:21-jdk bash
+[?2004l]133;C\]666;vte.shell.preexec!\Unable to find image 'eclipse-temurin:21-jdk' locally
+21-jdk: Pulling from library/eclipse-temurin
+Digest: sha256:1f79c73404fb0cccf9a3459eda22892f368d994b1028d6fb1ae871c1f49749a6
+Status: Downloaded newer image for eclipse-temurin:21-jdk
+[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# ps -ef
+[?2004lUID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 18:38 pts/0    00:00:00 bash
+root           8       1  0 18:38 pts/0    00:00:00 ps -ef
+[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# whoaim
+[?2004lbash: whoaim: command not found
+[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# whoim
+[?2004lbash: whoim: command not found
+[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# whoami
+[?2004lroot
+[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# hostname'[K
+[?2004l58c6efbecce6
+[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# pd[Ks -ef
+[?2004lUID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 18:38 pts/0    00:00:00 bash
+root          13       1  0 18:39 pts/0    00:00:00 ps -ef
+[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# sleep 300 & 
+[?2004l[1] 14
+[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# ps -ef
+[?2004lUID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 18:38 pts/0    00:00:00 bash
+root          14       1  0 18:39 pts/0    00:00:00 sleep 300
+root          15       1  0 18:39 pts/0    00:00:00 ps -ef
+[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# [K]0;root@58c6efbecce6: /root@58c6efbecce6:/# [7mps -ef | wc -l[27mps -ef | wc -l
+[?2004l4
+[1]+  Done                       sleep 300
+[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# 
+[?2004l[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# 
+[?2004l[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# 
+[?2004l[?2004h]0;root@58c6efbecce6: /root@58c6efbecce6:/# exit
+[?2004lexit
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7mdocker run --rm -it --memory=64m -v "$(pwd):/app" -w /app eclipse-temurin:21-jdk \[27m
+[7m  java -Xmx256m Tragon[27m[A]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ docker run --rm -it --memory=64m -v "$(pwd):/app" -w /app eclipse-temurin:21-jdk \
+  java -Xmx256m Tragon
+[?2004l]133;C\]666;vte.shell.preexec!\Reservados 1 MB
+Reservados 2 MB
+Reservados 3 MB
+Reservados 4 MB
+Reservados 5 MB
+Reservados 6 MB
+Reservados 7 MB
+Reservados 8 MB
+Reservados 9 MB
+Reservados 10 MB
+Reservados 11 MB
+Reservados 12 MB
+Reservados 13 MB
+Reservados 14 MB
+Reservados 15 MB
+Reservados 16 MB
+Reservados 17 MB
+Reservados 18 MB
+Reservados 19 MB
+Reservados 20 MB
+Reservados 21 MB
+Reservados 22 MB
+Reservados 23 MB
+Reservados 24 MB
+Reservados 25 MB
+Reservados 26 MB
+Reservados 27 MB
+Reservados 28 MB
+Reservados 29 MB
+Reservados 30 MB
+Reservados 31 MB
+Reservados 32 MB
+Reservados 33 MB
+Reservados 34 MB
+Reservados 35 MB
+Reservados 36 MB
+Reservados 37 MB
+Reservados 38 MB
+Reservados 39 MB
+Reservados 40 MB
+Reservados 41 MB
+Reservados 42 MB
+Reservados 43 MB
+Reservados 44 MB
+Reservados 45 MB
+Reservados 46 MB
+Reservados 47 MB
+Reservados 48 MB
+Reservados 49 MB
+Reservados 50 MB
+Reservados 51 MB
+Reservados 52 MB
+Reservados 53 MB
+Reservados 54 MB
+Reservados 55 MB
+Reservados 56 MB
+Reservados 57 MB
+Reservados 58 MB
+Reservados 59 MB
+Reservados 60 MB
+Reservados 61 MB
+Reservados 62 MB
+Reservados 63 MB
+Reservados 64 MB
+Reservados 65 MB
+Reservados 66 MB
+Reservados 67 MB
+Reservados 68 MB
+Reservados 69 MB
+Reservados 70 MB
+Reservados 71 MB
+Reservados 72 MB
+Reservados 73 MB
+Reservados 74 MB
+Reservados 75 MB
+Reservados 76 MB
+Reservados 77 MB
+Reservados 78 MB
+Reservados 79 MB
+Reservados 80 MB
+Reservados 81 MB
+Reservados 82 MB
+Reservados 83 MB
+Reservados 84 MB
+Reservados 85 MB
+Reservados 86 MB
+Reservados 87 MB
+Reservados 88 MB
+Reservados 89 MB
+Reservados 90 MB
+Reservados 91 MB
+Reservados 92 MB
+Reservados 93 MB
+Reservados 94 MB
+Reservados 95 MB
+Reservados 96 MB
+Reservados 97 MB
+Reservados 98 MB
+Reservados 99 MB
+Reservados 100 MB
+Reservados 101 MB
+Reservados 102 MB
+Reservados 103 MB
+Reservados 104 MB
+Reservados 105 MB
+Reservados 106 MB
+Reservados 107 MB
+]666;vte.shell.postexec=137\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7mdmesg | tail -20[27mdmesg | tail -20
+[?2004l]133;C\]666;vte.shell.preexec!\dmesg: fallo al leer el «buffer» del núcleo: Operación no permitida
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [K]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7mdmesg | tail -20[27mdmesg | tail -20
+[?2004l]133;C\]666;vte.shell.preexec!\dmesg: fallo al leer el «buffer» del núcleo: Operación no permitida
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ sudo [7mdmesg | tail -20[27mdmesg | tail -20
+[?2004l]133;C\]666;vte.shell.preexec!\[sudo: authenticate] Contraseña: **  ********        
+[ 5807.883556] kauditd_printk_skb: 179 callbacks suppressed
+[ 5807.883566] audit: type=1400 audit(1789066457.105:65197): apparmor="DENIED" operation="open" class="file" profile="snap.discord.discord" name="/proc/7807/cmdline" pid=33034 comm="Utils" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 5807.883576] audit: type=1400 audit(1789066457.106:65198): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5807.883581] audit: type=1400 audit(1789066457.106:65199): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5807.883585] audit: type=1400 audit(1789066457.106:65200): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5807.883589] audit: type=1400 audit(1789066457.106:65201): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5807.883594] audit: type=1400 audit(1789066457.106:65202): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5807.883598] audit: type=1400 audit(1789066457.106:65203): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5807.883602] audit: type=1400 audit(1789066457.106:65204): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5807.883629] audit: type=1400 audit(1789066457.106:65205): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5807.883698] audit: type=1400 audit(1789066457.106:65206): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5808.944045] rtw88_8821ce 0000:01:00.0: failed to send h2c command
+[ 5808.947433] rtw88_8821ce 0000:01:00.0: failed to send h2c command
+[ 5808.950698] rtw88_8821ce 0000:01:00.0: failed to send h2c command
+[ 5809.452694] Bluetooth: Unexpected continuation frame (len 174)
+[ 5810.110678] Bluetooth: Unexpected continuation frame (len 55)
+[ 5810.212679] Bluetooth: Unexpected continuation frame (len 174)
+[ 5810.926915] rtw88_8821ce 0000:01:00.0: failed to send h2c command
+[ 5810.930279] rtw88_8821ce 0000:01:00.0: failed to send h2c command
+[ 5810.933641] rtw88_8821ce 0000:01:00.0: failed to send h2c command
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ sudo dmesg | tail -20[5P[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cocker run --rm -it --memory=64m -v "$(pwd):/app" -w /app eclipse-temurin:21-jdk   java -Xmx256m Tragon[A]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[52Peclipse-temurin:21-jdk bash
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cping google.com[Kdocker run --rm -it eclipse-temurin:21-jdk bashping google.com[Kdocker run --rm -it eclipse-temurin:21-jdk bash--memory=64m -v "$(pwd):/app" -w /app eclipse-temurin:21-jdk   java -Xmx256m Tragon[A]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[52Peclipse-temurin:21-jdk bash
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cping google.com[Kdocker run --rm -it eclipse-temurin:21-jdk bash
+[?2004l]133;C\]666;vte.shell.preexec!\[?2004h]0;root@741d9e19820f: /root@741d9e19820f:/# [7mdmesg | tail -20[27mdmesg | tail -20
+[?2004ldmesg: read kernel buffer failed: Operation not permitted
+[?2004h]0;root@741d9e19820f: /root@741d9e19820f:/# dmesg | tail -20[Kd[7mocker run --rm -it --memory=64m -v "$(pwd):/app" -w /app eclipse-temurin:21-jdk \[27m
+[7m  java -Xmx256m Tragon[27m[Aocker run --rm -it --memory=64m -v "$(pwd):/app" -w /app eclipse-temurin:21-jdk \
+  java -Xmx256m Tragon
+[?2004lbash: docker: command not found
+[?2004h]0;root@741d9e19820f: /root@741d9e19820f:/# exit
+[?2004lexit
+]666;vte.shell.postexec=127\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7mocker run --rm -it --memory=64m -v "$(pwd):/app" -w /app eclipse-temurin:21-jdk \[27m
+[7m  java -Xmx256m Tragon[27m[A]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ ocker run --rm -it --memory=64m -v "$(pwd):/app" -w /app eclipse-temurin:21-jdk \
+[1P  java -Xmx256m Trago[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kd[7mocker run --rm -it --memory=64m -v "$(pwd):/app" -w /app eclipse-temurin:21-jdk \[27m
+[7m  java -Xmx256m Tragon[27m[A]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [Cocker run --rm -it --memory=64m -v "$(pwd):/app" -w /app eclipse-temurin:21-jdk \
+  java -Xmx256m Tragon
+[?2004l]133;C\]666;vte.shell.preexec!\Reservados 1 MB
+Reservados 2 MB
+Reservados 3 MB
+Reservados 4 MB
+Reservados 5 MB
+Reservados 6 MB
+Reservados 7 MB
+Reservados 8 MB
+Reservados 9 MB
+Reservados 10 MB
+Reservados 11 MB
+Reservados 12 MB
+Reservados 13 MB
+Reservados 14 MB
+Reservados 15 MB
+Reservados 16 MB
+Reservados 17 MB
+Reservados 18 MB
+Reservados 19 MB
+Reservados 20 MB
+Reservados 21 MB
+Reservados 22 MB
+Reservados 23 MB
+Reservados 24 MB
+Reservados 25 MB
+Reservados 26 MB
+Reservados 27 MB
+Reservados 28 MB
+Reservados 29 MB
+Reservados 30 MB
+Reservados 31 MB
+Reservados 32 MB
+Reservados 33 MB
+Reservados 34 MB
+Reservados 35 MB
+Reservados 36 MB
+Reservados 37 MB
+Reservados 38 MB
+Reservados 39 MB
+Reservados 40 MB
+Reservados 41 MB
+Reservados 42 MB
+Reservados 43 MB
+Reservados 44 MB
+Reservados 45 MB
+Reservados 46 MB
+Reservados 47 MB
+Reservados 48 MB
+Reservados 49 MB
+Reservados 50 MB
+Reservados 51 MB
+Reservados 52 MB
+Reservados 53 MB
+Reservados 54 MB
+Reservados 55 MB
+Reservados 56 MB
+Reservados 57 MB
+Reservados 58 MB
+Reservados 59 MB
+Reservados 60 MB
+Reservados 61 MB
+Reservados 62 MB
+Reservados 63 MB
+Reservados 64 MB
+Reservados 65 MB
+Reservados 66 MB
+Reservados 67 MB
+Reservados 68 MB
+Reservados 69 MB
+Reservados 70 MB
+Reservados 71 MB
+Reservados 72 MB
+Reservados 73 MB
+Reservados 74 MB
+Reservados 75 MB
+Reservados 76 MB
+Reservados 77 MB
+Reservados 78 MB
+Reservados 79 MB
+Reservados 80 MB
+Reservados 81 MB
+Reservados 82 MB
+Reservados 83 MB
+Reservados 84 MB
+Reservados 85 MB
+Reservados 86 MB
+Reservados 87 MB
+Reservados 88 MB
+Reservados 89 MB
+Reservados 90 MB
+Reservados 91 MB
+Reservados 92 MB
+Reservados 93 MB
+Reservados 94 MB
+Reservados 95 MB
+Reservados 96 MB
+Reservados 97 MB
+Reservados 98 MB
+Reservados 99 MB
+Reservados 100 MB
+Reservados 101 MB
+Reservados 102 MB
+Reservados 103 MB
+Reservados 104 MB
+Reservados 105 MB
+Reservados 106 MB
+Reservados 107 MB
+]666;vte.shell.postexec=137\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7mdmesg | tail -20[27mdmesg | tail -20
+[?2004l]133;C\]666;vte.shell.preexec!\dmesg: fallo al leer el «buffer» del núcleo: Operación no permitida
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ sudo ^V[K[K[K[K[K[KV
+[?2004l]133;C\]666;vte.shell.preexec!\V: no se encontró la orden
+]666;vte.shell.postexec=127\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7msudo dmesg | tail -20[27msudo dmesg | tail -20
+[?2004l]133;C\]666;vte.shell.preexec!\[ 5923.285281] audit: type=1400 audit(1789066572.508:69666): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5923.285295] audit: type=1400 audit(1789066572.508:69667): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5923.285323] audit: type=1400 audit(1789066572.508:69668): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5923.285343] audit: type=1400 audit(1789066572.508:69669): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5923.285401] audit: type=1400 audit(1789066572.508:69670): apparmor="DENIED" operation="ptrace" class="ptrace" profile="snap.discord.discord" pid=33034 comm="Utils" requested_mask="read" denied_mask="read" peer="unconfined"
+[ 5923.290812] Bluetooth: Unexpected continuation frame (len 55)
+[ 5923.613950] Bluetooth: Unexpected continuation frame (len 174)
+[ 5923.625806] Bluetooth: Unexpected continuation frame (len 174)
+[ 5923.830794] Bluetooth: Unexpected continuation frame (len 55)
+[ 5924.054810] Bluetooth: Unexpected continuation frame (len 174)
+[ 5924.154005] Bluetooth: Unexpected continuation frame (len 174)
+[ 5924.370938] Bluetooth: Unexpected continuation frame (len 55)
+[ 5924.694801] Bluetooth: Unexpected continuation frame (len 174)
+[ 5924.910758] Bluetooth: Unexpected continuation frame (len 174)
+[ 5924.975331] rtw88_8821ce 0000:01:00.0: failed to send h2c command
+[ 5925.076005] rtw88_8821ce 0000:01:00.0: firmware failed to leave lps state
+[ 5925.079280] rtw88_8821ce 0000:01:00.0: failed to send h2c command
+[ 5925.082658] rtw88_8821ce 0000:01:00.0: failed to send h2c command
+[ 5925.086024] rtw88_8821ce 0000:01:00.0: failed to send h2c command
+[ 5925.089362] rtw88_8821ce 0000:01:00.0: failed to send h2c command
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [7msudo dmesg | grep -i -E "oom|killed process"[27msudo dmesg | grep -i -E "oom|killed process"
+[?2004l]133;C\]666;vte.shell.preexec!\[ 5705.632438] java invoked [01;31m[Koom[m[K-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, [01;31m[Koom[m[K_score_adj=0
+[ 5705.632487]  [01;31m[Koom[m[K_kill_process.cold+0x8/0xac
+[ 5705.632717] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents [01;31m[Koom[m[K_score_adj name
+[ 5705.632727] [01;31m[Koom[m[K-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=docker-8bef6ff093bdc81dedbd2797a003acca606972b6cab080595c41779c55be5e9d.scope,mems_allowed=0,[01;31m[Koom[m[K_memcg=/system.slice/docker-8bef6ff093bdc81dedbd2797a003acca606972b6cab080595c41779c55be5e9d.scope,task_memcg=/system.slice/docker-8bef6ff093bdc81dedbd2797a003acca606972b6cab080595c41779c55be5e9d.scope,task=java,pid=40781,uid=0
+[ 5705.632781] Memory cgroup out of memory: [01;31m[KKilled process[m[K 40781 (java) total-vm:2610528kB, anon-rss:63248kB, file-rss:20428kB, shmem-rss:0kB, UID:0 pgtables:488kB [01;31m[Koom[m[K_score_adj:0
+[ 5868.956737] java invoked [01;31m[Koom[m[K-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, [01;31m[Koom[m[K_score_adj=0
+[ 5868.956792]  [01;31m[Koom[m[K_kill_process.cold+0x8/0xac
+[ 5868.957052] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents [01;31m[Koom[m[K_score_adj name
+[ 5868.957063] [01;31m[Koom[m[K-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=docker-624d7fd0eafe785c9ec120d1e6b9e7f309b13accaa5dee0e28abc44b513ede76.scope,mems_allowed=0,[01;31m[Koom[m[K_memcg=/system.slice/docker-624d7fd0eafe785c9ec120d1e6b9e7f309b13accaa5dee0e28abc44b513ede76.scope,task_memcg=/system.slice/docker-624d7fd0eafe785c9ec120d1e6b9e7f309b13accaa5dee0e28abc44b513ede76.scope,task=java,pid=41177,uid=0
+[ 5868.957130] Memory cgroup out of memory: [01;31m[KKilled process[m[K 41177 (java) total-vm:2610528kB, anon-rss:63580kB, file-rss:20848kB, shmem-rss:0kB, UID:0 pgtables:484kB [01;31m[Koom[m[K_score_adj:0
+]666;vte.shell.postexec=0\]7;file://arso-opossum-HP-Laptop-15-dy5xxx/home/arso-opossum/so-proyecto\]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx:~/so-proyecto\]666;vte.shell.precmd!\[?2004h]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ [K]0;arso-opossum@arso-opossum-HP-Laptop-15-dy5xxx: ~/so-proyecto[01;32marso-opossum@arso-opossum-HP-Laptop-15-dy5xxx[00m:[01;34m~/so-proyecto[00m$ exit
+[?2004l]133;C\]666;vte.shell.preexec!\exit
+
+Script terminado en 2026-09-10 13:01:20-06:00 [CÓDIGO_SALIDA_ORDEN="0"]
