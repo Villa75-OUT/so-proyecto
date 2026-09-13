@@ -168,5 +168,32 @@ Secuencia de estados de un hilo del servidor procesando el ingreso de un vehícu
 **3. Una predicción**
 Si dos hilos atienden el ingreso de dos vehículos al mismo tiempo y ambos leen la misma variable de cajones disponibles (por ejemplo, si queda solo 1 cajón libre): ambos hilos leerán en su **pila local** que hay 1 lugar disponible. El hilo A asignará el lugar 1, y el hilo B, al no haberse enterado aún del cambio en el **heap compartido**, también asignará el mismo lugar 1. Ocurrirá una **condición de carrera** (*race condition*) provocando sobrecupo o una inconsistencia en el conteo de cajones.
 
+
+### Antes de la clase:
+
+**1. Hilos antes y durante la atención de pedidos**
+* **Antes de recibir pedidos:** El servidor registraba **18 hilos** (`NLWP` = 18 en `ps -o pid,nlwp,stat,cmd -C java`).
+* **Durante la atención de pedidos:** El número subió a **44 hilos** (`NLWP` = 44).
+* **Explicación de la diferencia:** 
+  * Los **18 hilos iniciales** provienen del entorno de ejecución de la Máquina Virtual de Java (JVM). Son hilos internos del sistema encargados de tareas de infraestructura como la recolección de basura (*Garbage Collector*), el compilador JIT, manejadores de señales y el hilo principal (`main`).
+  * Los **26 hilos adicionales** (diferencia entre 44 y 18) corresponden exactamente a los hilos de trabajador (`pedido-1` hasta `pedido-26`) creados explícitamente por el código para atender las solicitudes de manera concurrente, tal como se observa en la captura de `top -H`.
+
+**2. Evidencia de procesamiento traslapado/simultáneo en los logs**
+
+ Recibido el pedido 1. Hilos vivos: 2
+[04:55:37.847] Recibido el pedido 2. Hilos vivos: 3
+[04:55:37.847] pedido-2 empieza a atender: 2,ibuprofeno,1
+[04:55:37.848] Recibido el pedido 3. Hilos vivos: 4
+[04:55:37.848] pedido-3 empieza a atender: 3,amoxicilina,3
+[04:55:37.849] Recibido el pedido 4. Hilos vivos: 5
+[04:55:37.849] pedido-4 empieza a atender: 1,paracetamol,2
+
+* **Análisis de simultaneidad:** Como se observa en las marcas de tiempo, los pedidos `pedido-1` y `pedido-2` comenzaron su ejecución con apenas **3 milisegundos de diferencia** . Debido a que el método `atender` ejecuta un retardo simulado de 2000 ms (`Thread.sleep(2000)`), ambos hilos estuvieron ejecutándose de forma simultánea e intercalada durante ese intervalo, demostrando que el servidor no esperó a que concluyera el primer pedido antes de comenzar a procesar el segundo.
+
+**3. Por qué `ps -ef` muestra una sola línea**
+El comando `ps -ef` agrupa la información únicamente a nivel de **proceso** (mostrando el PID principal asignado por el kernel de Linux). Dado que un proceso multihilo comparte el mismo espacio de memoria, descriptores de archivos y un único ID de proceso (PID), `ps -ef` colapsa la representación visual a una sola entrada. Para visualizar cada uno de los Light-Weight Processes (LWP) o hilos de forma independiente, se debe indicar explícitamente mediante parámetros adicionales como `ps -o pid,nlwp...` o la bandera `-H` en `top`.
+
+
+
 ### Notas Cambios Bitacora
 Se le dio un formato mas legible a la bitacora ya que se encontraba algo desordenada
