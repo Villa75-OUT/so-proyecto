@@ -120,6 +120,7 @@ En mi ejecución, el servidor (`ServidorPedidos`) arrancó con PID 1349, y al la
 
 Si elimino `hijo.waitFor()`, el proceso padre ya no se detiene a esperar a que el hijo termine: sigue ejecutando el resto del código (el `while(true)` con los `Thread.sleep(5000)`) de inmediato, en paralelo con el hijo. Los dos procesos correrían de forma concurrente e independiente, sin que el padre tenga forma de saber cuándo ni con qué código de salida terminó el hijo. Esto también abre la puerta a que, si el padre termina antes de tiempo, el hijo podría quedar "huérfano" (reasignado a PID 1 / init) o, si termina y nadie llama a `wait()` sobre él, podría quedar como proceso zombi hasta que el padre finalmente lo consulte o termine.
 
+
 **Por qué el hijo no puede modificar una variable de mi servidor**
 
 Cada proceso tiene su propio espacio de direcciones: el SO le da a cada uno un mapa de memoria separado (pila, montón, datos, código) que empieza "en cero" desde su propia perspectiva, y garantiza que ningún proceso pueda leer ni escribir en el mapa de otro. Como `GeneradorPedidos` y `ServidorPedidos` son dos procesos distintos, el hijo no tiene ninguna referencia ni acceso a las variables que viven en la memoria del padre.
@@ -166,3 +167,6 @@ Secuencia de estados de un hilo del servidor procesando el ingreso de un vehícu
 
 **3. Una predicción**
 Si dos hilos atienden el ingreso de dos vehículos al mismo tiempo y ambos leen la misma variable de cajones disponibles (por ejemplo, si queda solo 1 cajón libre): ambos hilos leerán en su **pila local** que hay 1 lugar disponible. El hilo A asignará el lugar 1, y el hilo B, al no haberse enterado aún del cambio en el **heap compartido**, también asignará el mismo lugar 1. Ocurrirá una **condición de carrera** (*race condition*) provocando sobrecupo o una inconsistencia en el conteo de cajones.
+
+### Notas Cambios Bitacora
+Se le dio un formato mas legible a la bitacora ya que se encontraba algo desordenada
