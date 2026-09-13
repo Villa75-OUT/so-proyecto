@@ -194,6 +194,32 @@ Si dos hilos atienden el ingreso de dos vehículos al mismo tiempo y ambos leen 
 El comando `ps -ef` agrupa la información únicamente a nivel de **proceso** (mostrando el PID principal asignado por el kernel de Linux). Dado que un proceso multihilo comparte el mismo espacio de memoria, descriptores de archivos y un único ID de proceso (PID), `ps -ef` colapsa la representación visual a una sola entrada. Para visualizar cada uno de los Light-Weight Processes (LWP) o hilos de forma independiente, se debe indicar explícitamente mediante parámetros adicionales como `ps -o pid,nlwp...` o la bandera `-H` en `top`.
 
 
+### Comparativa: Un hilo por pedido vs. Pool de 4 hilos
+
+| Métrica / Pregunta | Un hilo por pedido | Pool de 4 hilos |
+| :--- | :---: | :---: |
+| **`nlwp` con 10 pedidos en curso** | **28 hilos** *(18 base + 10 pedidos)* | **22 hilos** *(18 base + 4 del pool)* |
+| **Cuántos pedidos empiezan al mismo tiempo** | Los **10 pedidos** en simultáneo | Máximo **4 pedidos** en simultáneo |
+| **Cuánto tarda el último en terminar** | **~2 segundos** *(todos se procesan en paralelo)* | **~6 segundos** *(procesados en 3 tandas de 2s)* |
+| **Qué pasa si llegan 10,000 pedidos** | El SO colapsa por agotamiento de RAM (*OutOfMemoryError*) o excesivo cambio de contexto (*context switching*). | Los pedidos se encolan de forma segura; el sistema procesa de 4 en 4 manteniendo el uso de memoria controlado y estable. |
+
+---
+
+### ¿Cuántos hilos debería tener el pool?
+
+La cantidad óptima de hilos depende del tipo de carga de trabajo (*Workload*) que manejen los pedidos en relación con el hardware disponible (`nproc`):
+
+1. **Si los pedidos dependen de I/O (Bloqueantes / Entrada y Salida):**
+   * **Escenario:** Si el servidor pasa la mayor parte del tiempo esperando a la base de datos, el almacenamiento en disco o servicios de red externos (como en nuestro código simulado con `Thread.sleep()`), los hilos se suspenden y no consumen CPU.
+   * **Fórmula / Criterio:** Se puede asignar un número de hilos **mayor que el número de núcleos** del procesador:
+     $$\text{Hilos} = \text{Núcleos CPU (nproc)} \times \left(1 + \frac{\text{Tiempo de espera (I/O)}}{\text{Tiempo de cómputo (CPU)}}\right)$$ (Esto lo google paar responder)
+   * Esto garantiza que mientras unos hilos están esperando respuesta del disco o red, la CPU aproveche para atender a otros.
+
+2. **Si los pedidos son intensivos en CPU (CPU-Bound):**
+   * **Escenario:** Si el procesamiento implica cálculos matemáticos pesados, cifrado o procesamiento de imágenes sin tiempos de espera.
+   * **Criterio:** El número de hilos debe ser cercano o igual al **número de núcleos reales del procesador (`nproc`)** (o `nproc + 1`). Crear más hilos no aumentará la velocidad, ya que solo generará costo innecesario de cambio de contexto (*context switching*) en el sistema operativo.
+
+
 
 ### Notas Cambios Bitacora
 Se le dio un formato mas legible a la bitacora ya que se encontraba algo desordenada

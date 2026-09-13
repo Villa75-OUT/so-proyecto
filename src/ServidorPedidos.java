@@ -1,12 +1,13 @@
 import java.util.Scanner;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class ServidorPedidos {
 
-    // TODO completado: Nombre del negocio
+    // Nombre del negocio
     static final String NEGOCIO = "Estacionamiento TamuyCaro";
-
 
     static class Pedido {
         private String id;
@@ -34,6 +35,9 @@ public class ServidorPedidos {
         Scanner entrada = new Scanner(System.in);
         int contador = 0;
 
+        // Crear el pool de hilos fijo antes del ciclo
+        ExecutorService pool = Executors.newFixedThreadPool(4);
+
         while (entrada.hasNextLine()) {
 
             String linea = entrada.nextLine().trim();
@@ -44,15 +48,17 @@ public class ServidorPedidos {
             final String pedido = linea;
             final int numero = contador;
 
-            Thread hilo = new Thread(() -> atender(pedido, numero));
-            hilo.setName("pedido-" + numero);
-            hilo.start();
+            // Enviamos la tarea al pool en lugar de crear un hilo manualmente
+            pool.submit(() -> atender(pedido, numero));
 
             registrar("Recibido el pedido " + numero + ". Hilos vivos: "
                       + Thread.activeCount());
         }
 
         registrar("Servidor detenido tras " + contador + " pedidos");
+        
+        // Apagado limpio del pool
+        pool.shutdown();
         entrada.close();
     }
 
@@ -61,7 +67,6 @@ public class ServidorPedidos {
         String nombreHilo = Thread.currentThread().getName();
         registrar(nombreHilo + " empieza a atender: " + linea);
 
-        // TODO completado: Dividir la línea y construir el objeto Pedido
         String[] partes = linea.split(",");
         Pedido pedidoActual = null;
         
@@ -80,15 +85,14 @@ public class ServidorPedidos {
             return;
         }
 
-        // Simulamos que atender cuesta trabajo
+        // Simulamos el trabajo
         try {
-            Thread.sleep(900000);
+            Thread.sleep(2000);
         } catch (InterruptedException e) {
             registrar(nombreHilo + " fue interrumpido");
             return;
         }
 
-        // TODO : Imprimir el pedido usando el método toString()
         registrar(nombreHilo + " procesó con éxito el " + pedidoActual.toString());
         registrar(nombreHilo + " terminó");
     }
