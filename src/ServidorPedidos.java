@@ -8,6 +8,7 @@ public class ServidorPedidos {
 
     // Nombre del negocio
     static final String NEGOCIO = "Estacionamiento TamuyCaro";
+    static int piezasVendidas = 0;
 
     static class Pedido {
         private String id;
@@ -55,6 +56,9 @@ public class ServidorPedidos {
                       + Thread.activeCount());
         }
 
+        registrar("Pedidos recibidos: " + contador);
+        registrar("Piezas vendidas segun el contador: " + piezasVendidas);
+
         registrar("Servidor detenido tras " + contador + " pedidos");
         
         // Apagado limpio del pool
@@ -87,13 +91,14 @@ public class ServidorPedidos {
 
         // Simulamos el trabajo
         try {
-            Thread.sleep(2000);
+            Thread.sleep(1);
         } catch (InterruptedException e) {
             registrar(nombreHilo + " fue interrumpido");
             return;
         }
 
         registrar(nombreHilo + " procesó con éxito el " + pedidoActual.toString());
+        piezasVendidas = piezasVendidas + 1;
         registrar(nombreHilo + " terminó");
     }
 

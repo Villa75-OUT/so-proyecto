@@ -219,7 +219,39 @@ La cantidad óptima de hilos depende del tipo de carga de trabajo (*Workload*) q
    * **Escenario:** Si el procesamiento implica cálculos matemáticos pesados, cifrado o procesamiento de imágenes sin tiempos de espera.
    * **Criterio:** El número de hilos debe ser cercano o igual al **número de núcleos reales del procesador (`nproc`)** (o `nproc + 1`). Crear más hilos no aumentará la velocidad, ya que solo generará costo innecesario de cambio de contexto (*context switching*) en el sistema operativo.
 
+### Avance del proyecto
 
+#### 1. ¿Qué es un hilo y en qué se diferencia de un proceso?
+
+Un **proceso** es un programa en ejecución que cuenta con su propio espacio de memoria aislado e independiente, asignado directamente por el sistema operativo. Un **hilo** (o flujo de ejecución) es la unidad más pequeña de procesamiento que vive dentro de un proceso; es como una "tarea" que se ejecuta en paralelo compartiendo los mismos recursos del proceso padre.
+
+| Recurso / Elemento | ¿Lo comparten los hilos del mismo proceso? | Explicación |
+| :--- | :---: | :--- |
+| **Espacio de Memoria (Heap / Montón)** | **Sí** | Todos los hilos pueden acceder y modificar los mismos objetos globales e instancias en memoria. |
+| **Variables Locales (Stack / Pila)** | **No** | Cada hilo tiene su propia pila independiente para llevar el rastreo de sus funciones y variables locales. |
+| **Descriptores de Archivos y Sockets** | **Sí** | Si un hilo abre un archivo o una conexión de red, los demás hilos del mismo proceso pueden utilizarlo. |
+| **Registros del CPU y Contador de Programa (PC)** | **No** | Cada hilo guarda su propio estado de ejecución en la CPU para saber en qué instrucción se quedó. |
+
+#### 2. ¿Por qué a tu servidor le conviene un hilo por pedido y no un proceso por pedido?
+
+1. **Menor consumo de memoria RAM:** 
+   * *Evidencia:* Al crear un contenedor o proceso adicional en ejercicios anteriores, el consumo inicial de memoria de la JVM rondaba entre **40 MB y 50 MB** por cada proceso independiente. En cambio, crear un hilo dentro del mismo proceso servidor requiere únicamente la asignación de su propia pila (Stack), consumiendo apenas **un par de kilobytes o megabytes**, lo que permite atender decenas de pedidos simultáneos sin agotar la RAM de la máquina.
+2. **Menor costo de creación y cambio de contexto (*overhead*):**
+   * *Evidencia:* Lanzar un proceso hijo mediante `pb.start()` o instanciar una nueva JVM toma un tiempo medible en milisegundos debido a la duplicación de estructuras en el kernel y asignación de memoria. Crear un hilo nuevo o tomarlo de un `ThreadPool` ocurre casi de forma instantánea (**en orden de microsegundos**), permitiendo responder a las solicitudes de entrada/salida de vehículos sin demorar la barrera de acceso.
+
+#### 3. Resultados del contador e hipótesis del comportamiento
+
+**Resultados obtenidos al procesar 5 pedidos concurrentes sobre un contador global no sincronizado:**
+* Ejecución 1: `Contador final: 4`
+* Ejecución 2: `Contador final: 5`
+* Ejecución 3: `Contador final: 3`
+* Ejecución 4: `Contador final: 4`
+* Ejecución 5: `Contador final: 5`
+
+**Hipótesis de lo que está pasando:**
+Al no estar protegido el contador global, ocurre una **condición de carrera (*race condition*)**. La operación `contador++` no es atómica a nivel de procesador, sino que se descompone en tres pasos: **1) Leer el valor actual de la RAM**, **2) Incrementar el valor en un registro**, y **3) Escribir el nuevo valor de vuelta en la RAM**. 
+
+Cuando varios hilos atienden pedidos al mismo tiempo, el Hilo A y el Hilo B leen el mismo valor inicial (por ejemplo, `2`). Ambos incrementan localmente a `3` y ambos escriben `3` en la memoria. Como resultado, uno de los dos incrementos se "pierde" en el camino, haciendo que el conteo final de cajones o vehículos registrados sea menor al número real de pedidos atendidos.
 
 ### Notas Cambios Bitacora
 Se le dio un formato mas legible a la bitacora ya que se encontraba algo desordenada

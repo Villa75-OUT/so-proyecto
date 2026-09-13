@@ -1,0 +1,89 @@
+[05:21:02.408] Servidor de Estacionamiento TamuyCaro listo. PID 38417
+[05:21:02.427] Escribe pedidos con el formato ID,PRODUCTO,CANTIDAD
+[05:21:02.452] pool-1-thread-1 empieza a atender: Generador arrancado. PID 38416
+[05:21:02.454] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[05:21:02.459] Recibido el pedido 1. Hilos vivos: 2
+[05:21:02.460] Recibido el pedido 2. Hilos vivos: 3
+[05:21:02.460] pool-1-thread-2 empieza a atender: 1,valet,3
+[05:21:02.461] Recibido el pedido 3. Hilos vivos: 4
+[05:21:02.461] pool-1-thread-3 empieza a atender: 2,valet,2
+[05:21:02.461] Recibido el pedido 4. Hilos vivos: 5
+[05:21:02.461] pool-1-thread-4 empieza a atender: 3,moto,1
+[05:21:02.462] Recibido el pedido 5. Hilos vivos: 5
+[05:21:02.462] pool-1-thread-1 empieza a atender: 4,valet,1
+[05:21:02.462] Recibido el pedido 6. Hilos vivos: 5
+[05:21:02.462] Recibido el pedido 7. Hilos vivos: 5
+[05:21:02.462] Recibido el pedido 8. Hilos vivos: 5
+[05:21:02.462] Recibido el pedido 9. Hilos vivos: 5
+[05:21:02.463] Recibido el pedido 10. Hilos vivos: 5
+[05:21:02.463] Recibido el pedido 11. Hilos vivos: 5
+[05:21:02.463] Recibido el pedido 12. Hilos vivos: 5
+[05:21:02.463] Recibido el pedido 13. Hilos vivos: 5
+[05:21:02.463] Recibido el pedido 14. Hilos vivos: 5
+[05:21:02.463] Recibido el pedido 15. Hilos vivos: 5
+[05:21:02.464] Recibido el pedido 16. Hilos vivos: 5
+[05:21:02.464] Recibido el pedido 17. Hilos vivos: 5
+[05:21:02.464] Recibido el pedido 18. Hilos vivos: 5
+[05:21:02.464] Recibido el pedido 19. Hilos vivos: 5
+[05:21:02.464] Recibido el pedido 20. Hilos vivos: 5
+[05:21:02.465] Recibido el pedido 21. Hilos vivos: 5
+[05:21:02.465] Recibido el pedido 22. Hilos vivos: 5
+[05:21:02.469] Servidor detenido tras 22 pedidos
+[05:21:04.479] pool-1-thread-3 procesó con éxito el Pedido { ID: 2 | Producto: valet | Cantidad: 2 }
+[05:21:04.479] pool-1-thread-2 procesó con éxito el Pedido { ID: 1 | Producto: valet | Cantidad: 3 }
+[05:21:04.480] pool-1-thread-3 terminó
+[05:21:04.480] pool-1-thread-2 terminó
+[05:21:04.480] pool-1-thread-3 empieza a atender: 5,bus,3
+[05:21:04.480] pool-1-thread-1 procesó con éxito el Pedido { ID: 4 | Producto: valet | Cantidad: 1 }
+[05:21:04.480] pool-1-thread-2 empieza a atender: 6,moto,2
+[05:21:04.480] pool-1-thread-4 procesó con éxito el Pedido { ID: 3 | Producto: moto | Cantidad: 1 }
+[05:21:04.480] pool-1-thread-1 terminó
+[05:21:04.481] pool-1-thread-4 terminó
+[05:21:04.481] pool-1-thread-1 empieza a atender: 7,bus,1
+[05:21:04.481] pool-1-thread-4 empieza a atender: 8,moto,3
+[05:21:06.481] pool-1-thread-3 procesó con éxito el Pedido { ID: 5 | Producto: bus | Cantidad: 3 }
+[05:21:06.481] pool-1-thread-2 procesó con éxito el Pedido { ID: 6 | Producto: moto | Cantidad: 2 }
+[05:21:06.481] pool-1-thread-3 terminó
+[05:21:06.481] pool-1-thread-2 terminó
+[05:21:06.481] pool-1-thread-1 procesó con éxito el Pedido { ID: 7 | Producto: bus | Cantidad: 1 }
+[05:21:06.481] pool-1-thread-4 procesó con éxito el Pedido { ID: 8 | Producto: moto | Cantidad: 3 }
+[05:21:06.482] pool-1-thread-1 terminó
+[05:21:06.482] pool-1-thread-3 empieza a atender: 9,bus,1
+[05:21:06.482] pool-1-thread-2 empieza a atender: 10,bus,1
+[05:21:06.482] pool-1-thread-4 terminó
+[05:21:06.482] pool-1-thread-1 empieza a atender: 11,bus,3
+[05:21:06.483] pool-1-thread-4 empieza a atender: 12,moto,1
+[05:21:08.483] pool-1-thread-3 procesó con éxito el Pedido { ID: 9 | Producto: bus | Cantidad: 1 }
+[05:21:08.483] pool-1-thread-2 procesó con éxito el Pedido { ID: 10 | Producto: bus | Cantidad: 1 }
+[05:21:08.483] pool-1-thread-1 procesó con éxito el Pedido { ID: 11 | Producto: bus | Cantidad: 3 }
+[05:21:08.483] pool-1-thread-4 procesó con éxito el Pedido { ID: 12 | Producto: moto | Cantidad: 1 }
+[05:21:08.483] pool-1-thread-3 terminó
+[05:21:08.484] pool-1-thread-4 terminó
+[05:21:08.483] pool-1-thread-2 terminó
+[05:21:08.484] pool-1-thread-1 terminó
+[05:21:08.484] pool-1-thread-3 empieza a atender: 13,moto,1
+[05:21:08.484] pool-1-thread-1 empieza a atender: 16,moto,2
+[05:21:08.484] pool-1-thread-4 empieza a atender: 14,valet,2
+[05:21:08.484] pool-1-thread-2 empieza a atender: 15,auto,1
+[05:21:10.485] pool-1-thread-2 procesó con éxito el Pedido { ID: 15 | Producto: auto | Cantidad: 1 }
+[05:21:10.485] pool-1-thread-1 procesó con éxito el Pedido { ID: 16 | Producto: moto | Cantidad: 2 }
+[05:21:10.485] pool-1-thread-4 procesó con éxito el Pedido { ID: 14 | Producto: valet | Cantidad: 2 }
+[05:21:10.485] pool-1-thread-3 procesó con éxito el Pedido { ID: 13 | Producto: moto | Cantidad: 1 }
+[05:21:10.486] pool-1-thread-4 terminó
+[05:21:10.485] pool-1-thread-2 terminó
+[05:21:10.486] pool-1-thread-4 empieza a atender: 17,valet,3
+[05:21:10.486] pool-1-thread-1 terminó
+[05:21:10.487] pool-1-thread-2 empieza a atender: 18,moto,2
+[05:21:10.486] pool-1-thread-3 terminó
+[05:21:10.487] pool-1-thread-1 empieza a atender: 19,bus,1
+[05:21:10.487] pool-1-thread-3 empieza a atender: 20,auto,1
+[05:21:12.487] pool-1-thread-4 procesó con éxito el Pedido { ID: 17 | Producto: valet | Cantidad: 3 }
+[05:21:12.487] pool-1-thread-2 procesó con éxito el Pedido { ID: 18 | Producto: moto | Cantidad: 2 }
+[05:21:12.487] pool-1-thread-1 procesó con éxito el Pedido { ID: 19 | Producto: bus | Cantidad: 1 }
+[05:21:12.488] pool-1-thread-2 terminó
+[05:21:12.488] pool-1-thread-1 terminó
+[05:21:12.487] pool-1-thread-4 terminó
+[05:21:12.488] pool-1-thread-3 procesó con éxito el Pedido { ID: 20 | Producto: auto | Cantidad: 1 }
+[05:21:12.488] pool-1-thread-2 empieza a atender: Generador termina. PID 38416
+[05:21:12.488] pool-1-thread-3 terminó
+[05:21:12.488] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.

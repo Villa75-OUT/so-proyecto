@@ -1,0 +1,811 @@
+[05:30:23.322] Servidor de Estacionamiento TamuyCaro listo. PID 40562
+[05:30:23.351] Escribe pedidos con el formato ID,PRODUCTO,CANTIDAD
+[05:30:23.385] pool-1-thread-1 empieza a atender: Generador arrancado. PID 40561
+[05:30:23.386] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[05:30:23.392] Recibido el pedido 1. Hilos vivos: 2
+[05:30:23.393] Recibido el pedido 2. Hilos vivos: 3
+[05:30:23.393] pool-1-thread-2 empieza a atender: 1,valet,2
+[05:30:23.394] Recibido el pedido 3. Hilos vivos: 4
+[05:30:23.394] pool-1-thread-3 empieza a atender: 2,moto,2
+[05:30:23.395] Recibido el pedido 4. Hilos vivos: 5
+[05:30:23.395] pool-1-thread-4 empieza a atender: 3,camioneta,1
+[05:30:23.395] Recibido el pedido 5. Hilos vivos: 5
+[05:30:23.395] pool-1-thread-1 empieza a atender: 4,camioneta,2
+[05:30:23.395] Recibido el pedido 6. Hilos vivos: 5
+[05:30:23.396] Recibido el pedido 7. Hilos vivos: 5
+[05:30:23.396] Recibido el pedido 8. Hilos vivos: 5
+[05:30:23.396] Recibido el pedido 9. Hilos vivos: 5
+[05:30:23.397] Recibido el pedido 10. Hilos vivos: 5
+[05:30:23.397] Recibido el pedido 11. Hilos vivos: 5
+[05:30:23.397] Recibido el pedido 12. Hilos vivos: 5
+[05:30:23.397] Recibido el pedido 13. Hilos vivos: 5
+[05:30:23.398] Recibido el pedido 14. Hilos vivos: 5
+[05:30:23.398] Recibido el pedido 15. Hilos vivos: 5
+[05:30:23.398] Recibido el pedido 16. Hilos vivos: 5
+[05:30:23.399] Recibido el pedido 17. Hilos vivos: 5
+[05:30:23.399] Recibido el pedido 18. Hilos vivos: 5
+[05:30:23.399] Recibido el pedido 19. Hilos vivos: 5
+[05:30:23.400] Recibido el pedido 20. Hilos vivos: 5
+[05:30:23.400] Recibido el pedido 21. Hilos vivos: 5
+[05:30:23.400] Recibido el pedido 22. Hilos vivos: 5
+[05:30:23.401] Recibido el pedido 23. Hilos vivos: 5
+[05:30:23.401] Recibido el pedido 24. Hilos vivos: 5
+[05:30:23.401] Recibido el pedido 25. Hilos vivos: 5
+[05:30:23.401] Recibido el pedido 26. Hilos vivos: 5
+[05:30:23.401] Recibido el pedido 27. Hilos vivos: 5
+[05:30:23.402] Recibido el pedido 28. Hilos vivos: 5
+[05:30:23.402] Recibido el pedido 29. Hilos vivos: 5
+[05:30:23.402] Recibido el pedido 30. Hilos vivos: 5
+[05:30:23.402] Recibido el pedido 31. Hilos vivos: 5
+[05:30:23.402] Recibido el pedido 32. Hilos vivos: 5
+[05:30:23.403] Recibido el pedido 33. Hilos vivos: 5
+[05:30:23.403] Recibido el pedido 34. Hilos vivos: 5
+[05:30:23.403] Recibido el pedido 35. Hilos vivos: 5
+[05:30:23.403] Recibido el pedido 36. Hilos vivos: 5
+[05:30:23.403] Recibido el pedido 37. Hilos vivos: 5
+[05:30:23.403] Recibido el pedido 38. Hilos vivos: 5
+[05:30:23.404] Recibido el pedido 39. Hilos vivos: 5
+[05:30:23.404] Recibido el pedido 40. Hilos vivos: 5
+[05:30:23.404] Recibido el pedido 41. Hilos vivos: 5
+[05:30:23.404] Recibido el pedido 42. Hilos vivos: 5
+[05:30:23.404] Recibido el pedido 43. Hilos vivos: 5
+[05:30:23.404] Recibido el pedido 44. Hilos vivos: 5
+[05:30:23.405] Recibido el pedido 45. Hilos vivos: 5
+[05:30:23.405] Recibido el pedido 46. Hilos vivos: 5
+[05:30:23.405] Recibido el pedido 47. Hilos vivos: 5
+[05:30:23.405] Recibido el pedido 48. Hilos vivos: 5
+[05:30:23.405] Recibido el pedido 49. Hilos vivos: 5
+[05:30:23.406] Recibido el pedido 50. Hilos vivos: 5
+[05:30:23.406] Recibido el pedido 51. Hilos vivos: 5
+[05:30:23.406] Recibido el pedido 52. Hilos vivos: 5
+[05:30:23.406] Recibido el pedido 53. Hilos vivos: 5
+[05:30:23.406] Recibido el pedido 54. Hilos vivos: 5
+[05:30:23.406] Recibido el pedido 55. Hilos vivos: 5
+[05:30:23.407] Recibido el pedido 56. Hilos vivos: 5
+[05:30:23.407] Recibido el pedido 57. Hilos vivos: 5
+[05:30:23.407] Recibido el pedido 58. Hilos vivos: 5
+[05:30:23.407] Recibido el pedido 59. Hilos vivos: 5
+[05:30:23.407] Recibido el pedido 60. Hilos vivos: 5
+[05:30:23.407] Recibido el pedido 61. Hilos vivos: 5
+[05:30:23.408] Recibido el pedido 62. Hilos vivos: 5
+[05:30:23.408] Recibido el pedido 63. Hilos vivos: 5
+[05:30:23.408] Recibido el pedido 64. Hilos vivos: 5
+[05:30:23.408] Recibido el pedido 65. Hilos vivos: 5
+[05:30:23.408] Recibido el pedido 66. Hilos vivos: 5
+[05:30:23.409] Recibido el pedido 67. Hilos vivos: 5
+[05:30:23.409] Recibido el pedido 68. Hilos vivos: 5
+[05:30:23.409] Recibido el pedido 69. Hilos vivos: 5
+[05:30:23.409] Recibido el pedido 70. Hilos vivos: 5
+[05:30:23.409] Recibido el pedido 71. Hilos vivos: 5
+[05:30:23.409] Recibido el pedido 72. Hilos vivos: 5
+[05:30:23.410] Recibido el pedido 73. Hilos vivos: 5
+[05:30:23.410] Recibido el pedido 74. Hilos vivos: 5
+[05:30:23.410] Recibido el pedido 75. Hilos vivos: 5
+[05:30:23.410] Recibido el pedido 76. Hilos vivos: 5
+[05:30:23.410] Recibido el pedido 77. Hilos vivos: 5
+[05:30:23.410] Recibido el pedido 78. Hilos vivos: 5
+[05:30:23.411] Recibido el pedido 79. Hilos vivos: 5
+[05:30:23.411] Recibido el pedido 80. Hilos vivos: 5
+[05:30:23.411] Recibido el pedido 81. Hilos vivos: 5
+[05:30:23.411] Recibido el pedido 82. Hilos vivos: 5
+[05:30:23.411] Recibido el pedido 83. Hilos vivos: 5
+[05:30:23.411] Recibido el pedido 84. Hilos vivos: 5
+[05:30:23.412] Recibido el pedido 85. Hilos vivos: 5
+[05:30:23.412] Recibido el pedido 86. Hilos vivos: 5
+[05:30:23.412] Recibido el pedido 87. Hilos vivos: 5
+[05:30:23.412] Recibido el pedido 88. Hilos vivos: 5
+[05:30:23.412] Recibido el pedido 89. Hilos vivos: 5
+[05:30:23.412] Recibido el pedido 90. Hilos vivos: 5
+[05:30:23.413] Recibido el pedido 91. Hilos vivos: 5
+[05:30:23.413] Recibido el pedido 92. Hilos vivos: 5
+[05:30:23.413] Recibido el pedido 93. Hilos vivos: 5
+[05:30:23.413] Recibido el pedido 94. Hilos vivos: 5
+[05:30:23.413] Recibido el pedido 95. Hilos vivos: 5
+[05:30:23.414] Recibido el pedido 96. Hilos vivos: 5
+[05:30:23.414] Recibido el pedido 97. Hilos vivos: 5
+[05:30:23.414] Recibido el pedido 98. Hilos vivos: 5
+[05:30:23.414] Recibido el pedido 99. Hilos vivos: 5
+[05:30:23.414] Recibido el pedido 100. Hilos vivos: 5
+[05:30:23.414] Recibido el pedido 101. Hilos vivos: 5
+[05:30:23.414] Recibido el pedido 102. Hilos vivos: 5
+[05:30:23.415] Recibido el pedido 103. Hilos vivos: 5
+[05:30:23.415] Recibido el pedido 104. Hilos vivos: 5
+[05:30:23.415] Recibido el pedido 105. Hilos vivos: 5
+[05:30:23.415] Recibido el pedido 106. Hilos vivos: 5
+[05:30:23.415] Recibido el pedido 107. Hilos vivos: 5
+[05:30:23.415] Recibido el pedido 108. Hilos vivos: 5
+[05:30:23.416] Recibido el pedido 109. Hilos vivos: 5
+[05:30:23.416] Recibido el pedido 110. Hilos vivos: 5
+[05:30:23.416] Recibido el pedido 111. Hilos vivos: 5
+[05:30:23.416] Recibido el pedido 112. Hilos vivos: 5
+[05:30:23.416] Recibido el pedido 113. Hilos vivos: 5
+[05:30:23.416] Recibido el pedido 114. Hilos vivos: 5
+[05:30:23.416] Recibido el pedido 115. Hilos vivos: 5
+[05:30:23.417] Recibido el pedido 116. Hilos vivos: 5
+[05:30:23.417] Recibido el pedido 117. Hilos vivos: 5
+[05:30:23.417] Recibido el pedido 118. Hilos vivos: 5
+[05:30:23.417] Recibido el pedido 119. Hilos vivos: 5
+[05:30:23.417] Recibido el pedido 120. Hilos vivos: 5
+[05:30:23.418] Recibido el pedido 121. Hilos vivos: 5
+[05:30:23.418] Recibido el pedido 122. Hilos vivos: 5
+[05:30:23.418] Recibido el pedido 123. Hilos vivos: 5
+[05:30:23.418] Recibido el pedido 124. Hilos vivos: 5
+[05:30:23.418] Recibido el pedido 125. Hilos vivos: 5
+[05:30:23.419] Recibido el pedido 126. Hilos vivos: 5
+[05:30:23.419] Recibido el pedido 127. Hilos vivos: 5
+[05:30:23.419] Recibido el pedido 128. Hilos vivos: 5
+[05:30:23.419] Recibido el pedido 129. Hilos vivos: 5
+[05:30:23.419] Recibido el pedido 130. Hilos vivos: 5
+[05:30:23.419] Recibido el pedido 131. Hilos vivos: 5
+[05:30:23.420] Recibido el pedido 132. Hilos vivos: 5
+[05:30:23.420] Recibido el pedido 133. Hilos vivos: 5
+[05:30:23.420] Recibido el pedido 134. Hilos vivos: 5
+[05:30:23.420] Recibido el pedido 135. Hilos vivos: 5
+[05:30:23.420] Recibido el pedido 136. Hilos vivos: 5
+[05:30:23.421] Recibido el pedido 137. Hilos vivos: 5
+[05:30:23.421] Recibido el pedido 138. Hilos vivos: 5
+[05:30:23.421] Recibido el pedido 139. Hilos vivos: 5
+[05:30:23.421] Recibido el pedido 140. Hilos vivos: 5
+[05:30:23.421] Recibido el pedido 141. Hilos vivos: 5
+[05:30:23.421] Recibido el pedido 142. Hilos vivos: 5
+[05:30:23.421] Recibido el pedido 143. Hilos vivos: 5
+[05:30:23.422] Recibido el pedido 144. Hilos vivos: 5
+[05:30:23.422] Recibido el pedido 145. Hilos vivos: 5
+[05:30:23.422] Recibido el pedido 146. Hilos vivos: 5
+[05:30:23.422] Recibido el pedido 147. Hilos vivos: 5
+[05:30:23.422] Recibido el pedido 148. Hilos vivos: 5
+[05:30:23.422] Recibido el pedido 149. Hilos vivos: 5
+[05:30:23.423] Recibido el pedido 150. Hilos vivos: 5
+[05:30:23.423] Recibido el pedido 151. Hilos vivos: 5
+[05:30:23.423] Recibido el pedido 152. Hilos vivos: 5
+[05:30:23.423] Recibido el pedido 153. Hilos vivos: 5
+[05:30:23.423] Recibido el pedido 154. Hilos vivos: 5
+[05:30:23.423] Recibido el pedido 155. Hilos vivos: 5
+[05:30:23.423] Recibido el pedido 156. Hilos vivos: 5
+[05:30:23.424] Recibido el pedido 157. Hilos vivos: 5
+[05:30:23.424] Recibido el pedido 158. Hilos vivos: 5
+[05:30:23.424] Recibido el pedido 159. Hilos vivos: 5
+[05:30:23.424] Recibido el pedido 160. Hilos vivos: 5
+[05:30:23.424] Recibido el pedido 161. Hilos vivos: 5
+[05:30:23.424] Recibido el pedido 162. Hilos vivos: 5
+[05:30:23.425] Recibido el pedido 163. Hilos vivos: 5
+[05:30:23.425] Recibido el pedido 164. Hilos vivos: 5
+[05:30:23.425] Recibido el pedido 165. Hilos vivos: 5
+[05:30:23.425] Recibido el pedido 166. Hilos vivos: 5
+[05:30:23.426] Recibido el pedido 167. Hilos vivos: 5
+[05:30:23.426] Recibido el pedido 168. Hilos vivos: 5
+[05:30:23.426] Recibido el pedido 169. Hilos vivos: 5
+[05:30:23.426] Recibido el pedido 170. Hilos vivos: 5
+[05:30:23.426] Recibido el pedido 171. Hilos vivos: 5
+[05:30:23.426] Recibido el pedido 172. Hilos vivos: 5
+[05:30:23.426] Recibido el pedido 173. Hilos vivos: 5
+[05:30:23.427] Recibido el pedido 174. Hilos vivos: 5
+[05:30:23.427] Recibido el pedido 175. Hilos vivos: 5
+[05:30:23.427] Recibido el pedido 176. Hilos vivos: 5
+[05:30:23.427] Recibido el pedido 177. Hilos vivos: 5
+[05:30:23.427] Recibido el pedido 178. Hilos vivos: 5
+[05:30:23.427] Recibido el pedido 179. Hilos vivos: 5
+[05:30:23.427] Recibido el pedido 180. Hilos vivos: 5
+[05:30:23.428] Recibido el pedido 181. Hilos vivos: 5
+[05:30:23.428] Recibido el pedido 182. Hilos vivos: 5
+[05:30:23.428] Recibido el pedido 183. Hilos vivos: 5
+[05:30:23.428] Recibido el pedido 184. Hilos vivos: 5
+[05:30:23.428] Recibido el pedido 185. Hilos vivos: 5
+[05:30:23.428] Recibido el pedido 186. Hilos vivos: 5
+[05:30:23.429] Recibido el pedido 187. Hilos vivos: 5
+[05:30:23.429] Recibido el pedido 188. Hilos vivos: 5
+[05:30:23.429] Recibido el pedido 189. Hilos vivos: 5
+[05:30:23.429] Recibido el pedido 190. Hilos vivos: 5
+[05:30:23.429] Recibido el pedido 191. Hilos vivos: 5
+[05:30:23.429] Recibido el pedido 192. Hilos vivos: 5
+[05:30:23.430] Recibido el pedido 193. Hilos vivos: 5
+[05:30:23.430] Recibido el pedido 194. Hilos vivos: 5
+[05:30:23.430] Recibido el pedido 195. Hilos vivos: 5
+[05:30:23.430] Recibido el pedido 196. Hilos vivos: 5
+[05:30:23.430] Recibido el pedido 197. Hilos vivos: 5
+[05:30:23.430] Recibido el pedido 198. Hilos vivos: 5
+[05:30:23.430] Recibido el pedido 199. Hilos vivos: 5
+[05:30:23.431] Recibido el pedido 200. Hilos vivos: 5
+[05:30:23.431] Recibido el pedido 201. Hilos vivos: 5
+[05:30:23.431] Recibido el pedido 202. Hilos vivos: 5
+[05:30:23.435] Servidor detenido tras 202 pedidos
+[05:30:25.407] pool-1-thread-3 procesó con éxito el Pedido { ID: 2 | Producto: moto | Cantidad: 2 }
+[05:30:25.407] pool-1-thread-2 procesó con éxito el Pedido { ID: 1 | Producto: valet | Cantidad: 2 }
+[05:30:25.407] pool-1-thread-3 terminó
+[05:30:25.407] pool-1-thread-2 terminó
+[05:30:25.407] pool-1-thread-4 procesó con éxito el Pedido { ID: 3 | Producto: camioneta | Cantidad: 1 }
+[05:30:25.407] pool-1-thread-2 empieza a atender: 6,valet,2
+[05:30:25.407] pool-1-thread-4 terminó
+[05:30:25.407] pool-1-thread-3 empieza a atender: 5,camioneta,1
+[05:30:25.407] pool-1-thread-1 procesó con éxito el Pedido { ID: 4 | Producto: camioneta | Cantidad: 2 }
+[05:30:25.408] pool-1-thread-4 empieza a atender: 7,moto,2
+[05:30:25.408] pool-1-thread-1 terminó
+[05:30:25.408] pool-1-thread-1 empieza a atender: 8,bus,1
+[05:30:27.408] pool-1-thread-2 procesó con éxito el Pedido { ID: 6 | Producto: valet | Cantidad: 2 }
+[05:30:27.408] pool-1-thread-3 procesó con éxito el Pedido { ID: 5 | Producto: camioneta | Cantidad: 1 }
+[05:30:27.408] pool-1-thread-4 procesó con éxito el Pedido { ID: 7 | Producto: moto | Cantidad: 2 }
+[05:30:27.408] pool-1-thread-2 terminó
+[05:30:27.409] pool-1-thread-3 terminó
+[05:30:27.409] pool-1-thread-1 procesó con éxito el Pedido { ID: 8 | Producto: bus | Cantidad: 1 }
+[05:30:27.409] pool-1-thread-4 terminó
+[05:30:27.409] pool-1-thread-1 terminó
+[05:30:27.409] pool-1-thread-2 empieza a atender: 9,valet,2
+[05:30:27.409] pool-1-thread-3 empieza a atender: 10,valet,3
+[05:30:27.410] pool-1-thread-1 empieza a atender: 12,bus,1
+[05:30:27.410] pool-1-thread-4 empieza a atender: 11,auto,3
+[05:30:29.410] pool-1-thread-2 procesó con éxito el Pedido { ID: 9 | Producto: valet | Cantidad: 2 }
+[05:30:29.410] pool-1-thread-3 procesó con éxito el Pedido { ID: 10 | Producto: valet | Cantidad: 3 }
+[05:30:29.410] pool-1-thread-1 procesó con éxito el Pedido { ID: 12 | Producto: bus | Cantidad: 1 }
+[05:30:29.411] pool-1-thread-1 terminó
+[05:30:29.410] pool-1-thread-4 procesó con éxito el Pedido { ID: 11 | Producto: auto | Cantidad: 3 }
+[05:30:29.410] pool-1-thread-2 terminó
+[05:30:29.411] pool-1-thread-4 terminó
+[05:30:29.411] pool-1-thread-3 terminó
+[05:30:29.411] pool-1-thread-2 empieza a atender: 14,moto,2
+[05:30:29.411] pool-1-thread-1 empieza a atender: 13,auto,3
+[05:30:29.411] pool-1-thread-4 empieza a atender: 15,moto,1
+[05:30:29.411] pool-1-thread-3 empieza a atender: 16,bus,3
+[05:30:31.412] pool-1-thread-4 procesó con éxito el Pedido { ID: 15 | Producto: moto | Cantidad: 1 }
+[05:30:31.412] pool-1-thread-2 procesó con éxito el Pedido { ID: 14 | Producto: moto | Cantidad: 2 }
+[05:30:31.412] pool-1-thread-1 procesó con éxito el Pedido { ID: 13 | Producto: auto | Cantidad: 3 }
+[05:30:31.412] pool-1-thread-4 terminó
+[05:30:31.412] pool-1-thread-1 terminó
+[05:30:31.412] pool-1-thread-2 terminó
+[05:30:31.413] pool-1-thread-4 empieza a atender: 17,camioneta,3
+[05:30:31.413] pool-1-thread-1 empieza a atender: 18,moto,3
+[05:30:31.413] pool-1-thread-2 empieza a atender: 19,valet,2
+[05:30:31.412] pool-1-thread-3 procesó con éxito el Pedido { ID: 16 | Producto: bus | Cantidad: 3 }
+[05:30:31.416] pool-1-thread-3 terminó
+[05:30:31.416] pool-1-thread-3 empieza a atender: 20,bus,1
+[05:30:33.413] pool-1-thread-4 procesó con éxito el Pedido { ID: 17 | Producto: camioneta | Cantidad: 3 }
+[05:30:33.414] pool-1-thread-2 procesó con éxito el Pedido { ID: 19 | Producto: valet | Cantidad: 2 }
+[05:30:33.414] pool-1-thread-1 procesó con éxito el Pedido { ID: 18 | Producto: moto | Cantidad: 3 }
+[05:30:33.414] pool-1-thread-4 terminó
+[05:30:33.414] pool-1-thread-2 terminó
+[05:30:33.415] pool-1-thread-4 empieza a atender: 21,auto,2
+[05:30:33.415] pool-1-thread-1 terminó
+[05:30:33.415] pool-1-thread-2 empieza a atender: 22,bus,2
+[05:30:33.415] pool-1-thread-1 empieza a atender: 23,moto,2
+[05:30:33.417] pool-1-thread-3 procesó con éxito el Pedido { ID: 20 | Producto: bus | Cantidad: 1 }
+[05:30:33.417] pool-1-thread-3 terminó
+[05:30:33.417] pool-1-thread-3 empieza a atender: 24,bus,2
+[05:30:35.415] pool-1-thread-4 procesó con éxito el Pedido { ID: 21 | Producto: auto | Cantidad: 2 }
+[05:30:35.415] pool-1-thread-2 procesó con éxito el Pedido { ID: 22 | Producto: bus | Cantidad: 2 }
+[05:30:35.416] pool-1-thread-4 terminó
+[05:30:35.416] pool-1-thread-2 terminó
+[05:30:35.416] pool-1-thread-4 empieza a atender: 25,bus,3
+[05:30:35.416] pool-1-thread-1 procesó con éxito el Pedido { ID: 23 | Producto: moto | Cantidad: 2 }
+[05:30:35.416] pool-1-thread-2 empieza a atender: 26,moto,3
+[05:30:35.416] pool-1-thread-1 terminó
+[05:30:35.417] pool-1-thread-1 empieza a atender: 27,moto,1
+[05:30:35.417] pool-1-thread-3 procesó con éxito el Pedido { ID: 24 | Producto: bus | Cantidad: 2 }
+[05:30:35.417] pool-1-thread-3 terminó
+[05:30:35.418] pool-1-thread-3 empieza a atender: 28,camioneta,1
+[05:30:37.417] pool-1-thread-4 procesó con éxito el Pedido { ID: 25 | Producto: bus | Cantidad: 3 }
+[05:30:37.417] pool-1-thread-1 procesó con éxito el Pedido { ID: 27 | Producto: moto | Cantidad: 1 }
+[05:30:37.417] pool-1-thread-2 procesó con éxito el Pedido { ID: 26 | Producto: moto | Cantidad: 3 }
+[05:30:37.417] pool-1-thread-4 terminó
+[05:30:37.417] pool-1-thread-1 terminó
+[05:30:37.418] pool-1-thread-3 procesó con éxito el Pedido { ID: 28 | Producto: camioneta | Cantidad: 1 }
+[05:30:37.418] pool-1-thread-2 terminó
+[05:30:37.418] pool-1-thread-4 empieza a atender: 29,bus,3
+[05:30:37.418] pool-1-thread-1 empieza a atender: 30,moto,3
+[05:30:37.418] pool-1-thread-3 terminó
+[05:30:37.419] pool-1-thread-2 empieza a atender: 31,moto,1
+[05:30:37.419] pool-1-thread-3 empieza a atender: 32,bus,3
+[05:30:39.419] pool-1-thread-1 procesó con éxito el Pedido { ID: 30 | Producto: moto | Cantidad: 3 }
+[05:30:39.420] pool-1-thread-1 terminó
+[05:30:39.420] pool-1-thread-1 empieza a atender: 33,auto,1
+[05:30:39.420] pool-1-thread-2 procesó con éxito el Pedido { ID: 31 | Producto: moto | Cantidad: 1 }
+[05:30:39.420] pool-1-thread-4 procesó con éxito el Pedido { ID: 29 | Producto: bus | Cantidad: 3 }
+[05:30:39.420] pool-1-thread-4 terminó
+[05:30:39.421] pool-1-thread-4 empieza a atender: 34,auto,2
+[05:30:39.420] pool-1-thread-3 procesó con éxito el Pedido { ID: 32 | Producto: bus | Cantidad: 3 }
+[05:30:39.420] pool-1-thread-2 terminó
+[05:30:39.421] pool-1-thread-3 terminó
+[05:30:39.421] pool-1-thread-2 empieza a atender: 35,valet,2
+[05:30:39.421] pool-1-thread-3 empieza a atender: 36,valet,1
+[05:30:41.421] pool-1-thread-1 procesó con éxito el Pedido { ID: 33 | Producto: auto | Cantidad: 1 }
+[05:30:41.421] pool-1-thread-1 terminó
+[05:30:41.421] pool-1-thread-4 procesó con éxito el Pedido { ID: 34 | Producto: auto | Cantidad: 2 }
+[05:30:41.421] pool-1-thread-1 empieza a atender: 37,moto,2
+[05:30:41.421] pool-1-thread-4 terminó
+[05:30:41.421] pool-1-thread-4 empieza a atender: 38,bus,2
+[05:30:41.422] pool-1-thread-2 procesó con éxito el Pedido { ID: 35 | Producto: valet | Cantidad: 2 }
+[05:30:41.422] pool-1-thread-2 terminó
+[05:30:41.422] pool-1-thread-2 empieza a atender: 39,valet,2
+[05:30:41.422] pool-1-thread-3 procesó con éxito el Pedido { ID: 36 | Producto: valet | Cantidad: 1 }
+[05:30:41.422] pool-1-thread-3 terminó
+[05:30:41.422] pool-1-thread-3 empieza a atender: 40,camioneta,1
+[05:30:43.422] pool-1-thread-1 procesó con éxito el Pedido { ID: 37 | Producto: moto | Cantidad: 2 }
+[05:30:43.422] pool-1-thread-4 procesó con éxito el Pedido { ID: 38 | Producto: bus | Cantidad: 2 }
+[05:30:43.422] pool-1-thread-1 terminó
+[05:30:43.422] pool-1-thread-4 terminó
+[05:30:43.422] pool-1-thread-2 procesó con éxito el Pedido { ID: 39 | Producto: valet | Cantidad: 2 }
+[05:30:43.422] pool-1-thread-1 empieza a atender: 41,moto,3
+[05:30:43.422] pool-1-thread-4 empieza a atender: 42,camioneta,2
+[05:30:43.423] pool-1-thread-2 terminó
+[05:30:43.423] pool-1-thread-3 procesó con éxito el Pedido { ID: 40 | Producto: camioneta | Cantidad: 1 }
+[05:30:43.423] pool-1-thread-3 terminó
+[05:30:43.423] pool-1-thread-2 empieza a atender: 43,valet,2
+[05:30:43.423] pool-1-thread-3 empieza a atender: 44,auto,3
+[05:30:45.423] pool-1-thread-1 procesó con éxito el Pedido { ID: 41 | Producto: moto | Cantidad: 3 }
+[05:30:45.423] pool-1-thread-2 procesó con éxito el Pedido { ID: 43 | Producto: valet | Cantidad: 2 }
+[05:30:45.424] pool-1-thread-1 terminó
+[05:30:45.423] pool-1-thread-4 procesó con éxito el Pedido { ID: 42 | Producto: camioneta | Cantidad: 2 }
+[05:30:45.424] pool-1-thread-1 empieza a atender: 45,moto,3
+[05:30:45.424] pool-1-thread-3 procesó con éxito el Pedido { ID: 44 | Producto: auto | Cantidad: 3 }
+[05:30:45.424] pool-1-thread-2 terminó
+[05:30:45.424] pool-1-thread-4 terminó
+[05:30:45.425] pool-1-thread-2 empieza a atender: 46,moto,1
+[05:30:45.425] pool-1-thread-4 empieza a atender: 47,valet,2
+[05:30:45.425] pool-1-thread-3 terminó
+[05:30:45.426] pool-1-thread-3 empieza a atender: 48,auto,3
+[05:30:47.425] pool-1-thread-1 procesó con éxito el Pedido { ID: 45 | Producto: moto | Cantidad: 3 }
+[05:30:47.425] pool-1-thread-1 terminó
+[05:30:47.426] pool-1-thread-1 empieza a atender: 49,camioneta,2
+[05:30:47.426] pool-1-thread-2 procesó con éxito el Pedido { ID: 46 | Producto: moto | Cantidad: 1 }
+[05:30:47.426] pool-1-thread-4 procesó con éxito el Pedido { ID: 47 | Producto: valet | Cantidad: 2 }
+[05:30:47.426] pool-1-thread-2 terminó
+[05:30:47.426] pool-1-thread-4 terminó
+[05:30:47.426] pool-1-thread-3 procesó con éxito el Pedido { ID: 48 | Producto: auto | Cantidad: 3 }
+[05:30:47.426] pool-1-thread-2 empieza a atender: 50,bus,1
+[05:30:47.426] pool-1-thread-3 terminó
+[05:30:47.426] pool-1-thread-4 empieza a atender: 51,moto,1
+[05:30:47.427] pool-1-thread-3 empieza a atender: 52,auto,2
+[05:30:49.426] pool-1-thread-1 procesó con éxito el Pedido { ID: 49 | Producto: camioneta | Cantidad: 2 }
+[05:30:49.426] pool-1-thread-1 terminó
+[05:30:49.427] pool-1-thread-1 empieza a atender: 53,moto,1
+[05:30:49.427] pool-1-thread-4 procesó con éxito el Pedido { ID: 51 | Producto: moto | Cantidad: 1 }
+[05:30:49.427] pool-1-thread-2 procesó con éxito el Pedido { ID: 50 | Producto: bus | Cantidad: 1 }
+[05:30:49.427] pool-1-thread-4 terminó
+[05:30:49.427] pool-1-thread-2 terminó
+[05:30:49.427] pool-1-thread-3 procesó con éxito el Pedido { ID: 52 | Producto: auto | Cantidad: 2 }
+[05:30:49.427] pool-1-thread-4 empieza a atender: 54,auto,3
+[05:30:49.427] pool-1-thread-3 terminó
+[05:30:49.427] pool-1-thread-2 empieza a atender: 55,auto,1
+[05:30:49.428] pool-1-thread-3 empieza a atender: 56,auto,3
+[05:30:51.427] pool-1-thread-1 procesó con éxito el Pedido { ID: 53 | Producto: moto | Cantidad: 1 }
+[05:30:51.427] pool-1-thread-1 terminó
+[05:30:51.427] pool-1-thread-1 empieza a atender: 57,auto,3
+[05:30:51.428] pool-1-thread-4 procesó con éxito el Pedido { ID: 54 | Producto: auto | Cantidad: 3 }
+[05:30:51.428] pool-1-thread-2 procesó con éxito el Pedido { ID: 55 | Producto: auto | Cantidad: 1 }
+[05:30:51.428] pool-1-thread-4 terminó
+[05:30:51.428] pool-1-thread-3 procesó con éxito el Pedido { ID: 56 | Producto: auto | Cantidad: 3 }
+[05:30:51.428] pool-1-thread-2 terminó
+[05:30:51.428] pool-1-thread-3 terminó
+[05:30:51.428] pool-1-thread-2 empieza a atender: 59,bus,3
+[05:30:51.428] pool-1-thread-4 empieza a atender: 58,bus,3
+[05:30:51.428] pool-1-thread-3 empieza a atender: 60,camioneta,1
+[05:30:53.428] pool-1-thread-1 procesó con éxito el Pedido { ID: 57 | Producto: auto | Cantidad: 3 }
+[05:30:53.428] pool-1-thread-1 terminó
+[05:30:53.428] pool-1-thread-1 empieza a atender: 61,auto,2
+[05:30:53.429] pool-1-thread-3 procesó con éxito el Pedido { ID: 60 | Producto: camioneta | Cantidad: 1 }
+[05:30:53.429] pool-1-thread-2 procesó con éxito el Pedido { ID: 59 | Producto: bus | Cantidad: 3 }
+[05:30:53.429] pool-1-thread-2 terminó
+[05:30:53.429] pool-1-thread-4 procesó con éxito el Pedido { ID: 58 | Producto: bus | Cantidad: 3 }
+[05:30:53.429] pool-1-thread-3 terminó
+[05:30:53.429] pool-1-thread-2 empieza a atender: 62,valet,1
+[05:30:53.429] pool-1-thread-4 terminó
+[05:30:53.430] pool-1-thread-3 empieza a atender: 63,valet,1
+[05:30:53.430] pool-1-thread-4 empieza a atender: 64,camioneta,1
+[05:30:55.429] pool-1-thread-1 procesó con éxito el Pedido { ID: 61 | Producto: auto | Cantidad: 2 }
+[05:30:55.429] pool-1-thread-1 terminó
+[05:30:55.429] pool-1-thread-1 empieza a atender: 65,camioneta,1
+[05:30:55.430] pool-1-thread-2 procesó con éxito el Pedido { ID: 62 | Producto: valet | Cantidad: 1 }
+[05:30:55.430] pool-1-thread-3 procesó con éxito el Pedido { ID: 63 | Producto: valet | Cantidad: 1 }
+[05:30:55.430] pool-1-thread-2 terminó
+[05:30:55.431] pool-1-thread-3 terminó
+[05:30:55.431] pool-1-thread-4 procesó con éxito el Pedido { ID: 64 | Producto: camioneta | Cantidad: 1 }
+[05:30:55.431] pool-1-thread-2 empieza a atender: 66,camioneta,3
+[05:30:55.431] pool-1-thread-4 terminó
+[05:30:55.431] pool-1-thread-3 empieza a atender: 67,camioneta,3
+[05:30:55.431] pool-1-thread-4 empieza a atender: 68,moto,3
+[05:30:57.430] pool-1-thread-1 procesó con éxito el Pedido { ID: 65 | Producto: camioneta | Cantidad: 1 }
+[05:30:57.430] pool-1-thread-1 terminó
+[05:30:57.430] pool-1-thread-1 empieza a atender: 69,valet,2
+[05:30:57.431] pool-1-thread-2 procesó con éxito el Pedido { ID: 66 | Producto: camioneta | Cantidad: 3 }
+[05:30:57.431] pool-1-thread-3 procesó con éxito el Pedido { ID: 67 | Producto: camioneta | Cantidad: 3 }
+[05:30:57.432] pool-1-thread-3 terminó
+[05:30:57.431] pool-1-thread-4 procesó con éxito el Pedido { ID: 68 | Producto: moto | Cantidad: 3 }
+[05:30:57.432] pool-1-thread-4 terminó
+[05:30:57.432] pool-1-thread-2 terminó
+[05:30:57.432] pool-1-thread-3 empieza a atender: 70,valet,1
+[05:30:57.432] pool-1-thread-4 empieza a atender: 71,auto,2
+[05:30:57.433] pool-1-thread-2 empieza a atender: 72,moto,2
+[05:30:59.431] pool-1-thread-1 procesó con éxito el Pedido { ID: 69 | Producto: valet | Cantidad: 2 }
+[05:30:59.431] pool-1-thread-1 terminó
+[05:30:59.431] pool-1-thread-1 empieza a atender: 73,bus,3
+[05:30:59.433] pool-1-thread-3 procesó con éxito el Pedido { ID: 70 | Producto: valet | Cantidad: 1 }
+[05:30:59.433] pool-1-thread-3 terminó
+[05:30:59.433] pool-1-thread-2 procesó con éxito el Pedido { ID: 72 | Producto: moto | Cantidad: 2 }
+[05:30:59.433] pool-1-thread-4 procesó con éxito el Pedido { ID: 71 | Producto: auto | Cantidad: 2 }
+[05:30:59.434] pool-1-thread-2 terminó
+[05:30:59.433] pool-1-thread-3 empieza a atender: 74,moto,1
+[05:30:59.434] pool-1-thread-4 terminó
+[05:30:59.434] pool-1-thread-2 empieza a atender: 75,bus,2
+[05:30:59.434] pool-1-thread-4 empieza a atender: 76,auto,3
+[05:31:01.432] pool-1-thread-1 procesó con éxito el Pedido { ID: 73 | Producto: bus | Cantidad: 3 }
+[05:31:01.432] pool-1-thread-1 terminó
+[05:31:01.432] pool-1-thread-1 empieza a atender: 77,bus,3
+[05:31:01.434] pool-1-thread-3 procesó con éxito el Pedido { ID: 74 | Producto: moto | Cantidad: 1 }
+[05:31:01.434] pool-1-thread-3 terminó
+[05:31:01.434] pool-1-thread-3 empieza a atender: 78,auto,2
+[05:31:01.434] pool-1-thread-4 procesó con éxito el Pedido { ID: 76 | Producto: auto | Cantidad: 3 }
+[05:31:01.434] pool-1-thread-2 procesó con éxito el Pedido { ID: 75 | Producto: bus | Cantidad: 2 }
+[05:31:01.435] pool-1-thread-4 terminó
+[05:31:01.435] pool-1-thread-2 terminó
+[05:31:01.435] pool-1-thread-4 empieza a atender: 79,bus,1
+[05:31:01.435] pool-1-thread-2 empieza a atender: 80,bus,2
+[05:31:03.433] pool-1-thread-1 procesó con éxito el Pedido { ID: 77 | Producto: bus | Cantidad: 3 }
+[05:31:03.433] pool-1-thread-1 terminó
+[05:31:03.433] pool-1-thread-1 empieza a atender: 81,auto,3
+[05:31:03.435] pool-1-thread-3 procesó con éxito el Pedido { ID: 78 | Producto: auto | Cantidad: 2 }
+[05:31:03.435] pool-1-thread-3 terminó
+[05:31:03.435] pool-1-thread-3 empieza a atender: 82,moto,3
+[05:31:03.435] pool-1-thread-2 procesó con éxito el Pedido { ID: 80 | Producto: bus | Cantidad: 2 }
+[05:31:03.435] pool-1-thread-4 procesó con éxito el Pedido { ID: 79 | Producto: bus | Cantidad: 1 }
+[05:31:03.435] pool-1-thread-2 terminó
+[05:31:03.435] pool-1-thread-4 terminó
+[05:31:03.435] pool-1-thread-2 empieza a atender: 83,camioneta,2
+[05:31:03.436] pool-1-thread-4 empieza a atender: 84,moto,1
+[05:31:05.433] pool-1-thread-1 procesó con éxito el Pedido { ID: 81 | Producto: auto | Cantidad: 3 }
+[05:31:05.434] pool-1-thread-1 terminó
+[05:31:05.434] pool-1-thread-1 empieza a atender: 85,valet,2
+[05:31:05.435] pool-1-thread-3 procesó con éxito el Pedido { ID: 82 | Producto: moto | Cantidad: 3 }
+[05:31:05.435] pool-1-thread-3 terminó
+[05:31:05.435] pool-1-thread-3 empieza a atender: 86,moto,1
+[05:31:05.436] pool-1-thread-4 procesó con éxito el Pedido { ID: 84 | Producto: moto | Cantidad: 1 }
+[05:31:05.436] pool-1-thread-4 terminó
+[05:31:05.436] pool-1-thread-2 procesó con éxito el Pedido { ID: 83 | Producto: camioneta | Cantidad: 2 }
+[05:31:05.436] pool-1-thread-4 empieza a atender: 87,bus,2
+[05:31:05.436] pool-1-thread-2 terminó
+[05:31:05.436] pool-1-thread-2 empieza a atender: 88,auto,3
+[05:31:07.434] pool-1-thread-1 procesó con éxito el Pedido { ID: 85 | Producto: valet | Cantidad: 2 }
+[05:31:07.434] pool-1-thread-1 terminó
+[05:31:07.434] pool-1-thread-1 empieza a atender: 89,auto,1
+[05:31:07.436] pool-1-thread-3 procesó con éxito el Pedido { ID: 86 | Producto: moto | Cantidad: 1 }
+[05:31:07.436] pool-1-thread-3 terminó
+[05:31:07.436] pool-1-thread-3 empieza a atender: 90,bus,1
+[05:31:07.437] pool-1-thread-4 procesó con éxito el Pedido { ID: 87 | Producto: bus | Cantidad: 2 }
+[05:31:07.437] pool-1-thread-2 procesó con éxito el Pedido { ID: 88 | Producto: auto | Cantidad: 3 }
+[05:31:07.437] pool-1-thread-2 terminó
+[05:31:07.437] pool-1-thread-4 terminó
+[05:31:07.437] pool-1-thread-2 empieza a atender: 91,valet,3
+[05:31:07.437] pool-1-thread-4 empieza a atender: 92,valet,2
+[05:31:09.435] pool-1-thread-1 procesó con éxito el Pedido { ID: 89 | Producto: auto | Cantidad: 1 }
+[05:31:09.435] pool-1-thread-1 terminó
+[05:31:09.435] pool-1-thread-1 empieza a atender: 93,valet,1
+[05:31:09.436] pool-1-thread-3 procesó con éxito el Pedido { ID: 90 | Producto: bus | Cantidad: 1 }
+[05:31:09.437] pool-1-thread-3 terminó
+[05:31:09.437] pool-1-thread-3 empieza a atender: 94,moto,1
+[05:31:09.438] pool-1-thread-2 procesó con éxito el Pedido { ID: 91 | Producto: valet | Cantidad: 3 }
+[05:31:09.438] pool-1-thread-2 terminó
+[05:31:09.438] pool-1-thread-4 procesó con éxito el Pedido { ID: 92 | Producto: valet | Cantidad: 2 }
+[05:31:09.438] pool-1-thread-2 empieza a atender: 95,camioneta,2
+[05:31:09.438] pool-1-thread-4 terminó
+[05:31:09.438] pool-1-thread-4 empieza a atender: 96,auto,2
+[05:31:11.436] pool-1-thread-1 procesó con éxito el Pedido { ID: 93 | Producto: valet | Cantidad: 1 }
+[05:31:11.436] pool-1-thread-1 terminó
+[05:31:11.436] pool-1-thread-1 empieza a atender: 97,camioneta,3
+[05:31:11.437] pool-1-thread-3 procesó con éxito el Pedido { ID: 94 | Producto: moto | Cantidad: 1 }
+[05:31:11.437] pool-1-thread-3 terminó
+[05:31:11.437] pool-1-thread-3 empieza a atender: 98,camioneta,2
+[05:31:11.438] pool-1-thread-2 procesó con éxito el Pedido { ID: 95 | Producto: camioneta | Cantidad: 2 }
+[05:31:11.439] pool-1-thread-4 procesó con éxito el Pedido { ID: 96 | Producto: auto | Cantidad: 2 }
+[05:31:11.439] pool-1-thread-4 terminó
+[05:31:11.439] pool-1-thread-2 terminó
+[05:31:11.439] pool-1-thread-4 empieza a atender: 99,auto,3
+[05:31:11.439] pool-1-thread-2 empieza a atender: 100,camioneta,1
+[05:31:13.437] pool-1-thread-1 procesó con éxito el Pedido { ID: 97 | Producto: camioneta | Cantidad: 3 }
+[05:31:13.437] pool-1-thread-1 terminó
+[05:31:13.437] pool-1-thread-1 empieza a atender: 101,camioneta,3
+[05:31:13.438] pool-1-thread-3 procesó con éxito el Pedido { ID: 98 | Producto: camioneta | Cantidad: 2 }
+[05:31:13.438] pool-1-thread-3 terminó
+[05:31:13.438] pool-1-thread-3 empieza a atender: 102,auto,3
+[05:31:13.440] pool-1-thread-4 procesó con éxito el Pedido { ID: 99 | Producto: auto | Cantidad: 3 }
+[05:31:13.440] pool-1-thread-2 procesó con éxito el Pedido { ID: 100 | Producto: camioneta | Cantidad: 1 }
+[05:31:13.440] pool-1-thread-4 terminó
+[05:31:13.440] pool-1-thread-2 terminó
+[05:31:13.440] pool-1-thread-4 empieza a atender: 103,valet,1
+[05:31:13.440] pool-1-thread-2 empieza a atender: 104,auto,3
+[05:31:15.438] pool-1-thread-1 procesó con éxito el Pedido { ID: 101 | Producto: camioneta | Cantidad: 3 }
+[05:31:15.438] pool-1-thread-3 procesó con éxito el Pedido { ID: 102 | Producto: auto | Cantidad: 3 }
+[05:31:15.439] pool-1-thread-1 terminó
+[05:31:15.439] pool-1-thread-3 terminó
+[05:31:15.439] pool-1-thread-1 empieza a atender: 105,bus,1
+[05:31:15.439] pool-1-thread-3 empieza a atender: 106,auto,1
+[05:31:15.441] pool-1-thread-2 procesó con éxito el Pedido { ID: 104 | Producto: auto | Cantidad: 3 }
+[05:31:15.441] pool-1-thread-4 procesó con éxito el Pedido { ID: 103 | Producto: valet | Cantidad: 1 }
+[05:31:15.441] pool-1-thread-2 terminó
+[05:31:15.441] pool-1-thread-4 terminó
+[05:31:15.441] pool-1-thread-2 empieza a atender: 107,valet,2
+[05:31:15.441] pool-1-thread-4 empieza a atender: 108,moto,3
+[05:31:17.440] pool-1-thread-3 procesó con éxito el Pedido { ID: 106 | Producto: auto | Cantidad: 1 }
+[05:31:17.440] pool-1-thread-1 procesó con éxito el Pedido { ID: 105 | Producto: bus | Cantidad: 1 }
+[05:31:17.440] pool-1-thread-3 terminó
+[05:31:17.440] pool-1-thread-1 terminó
+[05:31:17.440] pool-1-thread-3 empieza a atender: 109,valet,1
+[05:31:17.440] pool-1-thread-1 empieza a atender: 110,moto,2
+[05:31:17.442] pool-1-thread-2 procesó con éxito el Pedido { ID: 107 | Producto: valet | Cantidad: 2 }
+[05:31:17.442] pool-1-thread-2 terminó
+[05:31:17.442] pool-1-thread-4 procesó con éxito el Pedido { ID: 108 | Producto: moto | Cantidad: 3 }
+[05:31:17.442] pool-1-thread-2 empieza a atender: 111,camioneta,3
+[05:31:17.442] pool-1-thread-4 terminó
+[05:31:17.442] pool-1-thread-4 empieza a atender: 112,valet,3
+[05:31:19.441] pool-1-thread-1 procesó con éxito el Pedido { ID: 110 | Producto: moto | Cantidad: 2 }
+[05:31:19.441] pool-1-thread-3 procesó con éxito el Pedido { ID: 109 | Producto: valet | Cantidad: 1 }
+[05:31:19.441] pool-1-thread-3 terminó
+[05:31:19.442] pool-1-thread-3 empieza a atender: 113,bus,1
+[05:31:19.442] pool-1-thread-2 procesó con éxito el Pedido { ID: 111 | Producto: camioneta | Cantidad: 3 }
+[05:31:19.442] pool-1-thread-2 terminó
+[05:31:19.442] pool-1-thread-4 procesó con éxito el Pedido { ID: 112 | Producto: valet | Cantidad: 3 }
+[05:31:19.442] pool-1-thread-4 terminó
+[05:31:19.442] pool-1-thread-4 empieza a atender: 115,valet,3
+[05:31:19.441] pool-1-thread-1 terminó
+[05:31:19.442] pool-1-thread-2 empieza a atender: 114,auto,1
+[05:31:19.443] pool-1-thread-1 empieza a atender: 116,bus,3
+[05:31:21.442] pool-1-thread-3 procesó con éxito el Pedido { ID: 113 | Producto: bus | Cantidad: 1 }
+[05:31:21.442] pool-1-thread-3 terminó
+[05:31:21.442] pool-1-thread-3 empieza a atender: 117,camioneta,1
+[05:31:21.443] pool-1-thread-4 procesó con éxito el Pedido { ID: 115 | Producto: valet | Cantidad: 3 }
+[05:31:21.443] pool-1-thread-4 terminó
+[05:31:21.443] pool-1-thread-4 empieza a atender: 118,moto,1
+[05:31:21.443] pool-1-thread-2 procesó con éxito el Pedido { ID: 114 | Producto: auto | Cantidad: 1 }
+[05:31:21.443] pool-1-thread-2 terminó
+[05:31:21.443] pool-1-thread-1 procesó con éxito el Pedido { ID: 116 | Producto: bus | Cantidad: 3 }
+[05:31:21.443] pool-1-thread-2 empieza a atender: 119,camioneta,1
+[05:31:21.443] pool-1-thread-1 terminó
+[05:31:21.443] pool-1-thread-1 empieza a atender: 120,camioneta,1
+[05:31:23.443] pool-1-thread-3 procesó con éxito el Pedido { ID: 117 | Producto: camioneta | Cantidad: 1 }
+[05:31:23.443] pool-1-thread-3 terminó
+[05:31:23.443] pool-1-thread-3 empieza a atender: 121,camioneta,3
+[05:31:23.443] pool-1-thread-4 procesó con éxito el Pedido { ID: 118 | Producto: moto | Cantidad: 1 }
+[05:31:23.443] pool-1-thread-2 procesó con éxito el Pedido { ID: 119 | Producto: camioneta | Cantidad: 1 }
+[05:31:23.443] pool-1-thread-1 procesó con éxito el Pedido { ID: 120 | Producto: camioneta | Cantidad: 1 }
+[05:31:23.443] pool-1-thread-4 terminó
+[05:31:23.443] pool-1-thread-1 terminó
+[05:31:23.443] pool-1-thread-2 terminó
+[05:31:23.443] pool-1-thread-4 empieza a atender: 122,auto,3
+[05:31:23.443] pool-1-thread-2 empieza a atender: 124,camioneta,2
+[05:31:23.443] pool-1-thread-1 empieza a atender: 123,auto,2
+[05:31:25.443] pool-1-thread-3 procesó con éxito el Pedido { ID: 121 | Producto: camioneta | Cantidad: 3 }
+[05:31:25.443] pool-1-thread-3 terminó
+[05:31:25.443] pool-1-thread-3 empieza a atender: 125,camioneta,3
+[05:31:25.444] pool-1-thread-2 procesó con éxito el Pedido { ID: 124 | Producto: camioneta | Cantidad: 2 }
+[05:31:25.444] pool-1-thread-2 terminó
+[05:31:25.444] pool-1-thread-2 empieza a atender: 126,auto,1
+[05:31:25.444] pool-1-thread-1 procesó con éxito el Pedido { ID: 123 | Producto: auto | Cantidad: 2 }
+[05:31:25.444] pool-1-thread-1 terminó
+[05:31:25.444] pool-1-thread-4 procesó con éxito el Pedido { ID: 122 | Producto: auto | Cantidad: 3 }
+[05:31:25.444] pool-1-thread-1 empieza a atender: 127,moto,1
+[05:31:25.444] pool-1-thread-4 terminó
+[05:31:25.444] pool-1-thread-4 empieza a atender: 128,camioneta,1
+[05:31:27.444] pool-1-thread-3 procesó con éxito el Pedido { ID: 125 | Producto: camioneta | Cantidad: 3 }
+[05:31:27.444] pool-1-thread-3 terminó
+[05:31:27.444] pool-1-thread-2 procesó con éxito el Pedido { ID: 126 | Producto: auto | Cantidad: 1 }
+[05:31:27.444] pool-1-thread-2 terminó
+[05:31:27.444] pool-1-thread-3 empieza a atender: 129,bus,1
+[05:31:27.444] pool-1-thread-2 empieza a atender: 130,camioneta,1
+[05:31:27.444] pool-1-thread-1 procesó con éxito el Pedido { ID: 127 | Producto: moto | Cantidad: 1 }
+[05:31:27.445] pool-1-thread-1 terminó
+[05:31:27.445] pool-1-thread-1 empieza a atender: 131,auto,2
+[05:31:27.445] pool-1-thread-4 procesó con éxito el Pedido { ID: 128 | Producto: camioneta | Cantidad: 1 }
+[05:31:27.445] pool-1-thread-4 terminó
+[05:31:27.445] pool-1-thread-4 empieza a atender: 132,auto,2
+[05:31:29.445] pool-1-thread-3 procesó con éxito el Pedido { ID: 129 | Producto: bus | Cantidad: 1 }
+[05:31:29.445] pool-1-thread-2 procesó con éxito el Pedido { ID: 130 | Producto: camioneta | Cantidad: 1 }
+[05:31:29.445] pool-1-thread-3 terminó
+[05:31:29.445] pool-1-thread-2 terminó
+[05:31:29.445] pool-1-thread-1 procesó con éxito el Pedido { ID: 131 | Producto: auto | Cantidad: 2 }
+[05:31:29.446] pool-1-thread-4 procesó con éxito el Pedido { ID: 132 | Producto: auto | Cantidad: 2 }
+[05:31:29.446] pool-1-thread-3 empieza a atender: 133,valet,2
+[05:31:29.446] pool-1-thread-2 empieza a atender: 134,camioneta,2
+[05:31:29.446] pool-1-thread-1 terminó
+[05:31:29.446] pool-1-thread-4 terminó
+[05:31:29.447] pool-1-thread-1 empieza a atender: 135,camioneta,1
+[05:31:29.447] pool-1-thread-4 empieza a atender: 136,bus,1
+[05:31:31.447] pool-1-thread-2 procesó con éxito el Pedido { ID: 134 | Producto: camioneta | Cantidad: 2 }
+[05:31:31.447] pool-1-thread-3 procesó con éxito el Pedido { ID: 133 | Producto: valet | Cantidad: 2 }
+[05:31:31.447] pool-1-thread-2 terminó
+[05:31:31.447] pool-1-thread-3 terminó
+[05:31:31.447] pool-1-thread-2 empieza a atender: 137,bus,2
+[05:31:31.447] pool-1-thread-3 empieza a atender: 138,valet,1
+[05:31:31.447] pool-1-thread-1 procesó con éxito el Pedido { ID: 135 | Producto: camioneta | Cantidad: 1 }
+[05:31:31.447] pool-1-thread-4 procesó con éxito el Pedido { ID: 136 | Producto: bus | Cantidad: 1 }
+[05:31:31.448] pool-1-thread-1 terminó
+[05:31:31.448] pool-1-thread-4 terminó
+[05:31:31.448] pool-1-thread-1 empieza a atender: 139,auto,3
+[05:31:31.448] pool-1-thread-4 empieza a atender: 140,bus,3
+[05:31:33.448] pool-1-thread-3 procesó con éxito el Pedido { ID: 138 | Producto: valet | Cantidad: 1 }
+[05:31:33.448] pool-1-thread-2 procesó con éxito el Pedido { ID: 137 | Producto: bus | Cantidad: 2 }
+[05:31:33.448] pool-1-thread-3 terminó
+[05:31:33.448] pool-1-thread-2 terminó
+[05:31:33.448] pool-1-thread-3 empieza a atender: 141,camioneta,1
+[05:31:33.448] pool-1-thread-2 empieza a atender: 142,moto,1
+[05:31:33.449] pool-1-thread-1 procesó con éxito el Pedido { ID: 139 | Producto: auto | Cantidad: 3 }
+[05:31:33.449] pool-1-thread-4 procesó con éxito el Pedido { ID: 140 | Producto: bus | Cantidad: 3 }
+[05:31:33.449] pool-1-thread-1 terminó
+[05:31:33.449] pool-1-thread-4 terminó
+[05:31:33.449] pool-1-thread-1 empieza a atender: 143,moto,3
+[05:31:33.449] pool-1-thread-4 empieza a atender: 144,camioneta,3
+[05:31:35.449] pool-1-thread-2 procesó con éxito el Pedido { ID: 142 | Producto: moto | Cantidad: 1 }
+[05:31:35.449] pool-1-thread-3 procesó con éxito el Pedido { ID: 141 | Producto: camioneta | Cantidad: 1 }
+[05:31:35.449] pool-1-thread-2 terminó
+[05:31:35.449] pool-1-thread-3 terminó
+[05:31:35.449] pool-1-thread-3 empieza a atender: 146,auto,3
+[05:31:35.449] pool-1-thread-2 empieza a atender: 145,camioneta,2
+[05:31:35.450] pool-1-thread-4 procesó con éxito el Pedido { ID: 144 | Producto: camioneta | Cantidad: 3 }
+[05:31:35.450] pool-1-thread-1 procesó con éxito el Pedido { ID: 143 | Producto: moto | Cantidad: 3 }
+[05:31:35.450] pool-1-thread-4 terminó
+[05:31:35.450] pool-1-thread-1 terminó
+[05:31:35.451] pool-1-thread-4 empieza a atender: 147,camioneta,3
+[05:31:35.451] pool-1-thread-1 empieza a atender: 148,moto,2
+[05:31:37.450] pool-1-thread-2 procesó con éxito el Pedido { ID: 145 | Producto: camioneta | Cantidad: 2 }
+[05:31:37.450] pool-1-thread-3 procesó con éxito el Pedido { ID: 146 | Producto: auto | Cantidad: 3 }
+[05:31:37.451] pool-1-thread-2 terminó
+[05:31:37.451] pool-1-thread-3 terminó
+[05:31:37.451] pool-1-thread-2 empieza a atender: 149,auto,3
+[05:31:37.451] pool-1-thread-3 empieza a atender: 150,camioneta,1
+[05:31:37.451] pool-1-thread-1 procesó con éxito el Pedido { ID: 148 | Producto: moto | Cantidad: 2 }
+[05:31:37.451] pool-1-thread-4 procesó con éxito el Pedido { ID: 147 | Producto: camioneta | Cantidad: 3 }
+[05:31:37.452] pool-1-thread-1 terminó
+[05:31:37.452] pool-1-thread-4 terminó
+[05:31:37.452] pool-1-thread-1 empieza a atender: 151,camioneta,1
+[05:31:37.452] pool-1-thread-4 empieza a atender: 152,valet,2
+[05:31:39.452] pool-1-thread-2 procesó con éxito el Pedido { ID: 149 | Producto: auto | Cantidad: 3 }
+[05:31:39.452] pool-1-thread-3 procesó con éxito el Pedido { ID: 150 | Producto: camioneta | Cantidad: 1 }
+[05:31:39.452] pool-1-thread-2 terminó
+[05:31:39.452] pool-1-thread-3 terminó
+[05:31:39.452] pool-1-thread-2 empieza a atender: 153,moto,3
+[05:31:39.452] pool-1-thread-3 empieza a atender: 154,bus,2
+[05:31:39.452] pool-1-thread-1 procesó con éxito el Pedido { ID: 151 | Producto: camioneta | Cantidad: 1 }
+[05:31:39.452] pool-1-thread-1 terminó
+[05:31:39.452] pool-1-thread-4 procesó con éxito el Pedido { ID: 152 | Producto: valet | Cantidad: 2 }
+[05:31:39.452] pool-1-thread-1 empieza a atender: 155,moto,1
+[05:31:39.452] pool-1-thread-4 terminó
+[05:31:39.452] pool-1-thread-4 empieza a atender: 156,valet,2
+[05:31:41.452] pool-1-thread-3 procesó con éxito el Pedido { ID: 154 | Producto: bus | Cantidad: 2 }
+[05:31:41.452] pool-1-thread-2 procesó con éxito el Pedido { ID: 153 | Producto: moto | Cantidad: 3 }
+[05:31:41.452] pool-1-thread-4 procesó con éxito el Pedido { ID: 156 | Producto: valet | Cantidad: 2 }
+[05:31:41.452] pool-1-thread-1 procesó con éxito el Pedido { ID: 155 | Producto: moto | Cantidad: 1 }
+[05:31:41.452] pool-1-thread-3 terminó
+[05:31:41.453] pool-1-thread-1 terminó
+[05:31:41.453] pool-1-thread-2 terminó
+[05:31:41.453] pool-1-thread-4 terminó
+[05:31:41.453] pool-1-thread-2 empieza a atender: 159,bus,2
+[05:31:41.453] pool-1-thread-4 empieza a atender: 160,moto,3
+[05:31:41.453] pool-1-thread-3 empieza a atender: 157,camioneta,2
+[05:31:41.453] pool-1-thread-1 empieza a atender: 158,bus,3
+[05:31:43.454] pool-1-thread-2 procesó con éxito el Pedido { ID: 159 | Producto: bus | Cantidad: 2 }
+[05:31:43.454] pool-1-thread-1 procesó con éxito el Pedido { ID: 158 | Producto: bus | Cantidad: 3 }
+[05:31:43.454] pool-1-thread-1 terminó
+[05:31:43.454] pool-1-thread-4 procesó con éxito el Pedido { ID: 160 | Producto: moto | Cantidad: 3 }
+[05:31:43.454] pool-1-thread-3 procesó con éxito el Pedido { ID: 157 | Producto: camioneta | Cantidad: 2 }
+[05:31:43.454] pool-1-thread-2 terminó
+[05:31:43.454] pool-1-thread-4 terminó
+[05:31:43.454] pool-1-thread-1 empieza a atender: 161,camioneta,1
+[05:31:43.455] pool-1-thread-4 empieza a atender: 163,bus,3
+[05:31:43.454] pool-1-thread-3 terminó
+[05:31:43.455] pool-1-thread-2 empieza a atender: 162,camioneta,1
+[05:31:43.455] pool-1-thread-3 empieza a atender: 164,camioneta,3
+[05:31:45.455] pool-1-thread-1 procesó con éxito el Pedido { ID: 161 | Producto: camioneta | Cantidad: 1 }
+[05:31:45.455] pool-1-thread-1 terminó
+[05:31:45.455] pool-1-thread-4 procesó con éxito el Pedido { ID: 163 | Producto: bus | Cantidad: 3 }
+[05:31:45.455] pool-1-thread-1 empieza a atender: 165,bus,2
+[05:31:45.455] pool-1-thread-4 terminó
+[05:31:45.455] pool-1-thread-2 procesó con éxito el Pedido { ID: 162 | Producto: camioneta | Cantidad: 1 }
+[05:31:45.456] pool-1-thread-2 terminó
+[05:31:45.456] pool-1-thread-3 procesó con éxito el Pedido { ID: 164 | Producto: camioneta | Cantidad: 3 }
+[05:31:45.456] pool-1-thread-4 empieza a atender: 166,bus,3
+[05:31:45.456] pool-1-thread-2 empieza a atender: 167,valet,2
+[05:31:45.456] pool-1-thread-3 terminó
+[05:31:45.456] pool-1-thread-3 empieza a atender: 168,bus,3
+[05:31:47.456] pool-1-thread-1 procesó con éxito el Pedido { ID: 165 | Producto: bus | Cantidad: 2 }
+[05:31:47.456] pool-1-thread-1 terminó
+[05:31:47.456] pool-1-thread-4 procesó con éxito el Pedido { ID: 166 | Producto: bus | Cantidad: 3 }
+[05:31:47.457] pool-1-thread-4 terminó
+[05:31:47.457] pool-1-thread-2 procesó con éxito el Pedido { ID: 167 | Producto: valet | Cantidad: 2 }
+[05:31:47.456] pool-1-thread-1 empieza a atender: 169,bus,1
+[05:31:47.457] pool-1-thread-4 empieza a atender: 170,valet,2
+[05:31:47.458] pool-1-thread-3 procesó con éxito el Pedido { ID: 168 | Producto: bus | Cantidad: 3 }
+[05:31:47.460] pool-1-thread-2 terminó
+[05:31:47.461] pool-1-thread-3 terminó
+[05:31:47.461] pool-1-thread-2 empieza a atender: 171,bus,3
+[05:31:47.461] pool-1-thread-3 empieza a atender: 172,bus,2
+[05:31:49.460] pool-1-thread-1 procesó con éxito el Pedido { ID: 169 | Producto: bus | Cantidad: 1 }
+[05:31:49.461] pool-1-thread-4 procesó con éxito el Pedido { ID: 170 | Producto: valet | Cantidad: 2 }
+[05:31:49.461] pool-1-thread-1 terminó
+[05:31:49.461] pool-1-thread-4 terminó
+[05:31:49.461] pool-1-thread-1 empieza a atender: 173,auto,3
+[05:31:49.461] pool-1-thread-4 empieza a atender: 174,valet,3
+[05:31:49.461] pool-1-thread-3 procesó con éxito el Pedido { ID: 172 | Producto: bus | Cantidad: 2 }
+[05:31:49.461] pool-1-thread-2 procesó con éxito el Pedido { ID: 171 | Producto: bus | Cantidad: 3 }
+[05:31:49.462] pool-1-thread-2 terminó
+[05:31:49.461] pool-1-thread-3 terminó
+[05:31:49.462] pool-1-thread-2 empieza a atender: 175,auto,2
+[05:31:49.462] pool-1-thread-3 empieza a atender: 176,bus,3
+[05:31:51.461] pool-1-thread-1 procesó con éxito el Pedido { ID: 173 | Producto: auto | Cantidad: 3 }
+[05:31:51.462] pool-1-thread-1 terminó
+[05:31:51.461] pool-1-thread-4 procesó con éxito el Pedido { ID: 174 | Producto: valet | Cantidad: 3 }
+[05:31:51.462] pool-1-thread-1 empieza a atender: 177,auto,3
+[05:31:51.462] pool-1-thread-4 terminó
+[05:31:51.462] pool-1-thread-2 procesó con éxito el Pedido { ID: 175 | Producto: auto | Cantidad: 2 }
+[05:31:51.462] pool-1-thread-2 terminó
+[05:31:51.462] pool-1-thread-4 empieza a atender: 178,bus,2
+[05:31:51.462] pool-1-thread-2 empieza a atender: 179,valet,2
+[05:31:51.463] pool-1-thread-3 procesó con éxito el Pedido { ID: 176 | Producto: bus | Cantidad: 3 }
+[05:31:51.463] pool-1-thread-3 terminó
+[05:31:51.463] pool-1-thread-3 empieza a atender: 180,valet,3
+[05:31:53.462] pool-1-thread-1 procesó con éxito el Pedido { ID: 177 | Producto: auto | Cantidad: 3 }
+[05:31:53.463] pool-1-thread-1 terminó
+[05:31:53.463] pool-1-thread-4 procesó con éxito el Pedido { ID: 178 | Producto: bus | Cantidad: 2 }
+[05:31:53.463] pool-1-thread-4 terminó
+[05:31:53.463] pool-1-thread-1 empieza a atender: 181,moto,1
+[05:31:53.463] pool-1-thread-2 procesó con éxito el Pedido { ID: 179 | Producto: valet | Cantidad: 2 }
+[05:31:53.463] pool-1-thread-4 empieza a atender: 182,moto,3
+[05:31:53.463] pool-1-thread-3 procesó con éxito el Pedido { ID: 180 | Producto: valet | Cantidad: 3 }
+[05:31:53.464] pool-1-thread-3 terminó
+[05:31:53.463] pool-1-thread-2 terminó
+[05:31:53.464] pool-1-thread-3 empieza a atender: 183,moto,2
+[05:31:53.464] pool-1-thread-2 empieza a atender: 184,bus,3
+[05:31:55.464] pool-1-thread-1 procesó con éxito el Pedido { ID: 181 | Producto: moto | Cantidad: 1 }
+[05:31:55.464] pool-1-thread-1 terminó
+[05:31:55.464] pool-1-thread-1 empieza a atender: 185,moto,2
+[05:31:55.464] pool-1-thread-4 procesó con éxito el Pedido { ID: 182 | Producto: moto | Cantidad: 3 }
+[05:31:55.464] pool-1-thread-4 terminó
+[05:31:55.464] pool-1-thread-4 empieza a atender: 186,bus,2
+[05:31:55.464] pool-1-thread-3 procesó con éxito el Pedido { ID: 183 | Producto: moto | Cantidad: 2 }
+[05:31:55.464] pool-1-thread-2 procesó con éxito el Pedido { ID: 184 | Producto: bus | Cantidad: 3 }
+[05:31:55.465] pool-1-thread-3 terminó
+[05:31:55.465] pool-1-thread-2 terminó
+[05:31:55.465] pool-1-thread-3 empieza a atender: 187,valet,1
+[05:31:55.465] pool-1-thread-2 empieza a atender: 188,moto,2
+[05:31:57.464] pool-1-thread-1 procesó con éxito el Pedido { ID: 185 | Producto: moto | Cantidad: 2 }
+[05:31:57.464] pool-1-thread-1 terminó
+[05:31:57.465] pool-1-thread-1 empieza a atender: 189,bus,1
+[05:31:57.465] pool-1-thread-4 procesó con éxito el Pedido { ID: 186 | Producto: bus | Cantidad: 2 }
+[05:31:57.465] pool-1-thread-3 procesó con éxito el Pedido { ID: 187 | Producto: valet | Cantidad: 1 }
+[05:31:57.465] pool-1-thread-2 procesó con éxito el Pedido { ID: 188 | Producto: moto | Cantidad: 2 }
+[05:31:57.466] pool-1-thread-2 terminó
+[05:31:57.465] pool-1-thread-4 terminó
+[05:31:57.465] pool-1-thread-3 terminó
+[05:31:57.466] pool-1-thread-2 empieza a atender: 190,valet,2
+[05:31:57.466] pool-1-thread-3 empieza a atender: 192,valet,2
+[05:31:57.466] pool-1-thread-4 empieza a atender: 191,valet,3
+[05:31:59.465] pool-1-thread-1 procesó con éxito el Pedido { ID: 189 | Producto: bus | Cantidad: 1 }
+[05:31:59.465] pool-1-thread-1 terminó
+[05:31:59.466] pool-1-thread-1 empieza a atender: 193,auto,2
+[05:31:59.466] pool-1-thread-2 procesó con éxito el Pedido { ID: 190 | Producto: valet | Cantidad: 2 }
+[05:31:59.466] pool-1-thread-3 procesó con éxito el Pedido { ID: 192 | Producto: valet | Cantidad: 2 }
+[05:31:59.467] pool-1-thread-2 terminó
+[05:31:59.467] pool-1-thread-3 terminó
+[05:31:59.467] pool-1-thread-2 empieza a atender: 194,bus,2
+[05:31:59.467] pool-1-thread-3 empieza a atender: 195,camioneta,2
+[05:31:59.467] pool-1-thread-4 procesó con éxito el Pedido { ID: 191 | Producto: valet | Cantidad: 3 }
+[05:31:59.467] pool-1-thread-4 terminó
+[05:31:59.467] pool-1-thread-4 empieza a atender: 196,camioneta,1
+[05:32:01.466] pool-1-thread-1 procesó con éxito el Pedido { ID: 193 | Producto: auto | Cantidad: 2 }
+[05:32:01.466] pool-1-thread-1 terminó
+[05:32:01.466] pool-1-thread-1 empieza a atender: 197,valet,2
+[05:32:01.467] pool-1-thread-3 procesó con éxito el Pedido { ID: 195 | Producto: camioneta | Cantidad: 2 }
+[05:32:01.467] pool-1-thread-3 terminó
+[05:32:01.467] pool-1-thread-2 procesó con éxito el Pedido { ID: 194 | Producto: bus | Cantidad: 2 }
+[05:32:01.467] pool-1-thread-3 empieza a atender: 198,bus,3
+[05:32:01.467] pool-1-thread-2 terminó
+[05:32:01.467] pool-1-thread-4 procesó con éxito el Pedido { ID: 196 | Producto: camioneta | Cantidad: 1 }
+[05:32:01.467] pool-1-thread-2 empieza a atender: 199,bus,1
+[05:32:01.467] pool-1-thread-4 terminó
+[05:32:01.468] pool-1-thread-4 empieza a atender: 200,auto,3
+[05:32:03.467] pool-1-thread-1 procesó con éxito el Pedido { ID: 197 | Producto: valet | Cantidad: 2 }
+[05:32:03.467] pool-1-thread-1 terminó
+[05:32:03.467] pool-1-thread-1 empieza a atender: Generador termina. PID 40561
+[05:32:03.467] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[05:32:03.468] pool-1-thread-2 procesó con éxito el Pedido { ID: 199 | Producto: bus | Cantidad: 1 }
+[05:32:03.468] pool-1-thread-2 terminó
+[05:32:03.468] pool-1-thread-4 procesó con éxito el Pedido { ID: 200 | Producto: auto | Cantidad: 3 }
+[05:32:03.468] pool-1-thread-4 terminó
+[05:32:03.468] pool-1-thread-3 procesó con éxito el Pedido { ID: 198 | Producto: bus | Cantidad: 3 }
+[05:32:03.468] pool-1-thread-3 terminó
+] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[05:31:25.314] pool-1-thread-3 terminó
