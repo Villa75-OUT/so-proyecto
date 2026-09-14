@@ -1,1 +1,10 @@
-
+PROD001,Laptop Gaming 15,1299.99,15
+PROD002,Mouse Inalámbrico Ergonomico,25.50,50
+PROD003,Teclado Mecánico RGB,79.90,30
+PROD004,Monitor 27 Pulgadas 144Hz,249.00,20
+PROD005,Auriculares Bluetooth,45.00,40
+PROD006,Disco Duro Externo 2TB,85.25,25
+PROD007,Cámara Web HD 1080p,59.99,35
+PROD008,Memoria RAM 16GB DDR4,68.50,60
+PROD009,Silla Ergonómica Oficina,189.90,10
+PROD010,Impresora Multifuncional,130.00,12

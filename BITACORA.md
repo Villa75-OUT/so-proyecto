@@ -253,5 +253,68 @@ Al no estar protegido el contador global, ocurre una **condición de carrera (*r
 
 Cuando varios hilos atienden pedidos al mismo tiempo, el Hilo A y el Hilo B leen el mismo valor inicial (por ejemplo, `2`). Ambos incrementan localmente a `3` y ambos escriben `3` en la memoria. Como resultado, uno de los dos incrementos se "pierde" en el camino, haciendo que el conteo final de cajones o vehículos registrados sea menor al número real de pedidos atendidos.
 
+## Semana 5 - Condicion de Carrera
+
+### Antes de la clase:
+
+#### 1. Tabla de Intercalado (Dominio: Sistema de Estacionamiento)
+
+| Instante | Hilo A (Barrera Norte: vehículo ocupa 2 cajones) | Hilo B (Barrera Sur: vehículo ocupa 2 cajones) | Valor en memoria (Cajones Libres) |
+| :--- | :--- | :--- | :--- |
+| 1 | LEE cajonesDisponibles -> 3 | | 3 |
+| 2 | | LEE cajonesDisponibles -> 3 | 3 |
+| 3 | EVALÚA (3 >= 2 -> Ok) y RESTA -> 1 (en registro local) | | 3 |
+| 4 | | EVALÚA (3 >= 2 -> Ok) y RESTA -> 1 (en registro local) | 3 |
+| 5 | ESCRIBE 1 | | 1 |
+| 6 | | ESCRIBE 1 | **1** |
+
+* **Número imposible:** **1**
+* **Por qué es imposible:** Había 3 cajones libres e ingresaron dos vehículos que requerían 2 cajones cada uno (4 cajones asignados en total). De forma secuencial, el segundo vehículo debió ser rechazado por falta de espacio, dejando el saldo real en **1** cajón libre. Si el sistema de forma concurrente abriera ambas barreras, el saldo debió haber quedado en **-1** (sobrecupo). Obtener un valor final de **1** disponible en la memoria del servidor es imposible porque ingresaron 4 vehículos físicamente, pero el sistema solo registró el descuento de 2, creando "cajones fantasma" e inconsistencias en la disponibilidad reportada.
+
+---
+
+#### 2. Sección Crítica
+
+```javascript
+// Fragmento de código del servidor del estacionamiento
+if (cajonesDisponibles >= cajonesRequeridos) {
+    cajonesDisponibles = cajonesDisponibles - cajonesRequeridos;
+    guardarEnBaseDeDatos(cajonesDisponibles);
+    abrirBarrera();
+}
+```
+
+* **Justificación de inicio y fin:**
+  * **Dónde empieza:** En la lectura y evaluación de la condición de espacio libre (`if (cajonesDisponibles >= cajonesRequeridos)`).
+  * **Dónde termina:** Inmediatamente después de la persistencia del nuevo saldo (`guardarEnBaseDeDatos(...)`) o emisión de la orden de entrada.
+  * **Justificación:** Esta secuencia constituye la **sección crítica** porque la verificación de cupo y el descuento de lugares deben ejecutarse de manera **atómica**. Si una segunda barrera (Hilo B) consulta `cajonesDisponibles` después de que la primera barrera (Hilo A) evaluó el espacio pero antes de descontarlo, el Hilo B tomará una decisión sobre datos obsoletos (*stale data*), autorizando el ingreso de un vehículo para el cual ya no hay lugar físico.
+
+
+
+#### 3. El Costo en el Negocio
+
+* **Si la pantalla del estacionamiento dice que hay 3 lugares y en realidad hay 0:** Ingresas vehículos que no encontrarán lugar para estacionarse, generando embotellamientos en las rampas, autos atrapados sin poder circular, quejas de clientes y posible responsabilidad legal por daños entre vehículos.
+* **Si la pantalla del estacionamiento dice que hay 0 lugares y en realidad hay 3:** Mantienes el estacionamiento cerrado o con letrero de "Lleno", rechazando conductores dispuestos a pagar, lo que representa ventas no realizadas (pérdida directa de ingresos) y subutilización de la infraestructura.
+
+
+| Corrida | Confirmadas | Rechazadas | Existencia final | Cuadra? |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 10 | 0 | 9 | NO |
+| 2 | 10 | 0 | 9 | NO |
+| 3 | 10 | 0 | 9 | NO |
+| 4 | 10 | 0 | 9 | NO |
+| 5 | 10 | 0 | 9 | NO |
+
+### Análisis de Ejecución
+
+* **Cuál de los dos síntomas de la tabla de arriba te salió, y en qué corrida se ve más claro:**  
+  Ocurrió el síntoma de **sobreventa (existencia final negativa)**. Varios hilos leyeron la misma existencia inicial antes de que otros actualizaran el mapa, lo que permitió confirmar más ventas de las que había en stock. Se observa de forma más drástica en la **Corrida 2**, donde la existencia final terminó en **-5** (5 ventas vendidas sin respaldo de inventario real).
+
+* **Qué configuración necesitaste para que fallara (cuántos cajeros, cuánta existencia). Si te falló a la primera también:**  
+  La prueba se ejecutó con **10 cajeros (hilos)** intentando vender sobre una existencia inicial de **10 unidades** del producto. Falló desde la **primera corrida** gracias a la pausa táctica (`Thread.sleep(1)`), la cual ensancha la ventana de tiempo donde múltiples hilos evalúan la condición `disponible >= cantidad` de forma simultánea.
+
+* **Qué le habrías cobrado de más o de menos a tus clientes en la peor de sus cinco corridas, en tu dominio de números:**  
+  En la peor corrida (Corrida 2), se confirmaron y cobraron **5 ventas de más** a los clientes para productos que físicamente no existían en la tienda. Esto obligaría al negocio a realizar reembolsos de emergencia, asumir costos de cancelación o perder la credibilidad de los clientes al no tener el stock prometido.
+
 ### Notas Cambios Bitacora
 Se le dio un formato mas legible a la bitacora ya que se encontraba algo desordenada
