@@ -318,3 +318,31 @@ if (cajonesDisponibles >= cajonesRequeridos) {
 
 ### Notas Cambios Bitacora
 Se le dio un formato mas legible a la bitacora ya que se encontraba algo desordenada
+
+## Semana 6 - Exclusión mutua, espera activa y semáforos
+
+### Antes de la clase:
+
+**1. Por qué la bandera boolean `ocupado` no funciona**
+Una bandera `boolean ocupado = false` no resuelve el problema de concurrencia porque la evaluación de su estado (`if (!ocupado)`) y su posterior asignación (`ocupado = true`) no son operaciones atómicas. Si el planificador interrumpe a un hilo justo después de evaluar, pero antes de asignar, otro hilo puede leer el mismo valor original.
+
+| Instante | Hilo A | Hilo B | Valor en memoria (`ocupado`) |
+| :--- | :--- | :--- | :--- |
+| 1 | LEE `ocupado` -> `false` | | `false` |
+| 2 | | LEE `ocupado` -> `false` | `false` |
+| 3 | EVALÚA (`false` == `false`) -> Entra | | `false` |
+| 4 | | EVALÚA (`false` == `false`) -> Entra | `false` |
+| 5 | ESCRIBE `ocupado = true` | | `true` |
+| 6 | | ESCRIBE `ocupado = true` | **`true`** (Ambos están dentro) |
+
+**2. El ciclo vacío vs Thread.sleep y synchronized**
+Un ciclo vacío (espera activa o *busy waiting*) mantiene al CPU trabajando activamente en evaluar la misma condición millones de veces por segundo, consumiendo el 100% del núcleo sin realizar trabajo útil. Por el contrario, `Thread.sleep` realiza una llamada al sistema operativo avisando que el hilo no requiere atención durante un tiempo; el planificador lo retira del CPU (estado *Sleeping* o bloqueado), reduciendo el consumo al 0%. 
+
+La relación con **`synchronized`** radica en que los mecanismos de exclusión mutua nativos utilizan el mismo principio de suspensión: si un hilo intenta adquirir un cerrojo (lock) que ya está en uso, el sistema operativo lo "duerme" para que no queme ciclos de CPU en espera activa, y se encarga de despertarlo únicamente en el instante en que el recurso es liberado.
+
+**3. Tu decisión, justificada y uso de Semaphore(N)**
+Para la función que atiende la asignación y venta, emplearé un bloque **`synchronized`** o un **`ReentrantLock`**. Este mecanismo protegerá exclusivamente el fragmento crítico (lectura de disponibilidad, decremento y confirmación) asegurando que solo un hilo modifique el estado del sistema de estacionamiento a la vez, eliminando las condiciones de carrera de forma nativa sin consumir recursos en esperas manuales.
+
+En el contexto de un estacionamiento, el uso de un **`Semaphore(N)` con N mayor a 1** es ideal para representar la **capacidad total de los cajones**. 
+* **Dónde conviene:** Se colocaría directamente en las barreras de entrada del recinto.
+* **Cuál sería ese N:** Corresponde al número total de lugares físicos disponibles (por ejemplo, `N = 100`). Cada que un vehículo desea entrar, el hilo ejecuta un `acquire()`. Si el estacionamiento está lleno (el semáforo llega a 0), cualquier barrera nueva quedará bloqueada en espera, sin necesidad de rechazar o consultar repetidamente la base de datos. Cuando un vehículo sale por otra barrera, emite un `release()`, lo que despierta automáticamente a un vehículo en espera para que pueda ingresar.
