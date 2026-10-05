@@ -336,7 +336,7 @@ Una bandera `boolean ocupado = false` no resuelve el problema de concurrencia po
 | 6 | | ESCRIBE `ocupado = true` | **`true`** (Ambos están dentro) |
 
 **2. El ciclo vacío vs Thread.sleep y synchronized**
-Un ciclo vacío (espera activa o *busy waiting*) mantiene al CPU trabajando activamente en evaluar la misma condición millones de veces por segundo, consumiendo el 100% del núcleo sin realizar trabajo útil. Por el contrario, `Thread.sleep` realiza una llamada al sistema operativo avisando que el hilo no requiere atención durante un tiempo; el planificador lo retira del CPU (estado *Sleeping* o bloqueado), reduciendo el consumo al 0%. 
+Un ciclo vacío mantiene al CPU trabajando activamente en evaluar la misma condición millones de veces por segundo, consumiendo el 100% del núcleo sin realizar trabajo útil. Por el contrario, `Thread.sleep` realiza una llamada al sistema operativo avisando que el hilo no requiere atención durante un tiempo; el planificador lo retira del CPU (estado *Sleeping* o bloqueado), reduciendo el consumo al 0%. 
 
 La relación con **`synchronized`** radica en que los mecanismos de exclusión mutua nativos utilizan el mismo principio de suspensión: si un hilo intenta adquirir un cerrojo (lock) que ya está en uso, el sistema operativo lo "duerme" para que no queme ciclos de CPU en espera activa, y se encarga de despertarlo únicamente en el instante en que el recurso es liberado.
 
@@ -346,3 +346,57 @@ Para la función que atiende la asignación y venta, emplearé un bloque **`sync
 En el contexto de un estacionamiento, el uso de un **`Semaphore(N)` con N mayor a 1** es ideal para representar la **capacidad total de los cajones**. 
 * **Dónde conviene:** Se colocaría directamente en las barreras de entrada del recinto.
 * **Cuál sería ese N:** Corresponde al número total de lugares físicos disponibles (por ejemplo, `N = 100`). Cada que un vehículo desea entrar, el hilo ejecuta un `acquire()`. Si el estacionamiento está lleno (el semáforo llega a 0), cualquier barrera nueva quedará bloqueada en espera, sin necesidad de rechazar o consultar repetidamente la base de datos. Cuando un vehículo sale por otra barrera, emite un `release()`, lo que despierta automáticamente a un vehículo en espera para que pueda ingresar.
+
+## Bloque 2 Semana 2
+
+### ¿Necesita `synchronized` el metodo `cargarDesde` si ya llama a `agregar(...)`?
+
+**Respuesta:** Sí, requiere sincronización explícita a nivel de bloque/método por dos razones principales:
+
+1. **Inconsistencia de Estado (Lectura Incompleta):**  
+   Aunque el método `agregar(...)` tenga `synchronized`, si `cargarDesde` no está sincronizado como un bloque completo, otros hilos (como `vender` o `existencia`) podrán intercalarse mientras el archivo se está procesando línea por línea. Esto provoca que el sistema trabaje con un inventario a medio cargar (*estado parcial*).
+
+2. **Por qué separar `readAllLines` del bloque `synchronized`:**  
+   Si marcamos todo el método como `public synchronized void cargarDesde(...)`, la lectura del archivo (`Files.readAllLines`) se hace manteniendo el candado del objeto. Si el archivo es grande o el disco es lento, los hilos de venta quedarán bloqueados esperando un proceso de E/S (*Input/Output*).
+
+> **Solución óptima:** Leer las líneas primero (operación pesada de E/S fuera de la sección crítica) y sincronizar únicamente el bucle que modifica la estructura del `HashMap`.
+
+
+### Antes de la clase Bloque 2
+
+| Corrida | Antes: confirmadas | Antes: final | Después: confirmadas | Después: final |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 10 | 9 | 10 | 10 |
+| 2 | 10 | 9 | 10 | 10 |
+| 3 | 10 | 9 | 10 | 10 |
+| 4 | 10 | 9 | 10 | 10 |
+| 5 | 10 | 9 | 10 | 10 |
+
+
+
+---
+
+#### 1. Delimitación de la Sección Crítica
+
+**Código con la sección crítica:**
+
+```java
+public synchronized boolean vender(String producto, int cantidad) {
+   
+
+
+    Integer disponible = existencias.get(producto);
+    if (disponible == null) return false;
+
+    if (disponible >= cantidad) {
+        try { Thread.sleep(1); } catch (InterruptedException e) { }
+
+        existencias.put(producto, disponible - cantidad);
+        ventasConfirmadas++;
+        return true;
+    }
+
+    ventasRechazadas++;
+    return false;
+    
+}

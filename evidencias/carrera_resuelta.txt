@@ -1,0 +1,95 @@
+===== CORRIDA 1 =====
+Cajero 5: VENDIDO
+Cajero 4: VENDIDO
+Cajero 10: VENDIDO
+Cajero 1: VENDIDO
+Cajero 9: VENDIDO
+Cajero 8: VENDIDO
+Cajero 3: VENDIDO
+Cajero 7: VENDIDO
+Cajero 2: VENDIDO
+Cajero 6: VENDIDO
+---------------------------------------
+Existencia inicial:   10
+Cajeros:              10
+Ventas confirmadas:   10
+Ventas rechazadas:    0
+Existencia final:     0
+---------------------------------------
+CUADRA? inicial - confirmadas == final ?  true
+===== CORRIDA 2 =====
+Cajero 9: VENDIDO
+Cajero 3: VENDIDO
+Cajero 8: VENDIDO
+Cajero 6: VENDIDO
+Cajero 7: VENDIDO
+Cajero 4: VENDIDO
+Cajero 2: VENDIDO
+Cajero 5: VENDIDO
+Cajero 10: VENDIDO
+Cajero 1: VENDIDO
+---------------------------------------
+Existencia inicial:   10
+Cajeros:              10
+Ventas confirmadas:   10
+Ventas rechazadas:    0
+Existencia final:     0
+---------------------------------------
+CUADRA? inicial - confirmadas == final ?  true
+===== CORRIDA 3 =====
+Cajero 8: VENDIDO
+Cajero 3: VENDIDO
+Cajero 7: VENDIDO
+Cajero 5: VENDIDO
+Cajero 2: VENDIDO
+Cajero 9: VENDIDO
+Cajero 10: VENDIDO
+Cajero 6: VENDIDO
+Cajero 4: VENDIDO
+Cajero 1: VENDIDO
+---------------------------------------
+Existencia inicial:   10
+Cajeros:              10
+Ventas confirmadas:   10
+Ventas rechazadas:    0
+Existencia final:     0
+---------------------------------------
+CUADRA? inicial - confirmadas == final ?  true
+===== CORRIDA 4 =====
+Cajero 8: VENDIDO
+Cajero 4: VENDIDO
+Cajero 1: VENDIDO
+Cajero 3: VENDIDO
+Cajero 9: VENDIDO
+Cajero 6: VENDIDO
+Cajero 2: VENDIDO
+Cajero 7: VENDIDO
+Cajero 10: VENDIDO
+Cajero 5: VENDIDO
+---------------------------------------
+Existencia inicial:   10
+Cajeros:              10
+Ventas confirmadas:   10
+Ventas rechazadas:    0
+Existencia final:     0
+---------------------------------------
+CUADRA? inicial - confirmadas == final ?  true
+===== CORRIDA 5 =====
+Cajero 1: VENDIDO
+Cajero 8: VENDIDO
+Cajero 2: VENDIDO
+Cajero 9: VENDIDO
+Cajero 3: VENDIDO
+Cajero 6: VENDIDO
+Cajero 10: VENDIDO
+Cajero 4: VENDIDO
+Cajero 7: VENDIDO
+Cajero 5: VENDIDO
+---------------------------------------
+Existencia inicial:   10
+Cajeros:              10
+Ventas confirmadas:   10
+Ventas rechazadas:    0
+Existencia final:     0
+---------------------------------------
+CUADRA? inicial - confirmadas == final ?  true
