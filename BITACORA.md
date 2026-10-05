@@ -1,4 +1,5 @@
 # Bitácora del proyecto
+.
 
 ## Semana 1 - Encuadre y configuración del entorno
 
