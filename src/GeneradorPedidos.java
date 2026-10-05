@@ -19,8 +19,8 @@ public class GeneradorPedidos {
             String servicio = servicios[random.nextInt(servicios.length)];
             int cantidad = random.nextInt(3) + 1; // ej: 1 a 3 cajones/horas
             
-            // Imprime únicamente en formato: ID,SERVICIO,CANTIDAD
-            System.out.println(i + "," + servicio + "," + cantidad);
+            // Imprime únicamente en formato: ID;SERVICIO;CANTIDAD
+            System.out.println(i + ";" + servicio + ";" + cantidad);
         }
     }
 }

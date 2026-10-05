@@ -22,13 +22,14 @@ public class GestorInventario {
         if (disponible == null) return false;
 
         if (disponible >= cantidad) {
-
-            // Dejamos el sleep A PROPOSITO. Si el candado sirve,
-            // el resultado tiene que ser correcto aunque la ventana sea enorme.
             try { Thread.sleep(1); } catch (InterruptedException e) { }
 
+            synchronized (this) {                       // candado solo aqui
             existencias.put(producto, disponible - cantidad);
             ventasConfirmadas++;
+        }
+           
+           
             return true;
         }
 

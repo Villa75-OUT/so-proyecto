@@ -1,19 +1,19 @@
-// PruebaCarrera.java - N cajeros peleando por el mismo producto
+
 public class PruebaCarrera {
 
     public static void main(String[] args) throws InterruptedException {
 
-        // TODO: cambia estos valores por un producto de TU catalogo
+       
         String producto = "paracetamol";
         int existenciaInicial = 10;
-        int cajeros = 10;
+        int cajeros = 50;
 
         GestorInventario inventario = new GestorInventario();
         inventario.agregar(producto, existenciaInicial);
 
         Thread[] hilos = new Thread[cajeros];
 
-        // Cada cajero intenta comprar UNA pieza.
+     
         for (int i = 0; i < cajeros; i++) {
             final int numero = i + 1;
             hilos[i] = new Thread(() -> {

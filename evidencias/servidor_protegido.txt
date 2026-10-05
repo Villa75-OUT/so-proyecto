@@ -1,0 +1,605 @@
+[15:48:43.349] Servidor de Estacionamiento TamuyCaro listo. PID 40086
+[15:48:43.363] Escribe pedidos con el formato ID,PRODUCTO,CANTIDAD
+[15:48:43.391] pool-1-thread-1 empieza a atender: 1;bus;2
+[15:48:43.392] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.394] Recibido el pedido 1. Hilos vivos: 2
+[15:48:43.395] Recibido el pedido 2. Hilos vivos: 3
+[15:48:43.395] pool-1-thread-2 empieza a atender: 2;camioneta;2
+[15:48:43.395] Recibido el pedido 3. Hilos vivos: 4
+[15:48:43.395] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.395] pool-1-thread-3 empieza a atender: 3;bus;2
+[15:48:43.395] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.395] Recibido el pedido 4. Hilos vivos: 5
+[15:48:43.395] pool-1-thread-4 empieza a atender: 4;valet;2
+[15:48:43.396] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.396] Recibido el pedido 5. Hilos vivos: 5
+[15:48:43.396] pool-1-thread-4 empieza a atender: 5;moto;2
+[15:48:43.396] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.396] Recibido el pedido 6. Hilos vivos: 5
+[15:48:43.396] pool-1-thread-2 empieza a atender: 6;moto;1
+[15:48:43.396] Recibido el pedido 7. Hilos vivos: 5
+[15:48:43.396] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.396] Recibido el pedido 8. Hilos vivos: 5
+[15:48:43.396] pool-1-thread-3 empieza a atender: 7;bus;3
+[15:48:43.396] pool-1-thread-1 empieza a atender: 8;bus;2
+[15:48:43.396] Recibido el pedido 9. Hilos vivos: 5
+[15:48:43.397] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.397] Recibido el pedido 10. Hilos vivos: 5
+[15:48:43.397] pool-1-thread-2 empieza a atender: 10;auto;3
+[15:48:43.397] Recibido el pedido 11. Hilos vivos: 5
+[15:48:43.397] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.397] Recibido el pedido 12. Hilos vivos: 5
+[15:48:43.397] Recibido el pedido 13. Hilos vivos: 5
+[15:48:43.397] Recibido el pedido 14. Hilos vivos: 5
+[15:48:43.398] Recibido el pedido 15. Hilos vivos: 5
+[15:48:43.396] pool-1-thread-4 empieza a atender: 9;valet;1
+[15:48:43.396] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.397] pool-1-thread-1 empieza a atender: 11;moto;3
+[15:48:43.398] pool-1-thread-3 empieza a atender: 13;moto;3
+[15:48:43.397] pool-1-thread-2 empieza a atender: 12;valet;1
+[15:48:43.398] Recibido el pedido 16. Hilos vivos: 5
+[15:48:43.398] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.398] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.398] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.398] Recibido el pedido 17. Hilos vivos: 5
+[15:48:43.398] pool-1-thread-1 empieza a atender: 16;moto;2
+[15:48:43.398] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.399] pool-1-thread-3 empieza a atender: 17;bus;1
+[15:48:43.398] pool-1-thread-2 empieza a atender: 14;auto;2
+[15:48:43.399] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.398] pool-1-thread-4 empieza a atender: 15;valet;3
+[15:48:43.399] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.398] Recibido el pedido 18. Hilos vivos: 5
+[15:48:43.399] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.399] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.399] pool-1-thread-3 empieza a atender: 18;auto;1
+[15:48:43.399] pool-1-thread-4 empieza a atender: 19;valet;2
+[15:48:43.399] Recibido el pedido 19. Hilos vivos: 5
+[15:48:43.399] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.399] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.400] Recibido el pedido 20. Hilos vivos: 5
+[15:48:43.400] pool-1-thread-2 empieza a atender: 20;moto;1
+[15:48:43.400] pool-1-thread-1 empieza a atender: 21;valet;1
+[15:48:43.400] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.400] Recibido el pedido 21. Hilos vivos: 5
+[15:48:43.400] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.400] pool-1-thread-3 empieza a atender: 22;camioneta;1
+[15:48:43.400] Recibido el pedido 22. Hilos vivos: 5
+[15:48:43.400] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.400] pool-1-thread-4 empieza a atender: 23;auto;3
+[15:48:43.400] Recibido el pedido 23. Hilos vivos: 5
+[15:48:43.400] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.401] Recibido el pedido 24. Hilos vivos: 5
+[15:48:43.401] pool-1-thread-2 empieza a atender: 24;bus;3
+[15:48:43.401] pool-1-thread-1 empieza a atender: 25;camioneta;2
+[15:48:43.401] Recibido el pedido 25. Hilos vivos: 5
+[15:48:43.401] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.401] pool-1-thread-3 empieza a atender: 26;bus;3
+[15:48:43.401] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.401] Recibido el pedido 26. Hilos vivos: 5
+[15:48:43.401] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.401] pool-1-thread-4 empieza a atender: 27;bus;2
+[15:48:43.401] Recibido el pedido 27. Hilos vivos: 5
+[15:48:43.401] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.401] Recibido el pedido 28. Hilos vivos: 5
+[15:48:43.401] pool-1-thread-2 empieza a atender: 28;bus;1
+[15:48:43.402] pool-1-thread-1 empieza a atender: 29;bus;3
+[15:48:43.402] Recibido el pedido 29. Hilos vivos: 5
+[15:48:43.402] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.402] pool-1-thread-3 empieza a atender: 30;auto;2
+[15:48:43.402] Recibido el pedido 30. Hilos vivos: 5
+[15:48:43.402] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.402] pool-1-thread-3 empieza a atender: 31;camioneta;1
+[15:48:43.402] Recibido el pedido 31. Hilos vivos: 5
+[15:48:43.402] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.402] pool-1-thread-1 empieza a atender: 32;moto;1
+[15:48:43.402] Recibido el pedido 32. Hilos vivos: 5
+[15:48:43.402] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.402] pool-1-thread-4 empieza a atender: 33;camioneta;3
+[15:48:43.402] Recibido el pedido 33. Hilos vivos: 5
+[15:48:43.403] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.403] pool-1-thread-3 empieza a atender: 34;valet;1
+[15:48:43.403] Recibido el pedido 34. Hilos vivos: 5
+[15:48:43.403] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.403] pool-1-thread-1 empieza a atender: 35;bus;3
+[15:48:43.402] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.403] Recibido el pedido 35. Hilos vivos: 5
+[15:48:43.403] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.403] pool-1-thread-4 empieza a atender: 36;moto;3
+[15:48:43.403] Recibido el pedido 36. Hilos vivos: 5
+[15:48:43.403] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.404] pool-1-thread-3 empieza a atender: 37;moto;1
+[15:48:43.404] Recibido el pedido 37. Hilos vivos: 5
+[15:48:43.404] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.404] Recibido el pedido 38. Hilos vivos: 5
+[15:48:43.404] pool-1-thread-2 empieza a atender: 38;moto;2
+[15:48:43.404] pool-1-thread-1 empieza a atender: 39;auto;2
+[15:48:43.404] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.404] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.404] Recibido el pedido 39. Hilos vivos: 5
+[15:48:43.405] pool-1-thread-4 empieza a atender: 40;auto;2
+[15:48:43.405] Recibido el pedido 40. Hilos vivos: 5
+[15:48:43.405] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.405] pool-1-thread-3 empieza a atender: 41;moto;3
+[15:48:43.405] Recibido el pedido 41. Hilos vivos: 5
+[15:48:43.405] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.405] pool-1-thread-2 empieza a atender: 42;camioneta;1
+[15:48:43.405] Recibido el pedido 42. Hilos vivos: 5
+[15:48:43.405] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.405] Recibido el pedido 43. Hilos vivos: 5
+[15:48:43.405] pool-1-thread-1 empieza a atender: 43;moto;1
+[15:48:43.405] Recibido el pedido 44. Hilos vivos: 5
+[15:48:43.405] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.405] pool-1-thread-4 empieza a atender: 44;bus;2
+[15:48:43.406] pool-1-thread-3 empieza a atender: 45;camioneta;2
+[15:48:43.406] Recibido el pedido 45. Hilos vivos: 5
+[15:48:43.406] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.406] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.406] Recibido el pedido 46. Hilos vivos: 5
+[15:48:43.406] pool-1-thread-2 empieza a atender: 46;auto;3
+[15:48:43.406] Recibido el pedido 47. Hilos vivos: 5
+[15:48:43.406] pool-1-thread-1 empieza a atender: 47;camioneta;3
+[15:48:43.406] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.406] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.406] Recibido el pedido 48. Hilos vivos: 5
+[15:48:43.406] pool-1-thread-4 empieza a atender: 48;moto;1
+[15:48:43.406] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.407] Recibido el pedido 49. Hilos vivos: 5
+[15:48:43.407] pool-1-thread-3 empieza a atender: 49;valet;2
+[15:48:43.407] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.407] pool-1-thread-2 empieza a atender: 50;moto;2
+[15:48:43.407] Recibido el pedido 50. Hilos vivos: 5
+[15:48:43.407] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.407] pool-1-thread-1 empieza a atender: 51;auto;3
+[15:48:43.407] Recibido el pedido 51. Hilos vivos: 5
+[15:48:43.407] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.407] Recibido el pedido 52. Hilos vivos: 5
+[15:48:43.407] pool-1-thread-1 empieza a atender: 52;valet;1
+[15:48:43.407] pool-1-thread-3 empieza a atender: 53;auto;3
+[15:48:43.407] Recibido el pedido 53. Hilos vivos: 5
+[15:48:43.407] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.407] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.408] Recibido el pedido 54. Hilos vivos: 5
+[15:48:43.408] pool-1-thread-1 empieza a atender: 54;camioneta;1
+[15:48:43.408] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.408] pool-1-thread-4 empieza a atender: 55;valet;1
+[15:48:43.408] Recibido el pedido 55. Hilos vivos: 5
+[15:48:43.408] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.408] Recibido el pedido 56. Hilos vivos: 5
+[15:48:43.408] pool-1-thread-2 empieza a atender: 56;bus;1
+[15:48:43.408] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.408] Recibido el pedido 57. Hilos vivos: 5
+[15:48:43.408] pool-1-thread-3 empieza a atender: 57;moto;3
+[15:48:43.409] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.409] Recibido el pedido 58. Hilos vivos: 5
+[15:48:43.409] pool-1-thread-3 empieza a atender: 58;valet;2
+[15:48:43.409] Recibido el pedido 59. Hilos vivos: 5
+[15:48:43.409] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.409] pool-1-thread-1 empieza a atender: 59;auto;1
+[15:48:43.409] Recibido el pedido 60. Hilos vivos: 5
+[15:48:43.409] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.409] pool-1-thread-2 empieza a atender: 60;bus;2
+[15:48:43.410] Recibido el pedido 61. Hilos vivos: 5
+[15:48:43.410] pool-1-thread-4 empieza a atender: 61;valet;2
+[15:48:43.410] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.410] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.410] pool-1-thread-2 empieza a atender: 62;valet;3
+[15:48:43.410] Recibido el pedido 62. Hilos vivos: 5
+[15:48:43.410] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.410] Recibido el pedido 63. Hilos vivos: 5
+[15:48:43.410] pool-1-thread-1 empieza a atender: 63;valet;2
+[15:48:43.410] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.410] pool-1-thread-3 empieza a atender: 64;camioneta;3
+[15:48:43.410] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.410] Recibido el pedido 64. Hilos vivos: 5
+[15:48:43.410] Recibido el pedido 65. Hilos vivos: 5
+[15:48:43.410] pool-1-thread-4 empieza a atender: 65;bus;2
+[15:48:43.411] pool-1-thread-2 empieza a atender: 66;moto;2
+[15:48:43.411] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.411] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.411] Recibido el pedido 66. Hilos vivos: 5
+[15:48:43.411] Recibido el pedido 67. Hilos vivos: 5
+[15:48:43.411] pool-1-thread-1 empieza a atender: 67;bus;1
+[15:48:43.411] Recibido el pedido 68. Hilos vivos: 5
+[15:48:43.411] Recibido el pedido 69. Hilos vivos: 5
+[15:48:43.411] pool-1-thread-4 empieza a atender: 69;bus;1
+[15:48:43.411] Recibido el pedido 70. Hilos vivos: 5
+[15:48:43.411] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.411] pool-1-thread-2 empieza a atender: 70;valet;3
+[15:48:43.411] pool-1-thread-4 empieza a atender: 71;moto;1
+[15:48:43.411] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.411] pool-1-thread-3 empieza a atender: 68;moto;3
+[15:48:43.411] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.412] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.411] Recibido el pedido 71. Hilos vivos: 5
+[15:48:43.411] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.412] Recibido el pedido 72. Hilos vivos: 5
+[15:48:43.412] Recibido el pedido 73. Hilos vivos: 5
+[15:48:43.412] Recibido el pedido 74. Hilos vivos: 5
+[15:48:43.412] Recibido el pedido 75. Hilos vivos: 5
+[15:48:43.412] Recibido el pedido 76. Hilos vivos: 5
+[15:48:43.412] Recibido el pedido 77. Hilos vivos: 5
+[15:48:43.413] Recibido el pedido 78. Hilos vivos: 5
+[15:48:43.413] Recibido el pedido 79. Hilos vivos: 5
+[15:48:43.413] Recibido el pedido 80. Hilos vivos: 5
+[15:48:43.413] Recibido el pedido 81. Hilos vivos: 5
+[15:48:43.413] pool-1-thread-2 empieza a atender: 72;bus;1
+[15:48:43.413] pool-1-thread-3 empieza a atender: 74;valet;3
+[15:48:43.413] pool-1-thread-1 empieza a atender: 73;auto;2
+[15:48:43.413] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.413] Recibido el pedido 82. Hilos vivos: 5
+[15:48:43.413] pool-1-thread-3 empieza a atender: 75;camioneta;2
+[15:48:43.413] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.413] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.413] pool-1-thread-4 empieza a atender: 76;moto;3
+[15:48:43.413] pool-1-thread-2 empieza a atender: 77;moto;1
+[15:48:43.413] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.413] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.413] pool-1-thread-4 empieza a atender: 79;bus;1
+[15:48:43.413] pool-1-thread-2 empieza a atender: 80;bus;1
+[15:48:43.413] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.413] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.414] pool-1-thread-3 empieza a atender: 81;moto;3
+[15:48:43.413] Recibido el pedido 83. Hilos vivos: 5
+[15:48:43.414] pool-1-thread-2 empieza a atender: 82;auto;1
+[15:48:43.413] pool-1-thread-1 empieza a atender: 78;moto;3
+[15:48:43.413] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.414] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.414] pool-1-thread-4 empieza a atender: 83;valet;1
+[15:48:43.414] pool-1-thread-1 empieza a atender: 84;valet;1
+[15:48:43.414] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.414] Recibido el pedido 84. Hilos vivos: 5
+[15:48:43.414] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.414] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.414] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.414] pool-1-thread-3 empieza a atender: 85;bus;1
+[15:48:43.414] Recibido el pedido 85. Hilos vivos: 5
+[15:48:43.414] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.414] Recibido el pedido 86. Hilos vivos: 5
+[15:48:43.414] pool-1-thread-4 empieza a atender: 86;valet;3
+[15:48:43.414] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.414] Recibido el pedido 87. Hilos vivos: 5
+[15:48:43.414] pool-1-thread-1 empieza a atender: 87;bus;2
+[15:48:43.415] Recibido el pedido 88. Hilos vivos: 5
+[15:48:43.415] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.415] Recibido el pedido 89. Hilos vivos: 5
+[15:48:43.415] pool-1-thread-3 empieza a atender: 89;moto;3
+[15:48:43.415] pool-1-thread-2 empieza a atender: 88;camioneta;2
+[15:48:43.415] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.415] Recibido el pedido 90. Hilos vivos: 5
+[15:48:43.415] pool-1-thread-4 empieza a atender: 90;auto;1
+[15:48:43.415] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.415] Recibido el pedido 91. Hilos vivos: 5
+[15:48:43.415] pool-1-thread-1 empieza a atender: 91;auto;1
+[15:48:43.415] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.415] Recibido el pedido 92. Hilos vivos: 5
+[15:48:43.415] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.415] pool-1-thread-3 empieza a atender: 92;valet;1
+[15:48:43.415] Recibido el pedido 93. Hilos vivos: 5
+[15:48:43.415] pool-1-thread-2 empieza a atender: 93;valet;3
+[15:48:43.415] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.415] Recibido el pedido 94. Hilos vivos: 5
+[15:48:43.415] pool-1-thread-4 empieza a atender: 94;auto;1
+[15:48:43.415] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.415] Recibido el pedido 95. Hilos vivos: 5
+[15:48:43.415] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.415] pool-1-thread-1 empieza a atender: 95;moto;2
+[15:48:43.415] Recibido el pedido 96. Hilos vivos: 5
+[15:48:43.415] pool-1-thread-3 empieza a atender: 96;bus;3
+[15:48:43.415] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.416] Recibido el pedido 97. Hilos vivos: 5
+[15:48:43.416] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.416] pool-1-thread-2 empieza a atender: 97;camioneta;3
+[15:48:43.416] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.416] Recibido el pedido 98. Hilos vivos: 5
+[15:48:43.416] pool-1-thread-4 empieza a atender: 98;valet;2
+[15:48:43.416] Recibido el pedido 99. Hilos vivos: 5
+[15:48:43.416] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.416] pool-1-thread-1 empieza a atender: 99;bus;3
+[15:48:43.416] pool-1-thread-4 empieza a atender: 100;valet;2
+[15:48:43.416] Recibido el pedido 100. Hilos vivos: 5
+[15:48:43.416] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.416] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.416] Recibido el pedido 101. Hilos vivos: 5
+[15:48:43.416] pool-1-thread-2 empieza a atender: 101;camioneta;1
+[15:48:43.416] Recibido el pedido 102. Hilos vivos: 5
+[15:48:43.416] pool-1-thread-3 empieza a atender: 102;camioneta;1
+[15:48:43.416] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.416] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.416] pool-1-thread-1 empieza a atender: 103;bus;1
+[15:48:43.416] Recibido el pedido 103. Hilos vivos: 5
+[15:48:43.416] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.416] Recibido el pedido 104. Hilos vivos: 5
+[15:48:43.416] pool-1-thread-4 empieza a atender: 104;valet;1
+[15:48:43.416] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.417] pool-1-thread-2 empieza a atender: 105;moto;1
+[15:48:43.417] Recibido el pedido 105. Hilos vivos: 5
+[15:48:43.417] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.417] pool-1-thread-2 empieza a atender: 106;bus;3
+[15:48:43.417] Recibido el pedido 106. Hilos vivos: 5
+[15:48:43.417] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.417] Recibido el pedido 107. Hilos vivos: 5
+[15:48:43.417] pool-1-thread-1 empieza a atender: 107;camioneta;3
+[15:48:43.417] Recibido el pedido 108. Hilos vivos: 5
+[15:48:43.417] pool-1-thread-4 empieza a atender: 108;camioneta;2
+[15:48:43.417] Recibido el pedido 109. Hilos vivos: 5
+[15:48:43.417] pool-1-thread-3 empieza a atender: 109;auto;3
+[15:48:43.417] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.417] Recibido el pedido 110. Hilos vivos: 5
+[15:48:43.417] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.417] Recibido el pedido 111. Hilos vivos: 5
+[15:48:43.417] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.417] pool-1-thread-2 empieza a atender: 110;auto;2
+[15:48:43.417] pool-1-thread-4 empieza a atender: 112;camioneta;2
+[15:48:43.417] pool-1-thread-1 empieza a atender: 111;moto;3
+[15:48:43.417] Recibido el pedido 112. Hilos vivos: 5
+[15:48:43.417] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.417] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.417] pool-1-thread-3 empieza a atender: 113;camioneta;1
+[15:48:43.417] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.417] Recibido el pedido 113. Hilos vivos: 5
+[15:48:43.417] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.418] Recibido el pedido 114. Hilos vivos: 5
+[15:48:43.418] pool-1-thread-2 empieza a atender: 114;valet;1
+[15:48:43.418] pool-1-thread-4 empieza a atender: 115;bus;3
+[15:48:43.418] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.418] Recibido el pedido 115. Hilos vivos: 5
+[15:48:43.418] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.418] pool-1-thread-4 empieza a atender: 116;auto;1
+[15:48:43.418] Recibido el pedido 116. Hilos vivos: 5
+[15:48:43.418] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.418] pool-1-thread-4 empieza a atender: 117;camioneta;2
+[15:48:43.418] Recibido el pedido 117. Hilos vivos: 5
+[15:48:43.418] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.418] pool-1-thread-4 empieza a atender: 118;bus;2
+[15:48:43.418] Recibido el pedido 118. Hilos vivos: 5
+[15:48:43.418] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.418] pool-1-thread-4 empieza a atender: 119;valet;3
+[15:48:43.418] Recibido el pedido 119. Hilos vivos: 5
+[15:48:43.418] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.419] Recibido el pedido 120. Hilos vivos: 5
+[15:48:43.419] pool-1-thread-3 empieza a atender: 120;auto;1
+[15:48:43.419] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.419] Recibido el pedido 121. Hilos vivos: 5
+[15:48:43.419] pool-1-thread-2 empieza a atender: 121;moto;3
+[15:48:43.419] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.419] pool-1-thread-1 empieza a atender: 122;bus;1
+[15:48:43.419] Recibido el pedido 122. Hilos vivos: 5
+[15:48:43.419] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.419] pool-1-thread-4 empieza a atender: 123;camioneta;2
+[15:48:43.419] Recibido el pedido 123. Hilos vivos: 5
+[15:48:43.419] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.419] Recibido el pedido 124. Hilos vivos: 5
+[15:48:43.419] pool-1-thread-3 empieza a atender: 124;camioneta;1
+[15:48:43.419] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.419] Recibido el pedido 125. Hilos vivos: 5
+[15:48:43.419] pool-1-thread-2 empieza a atender: 125;moto;3
+[15:48:43.420] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.420] Recibido el pedido 126. Hilos vivos: 5
+[15:48:43.420] pool-1-thread-2 empieza a atender: 126;bus;1
+[15:48:43.420] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.420] Recibido el pedido 127. Hilos vivos: 5
+[15:48:43.420] pool-1-thread-2 empieza a atender: 127;bus;2
+[15:48:43.420] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.420] pool-1-thread-2 empieza a atender: 128;auto;2
+[15:48:43.420] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.420] Recibido el pedido 128. Hilos vivos: 5
+[15:48:43.420] Recibido el pedido 129. Hilos vivos: 5
+[15:48:43.420] pool-1-thread-1 empieza a atender: 129;valet;3
+[15:48:43.420] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.420] Recibido el pedido 130. Hilos vivos: 5
+[15:48:43.420] pool-1-thread-4 empieza a atender: 130;camioneta;1
+[15:48:43.421] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.421] pool-1-thread-3 empieza a atender: 131;auto;2
+[15:48:43.421] Recibido el pedido 131. Hilos vivos: 5
+[15:48:43.421] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.421] pool-1-thread-2 empieza a atender: 132;moto;1
+[15:48:43.421] Recibido el pedido 132. Hilos vivos: 5
+[15:48:43.421] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.421] Recibido el pedido 133. Hilos vivos: 5
+[15:48:43.421] pool-1-thread-1 empieza a atender: 133;camioneta;3
+[15:48:43.421] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.421] Recibido el pedido 134. Hilos vivos: 5
+[15:48:43.421] pool-1-thread-4 empieza a atender: 134;auto;2
+[15:48:43.421] pool-1-thread-3 empieza a atender: 135;moto;2
+[15:48:43.421] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.421] Recibido el pedido 135. Hilos vivos: 5
+[15:48:43.421] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.421] pool-1-thread-2 empieza a atender: 136;auto;2
+[15:48:43.421] Recibido el pedido 136. Hilos vivos: 5
+[15:48:43.421] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.422] Recibido el pedido 137. Hilos vivos: 5
+[15:48:43.422] pool-1-thread-1 empieza a atender: 137;auto;1
+[15:48:43.422] Recibido el pedido 138. Hilos vivos: 5
+[15:48:43.422] pool-1-thread-4 empieza a atender: 138;moto;3
+[15:48:43.422] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.422] pool-1-thread-3 empieza a atender: 139;bus;3
+[15:48:43.422] Recibido el pedido 139. Hilos vivos: 5
+[15:48:43.422] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.422] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.422] Recibido el pedido 140. Hilos vivos: 5
+[15:48:43.422] pool-1-thread-4 empieza a atender: 140;moto;1
+[15:48:43.422] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.422] pool-1-thread-1 empieza a atender: 141;moto;2
+[15:48:43.422] Recibido el pedido 141. Hilos vivos: 5
+[15:48:43.422] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.422] pool-1-thread-2 empieza a atender: 142;moto;2
+[15:48:43.422] Recibido el pedido 142. Hilos vivos: 5
+[15:48:43.422] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.422] pool-1-thread-3 empieza a atender: 143;camioneta;2
+[15:48:43.422] Recibido el pedido 143. Hilos vivos: 5
+[15:48:43.422] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.423] Recibido el pedido 144. Hilos vivos: 5
+[15:48:43.423] pool-1-thread-1 empieza a atender: 145;valet;1
+[15:48:43.423] pool-1-thread-4 empieza a atender: 144;camioneta;1
+[15:48:43.423] Recibido el pedido 145. Hilos vivos: 5
+[15:48:43.423] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.423] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.423] pool-1-thread-2 empieza a atender: 146;camioneta;2
+[15:48:43.423] Recibido el pedido 146. Hilos vivos: 5
+[15:48:43.423] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.423] Recibido el pedido 147. Hilos vivos: 5
+[15:48:43.423] pool-1-thread-3 empieza a atender: 147;moto;2
+[15:48:43.423] Recibido el pedido 148. Hilos vivos: 5
+[15:48:43.423] pool-1-thread-1 empieza a atender: 148;valet;3
+[15:48:43.423] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.423] Recibido el pedido 149. Hilos vivos: 5
+[15:48:43.423] pool-1-thread-4 empieza a atender: 149;moto;2
+[15:48:43.424] Recibido el pedido 150. Hilos vivos: 5
+[15:48:43.424] pool-1-thread-3 empieza a atender: 151;auto;3
+[15:48:43.423] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.424] pool-1-thread-2 empieza a atender: 150;auto;1
+[15:48:43.424] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.424] Recibido el pedido 151. Hilos vivos: 5
+[15:48:43.424] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.424] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.424] Recibido el pedido 152. Hilos vivos: 5
+[15:48:43.424] pool-1-thread-1 empieza a atender: 152;camioneta;3
+[15:48:43.424] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.424] Recibido el pedido 153. Hilos vivos: 5
+[15:48:43.424] pool-1-thread-1 empieza a atender: 153;valet;3
+[15:48:43.424] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.424] Recibido el pedido 154. Hilos vivos: 5
+[15:48:43.424] pool-1-thread-1 empieza a atender: 154;camioneta;3
+[15:48:43.424] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.424] Recibido el pedido 155. Hilos vivos: 5
+[15:48:43.424] pool-1-thread-1 empieza a atender: 155;bus;3
+[15:48:43.424] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.424] Recibido el pedido 156. Hilos vivos: 5
+[15:48:43.424] pool-1-thread-1 empieza a atender: 156;bus;3
+[15:48:43.424] Recibido el pedido 157. Hilos vivos: 5
+[15:48:43.424] pool-1-thread-4 empieza a atender: 157;bus;2
+[15:48:43.425] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.424] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.425] Recibido el pedido 158. Hilos vivos: 5
+[15:48:43.425] pool-1-thread-3 empieza a atender: 158;camioneta;3
+[15:48:43.425] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.425] pool-1-thread-2 empieza a atender: 159;bus;3
+[15:48:43.425] Recibido el pedido 159. Hilos vivos: 5
+[15:48:43.425] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.425] Recibido el pedido 160. Hilos vivos: 5
+[15:48:43.425] pool-1-thread-4 empieza a atender: 160;auto;1
+[15:48:43.425] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.425] Recibido el pedido 161. Hilos vivos: 5
+[15:48:43.425] pool-1-thread-1 empieza a atender: 161;bus;1
+[15:48:43.425] Recibido el pedido 162. Hilos vivos: 5
+[15:48:43.425] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.425] pool-1-thread-3 empieza a atender: 162;camioneta;1
+[15:48:43.425] Recibido el pedido 163. Hilos vivos: 5
+[15:48:43.425] pool-1-thread-2 empieza a atender: 163;bus;2
+[15:48:43.425] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.425] Recibido el pedido 164. Hilos vivos: 5
+[15:48:43.425] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.425] pool-1-thread-4 empieza a atender: 164;moto;3
+[15:48:43.425] pool-1-thread-2 empieza a atender: 165;bus;2
+[15:48:43.425] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.425] Recibido el pedido 165. Hilos vivos: 5
+[15:48:43.425] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.426] Recibido el pedido 166. Hilos vivos: 5
+[15:48:43.426] pool-1-thread-3 empieza a atender: 166;auto;2
+[15:48:43.426] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.426] Recibido el pedido 167. Hilos vivos: 5
+[15:48:43.426] pool-1-thread-1 empieza a atender: 167;camioneta;3
+[15:48:43.426] Recibido el pedido 168. Hilos vivos: 5
+[15:48:43.426] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.426] Recibido el pedido 169. Hilos vivos: 5
+[15:48:43.426] pool-1-thread-1 empieza a atender: 168;moto;3
+[15:48:43.426] Recibido el pedido 170. Hilos vivos: 5
+[15:48:43.426] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.426] Recibido el pedido 171. Hilos vivos: 5
+[15:48:43.426] pool-1-thread-1 empieza a atender: 169;auto;1
+[15:48:43.426] Recibido el pedido 172. Hilos vivos: 5
+[15:48:43.427] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.427] pool-1-thread-4 empieza a atender: 170;moto;3
+[15:48:43.427] pool-1-thread-1 empieza a atender: 173;bus;1
+[15:48:43.427] Recibido el pedido 173. Hilos vivos: 5
+[15:48:43.427] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.427] pool-1-thread-3 empieza a atender: 172;bus;3
+[15:48:43.427] pool-1-thread-2 empieza a atender: 171;auto;1
+[15:48:43.427] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.427] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.427] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.427] Recibido el pedido 174. Hilos vivos: 5
+[15:48:43.427] pool-1-thread-1 empieza a atender: 174;camioneta;2
+[15:48:43.427] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.427] Recibido el pedido 175. Hilos vivos: 5
+[15:48:43.427] pool-1-thread-1 empieza a atender: 175;auto;3
+[15:48:43.428] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.428] pool-1-thread-3 empieza a atender: 176;valet;2
+[15:48:43.428] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.428] Recibido el pedido 176. Hilos vivos: 5
+[15:48:43.428] Recibido el pedido 177. Hilos vivos: 5
+[15:48:43.428] pool-1-thread-4 empieza a atender: 177;auto;2
+[15:48:43.428] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.428] Recibido el pedido 178. Hilos vivos: 5
+[15:48:43.428] pool-1-thread-4 empieza a atender: 178;valet;2
+[15:48:43.428] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.428] Recibido el pedido 179. Hilos vivos: 5
+[15:48:43.428] pool-1-thread-4 empieza a atender: 179;valet;1
+[15:48:43.428] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.428] Recibido el pedido 180. Hilos vivos: 5
+[15:48:43.428] pool-1-thread-4 empieza a atender: 180;valet;2
+[15:48:43.428] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.429] Recibido el pedido 181. Hilos vivos: 5
+[15:48:43.429] pool-1-thread-4 empieza a atender: 181;camioneta;1
+[15:48:43.429] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.429] Recibido el pedido 182. Hilos vivos: 5
+[15:48:43.429] pool-1-thread-1 empieza a atender: 182;auto;1
+[15:48:43.429] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.429] pool-1-thread-2 empieza a atender: 183;bus;3
+[15:48:43.429] Recibido el pedido 183. Hilos vivos: 5
+[15:48:43.429] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.429] Recibido el pedido 184. Hilos vivos: 5
+[15:48:43.429] pool-1-thread-3 empieza a atender: 184;camioneta;2
+[15:48:43.429] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.429] pool-1-thread-4 empieza a atender: 185;camioneta;2
+[15:48:43.429] Recibido el pedido 185. Hilos vivos: 5
+[15:48:43.429] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.429] pool-1-thread-1 empieza a atender: 186;bus;1
+[15:48:43.429] Recibido el pedido 186. Hilos vivos: 5
+[15:48:43.429] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.430] pool-1-thread-2 empieza a atender: 187;camioneta;2
+[15:48:43.430] Recibido el pedido 187. Hilos vivos: 5
+[15:48:43.430] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.430] pool-1-thread-3 empieza a atender: 188;auto;1
+[15:48:43.430] Recibido el pedido 188. Hilos vivos: 5
+[15:48:43.430] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.430] pool-1-thread-4 empieza a atender: 189;auto;3
+[15:48:43.430] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.430] Recibido el pedido 189. Hilos vivos: 5
+[15:48:43.430] Recibido el pedido 190. Hilos vivos: 5
+[15:48:43.430] pool-1-thread-1 empieza a atender: 190;auto;2
+[15:48:43.430] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.430] Recibido el pedido 191. Hilos vivos: 5
+[15:48:43.430] pool-1-thread-1 empieza a atender: 191;valet;3
+[15:48:43.430] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.430] pool-1-thread-1 empieza a atender: 192;bus;2
+[15:48:43.430] Recibido el pedido 192. Hilos vivos: 5
+[15:48:43.430] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.430] Recibido el pedido 193. Hilos vivos: 5
+[15:48:43.430] Recibido el pedido 194. Hilos vivos: 5
+[15:48:43.431] Recibido el pedido 195. Hilos vivos: 5
+[15:48:43.431] Recibido el pedido 196. Hilos vivos: 5
+[15:48:43.431] Recibido el pedido 197. Hilos vivos: 5
+[15:48:43.431] Recibido el pedido 198. Hilos vivos: 5
+[15:48:43.431] pool-1-thread-2 empieza a atender: 193;bus;2
+[15:48:43.431] Recibido el pedido 199. Hilos vivos: 5
+[15:48:43.431] pool-1-thread-4 empieza a atender: 195;camioneta;2
+[15:48:43.431] pool-1-thread-3 empieza a atender: 194;camioneta;1
+[15:48:43.431] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.431] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.431] pool-1-thread-1 empieza a atender: 196;bus;3
+[15:48:43.431] Recibido el pedido 200. Hilos vivos: 5
+[15:48:43.431] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.431] pool-1-thread-1 empieza a atender: 199;camioneta;1
+[15:48:43.431] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.431] pool-1-thread-1 empieza a atender: 200;camioneta;2
+[15:48:43.431] pool-1-thread-1 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.431] pool-1-thread-3 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.431] pool-1-thread-4 empieza a atender: 197;bus;3
+[15:48:43.431] pool-1-thread-2 empieza a atender: 198;camioneta;1
+[15:48:43.431] pool-1-thread-2 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.431] pool-1-thread-4 ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.
+[15:48:43.433] Pedidos recibidos: 200
+[15:48:43.433] Piezas vendidas segun el contador: 0
+[15:48:43.433] Servidor detenido tras 200 pedidos
