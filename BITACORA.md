@@ -401,3 +401,46 @@ public synchronized boolean vender(String producto, int cantidad) {
     return false;
     
 }
+
+```
+-----
+
+## Semana 7
+### Antes de la clase: Bloque 1 - Las cuatro condiciones de Coffman
+
+#### 1. Escenario de interbloqueo en mi dominio
+**Dominio:** Servidor de Punto de Venta / Gestión de Pedidos
+
+**Recursos involucrados:**
+* **Recurso 1:** `INVENTARIO` (Candado sobre las existencias de productos)
+* **Recurso 2:** `LOG_TRANSACCIONES` (Candado sobre el registro de auditoría de ventas)
+
+**Paso a paso de la ejecución cruzada:**
+
+```text
+Hilo A (Procesar Pedido)               Hilo B (Generar Reporte/Cierre)
+------------------------               ------------------------------
+1. Toma el candado de INVENTARIO       1. Toma el candado de LOG_TRANSACCIONES
+2. Actualiza el stock                  2. Escribe encabezado del reporte
+3. Pide el candado de LOG_TRANSACCIONES 3. Pide el candado de INVENTARIO
+   -> Bloqueado (espera a Hilo B)         -> Bloqueado (espera a Hilo A)
+
+   **Resultado:** Ambos hilos quedan en estado bloqueado para siempre. El servidor parece vivo (`ps` normal, 0% CPU, sin excepciones en el log), pero las solicitudes de los usuarios dejan de responder.
+
+#### 2. Tabla de Coffman aplicada a mi escenario
+
+| Condición | ¿Se cumple en mi escenario? Por qué |
+| :--- | :--- |
+| **Exclusión mutua** | **Sí.** Los candados de `INVENTARIO` y `LOG_TRANSACCIONES` no se pueden compartir; mientras un hilo los retiene con `synchronized` / `ReentrantLock`, ningún otro hilo puede acceder a ellos. |
+| **Retención y espera** | **Sí.** El Hilo A sostiene el candado de `INVENTARIO` mientras solicita `LOG_TRANSACCIONES`. El Hilo B sostiene `LOG_TRANSACCIONES` mientras solicita `INVENTARIO`. Ninguno libera lo que tiene antes de pedir lo siguiente. |
+| **Sin expropiación** | **Sí.** Ni el sistema operativo ni el entorno de ejecución le pueden quitar a la fuerza el candado a un hilo. Solo el hilo poseedor lo libera voluntariamente al salir de la sección crítica. |
+| **Espera circular** | **Sí.** Existe una cadena cerrada de dependencias: el Hilo A espera el recurso retenido por el Hilo B, y el Hilo B espera el recurso retenido por el Hilo A. |
+
+#### 3. Orden global de recursos
+
+Para romper la cuarta condición (**Espera circular**), se asigna una jerarquía numérica fija a todos los recursos con candado del servidor:
+
+1. **`1. INVENTARIO`** (Candado de lectura/escritura de stock)
+2. **`2. CAJA_FACTURACION`** (Candado de folios y comprobantes)
+3. **`3. LOG_TRANSACCIONES`** (Candado del archivo/tabla de auditoría)
+4. **`4. CONTADORES_SESION`** (Candado de métricas y peticiones activas)
