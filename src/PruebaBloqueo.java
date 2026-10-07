@@ -11,23 +11,22 @@ public class PruebaBloqueo {
 
         Thread cajero1 = new Thread(() -> {
             synchronized (INVENTARIO) {
-                System.out.println("cajero-1: tomo INVENTARIO");
-                dormir(500);                       // le doy tiempo al otro
-                System.out.println("cajero-1: quiero LOG");
-                synchronized (LOG) {
-                    System.out.println("cajero-1: tengo los dos");
-                }
-            }
-        }, "cajero-1");
-
-        Thread cajero2 = new Thread(() -> {
-            synchronized (INVENTARIO) {
     System.out.println("cajero-2: tomo INVENTARIO");
     dormir(500);
     synchronized (LOG) {
         System.out.println("cajero-2: tengo los dos");
     }
 }
+        }, "cajero-1");
+
+        Thread cajero2 = new Thread(() -> {
+            synchronized (LOG) {                   // orden INVERTIDO a proposito
+                System.out.println("cajero-2: tomo LOG");
+                dormir(500);
+                System.out.println("cajero-2: quiero INVENTARIO");
+                synchronized (INVENTARIO) {
+                    System.out.println("cajero-2: tengo los dos");
+                }
             }
         }, "cajero-2");
 

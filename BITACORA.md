@@ -444,3 +444,54 @@ Para romper la cuarta condición (**Espera circular**), se asigna una jerarquía
 2. **`2. CAJA_FACTURACION`** (Candado de folios y comprobantes)
 3. **`3. LOG_TRANSACCIONES`** (Candado del archivo/tabla de auditoría)
 4. **`4. CONTADORES_SESION`** (Candado de métricas y peticiones activas)
+
+
+### Análisis de Diagnóstico de Interbloqueo (jstack vs ps)
+
+#### 1. Evidencia del ciclo detectado por `jstack`
+
+Líneas del reporte de `jstack` (`evidencias/deadlock.txt`):
+
+```text
+"cajero-1":
+  waiting to lock monitor 0x0000721fa4001930 (object 0x0000000097f13e48, a java.lang.Object),
+  which is held by "cajero-2"
+
+"cajero-2":
+  waiting to lock monitor 0x0000721fa8001070 (object 0x0000000097f13e38, a java.lang.Object),
+  which is held by "cajero-1"
+```
+
+**Explicación detallada del estado de los candados y el ciclo:**
+* **`"cajero-1"`:** Se encuentra en estado `waiting to lock` intentando adquirir el monitor asociado al objeto `0x0000000097f13e48` (`LOG_TRANSACCIONES`), pero la herramienta reporta `which is held by "cajero-2"`, indicando que ese candado lo retiene en ese instante el hilo de la segunda transacción.
+* **`"cajero-2"`:** Se encuentra en estado `waiting to lock` intentando adquirir el monitor asociado al objeto `0x0000000097f13e38` (`INVENTARIO`), pero reporta `which is held by "cajero-1"`, indicando que el candado lo retiene la primera transacción.
+* **Cómo se cierra el ciclo:** El hilo `"cajero-1"` espera a que `"cajero-2"` libere el log, mientras que `"cajero-2"` espera a que `"cajero-1"` libere el inventario. Dado que un hilo no libera sus candados hasta finalizar su sección crítica, ambos hilos quedan suspendidos permanentemente en una dependencia circular cerrada.
+
+---
+
+#### 2. Diagnóstico a nivel de sistema operativo (`ps`)
+
+Salida del comando `ps` sobre el proceso Java trabado (PID `45023`):
+
+```text
+  PID NLWP STAT %CPU %MEM     ELAPSED CMD
+45023   20 Sl+   0.4  0.5       00:25 java PruebaBloqueo
+```
+
+**Por qué `ps` no sirve para detectar un interbloqueo:**
+1. **Consumo de CPU nulo / insignificante (`%CPU 0.4`):** A diferencia de un ciclo infinito activo (*busy waiting*), en un interbloqueo por candados de la JVM (`synchronized` / `ReentrantLock`), el sistema operativo suspende los hilos (estado de reposo). Como no se ejecutan instrucciones en la CPU, el consumo es casi del 0%.
+2. **Estado del proceso normal (`STAT Sl+`):** El estado `S` (*Interruptible Sleep*) con subhilos multi-thread (`l`) en primer plano (`+`) indica que el proceso simplemente está esperando un evento de E/S o temporizador. Este es el estado idéntico que presenta una JVM sana cuando está inactiva esperando peticiones de red o clientes.
+3. **Ausencia de fallos perceptibles:** El proceso no lanza excepciones, no genera errores en logs ni finaliza abruptamente. El PID sigue activo y consumiendo memoria normal (`0.5%`), por lo que ante los ojos del sistema operativo, el servidor funciona con total normalidad.
+
+---
+
+#### 3. Condición de Coffman eliminada en la solución
+
+**Condición seleccionada para romper:**  
+Se rompió la **Cuarta condición: Espera Circular**.
+
+**Justificación de la elección:**
+* **Exclusión mutua:** No se puede romper porque los datos críticos (como el stock o los logs) exigen acceso exclusivo para evitar condiciones de carrera y corrupción de memoria.
+* **Retención y espera:** Requeriría que un hilo reserve anticipadamente todos los recursos que necesitará durante toda su ejecución. Esto es impracticable en aplicaciones complejas y provoca un alto desperdicio de recursos retenidos sin uso.
+* **Sin expropiación:** Quitarle un cerrojo por la fuerza a un hilo en ejecución dejaría las estructuras de datos a mitad de modificación, corruptas e inconsistentes.
+* **Por qué la Espera Circular es la solución idónea:** Al establecer un **orden global numerado para la adquisición de candados** (por ejemplo, exigir siempre adquirir el recurso `1. INVENTARIO` antes del recurso `3. LOG_TRANSACCIONES`), se garantiza matemáticamente que ningún hilo pueda solicitar un recurso de menor jerarquía mientras sostiene uno de mayor jerarquía. Esto imposibilita la formación del ciclo de dependencia sin añadir sobrecostos de rendimiento ni complejidad en tiempo de ejecución.
