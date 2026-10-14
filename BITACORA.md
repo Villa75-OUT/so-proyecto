@@ -406,6 +406,7 @@ public synchronized boolean vender(String producto, int cantidad) {
 -----
 
 ## Semana 7
+
 ### Antes de la clase: Bloque 1 - Las cuatro condiciones de Coffman
 
 #### 1. Escenario de interbloqueo en mi dominio
@@ -495,3 +496,41 @@ Se rompió la **Cuarta condición: Espera Circular**.
 * **Retención y espera:** Requeriría que un hilo reserve anticipadamente todos los recursos que necesitará durante toda su ejecución. Esto es impracticable en aplicaciones complejas y provoca un alto desperdicio de recursos retenidos sin uso.
 * **Sin expropiación:** Quitarle un cerrojo por la fuerza a un hilo en ejecución dejaría las estructuras de datos a mitad de modificación, corruptas e inconsistentes.
 * **Por qué la Espera Circular es la solución idónea:** Al establecer un **orden global numerado para la adquisición de candados** (por ejemplo, exigir siempre adquirir el recurso `1. INVENTARIO` antes del recurso `3. LOG_TRANSACCIONES`), se garantiza matemáticamente que ningún hilo pueda solicitar un recurso de menor jerarquía mientras sostiene uno de mayor jerarquía. Esto imposibilita la formación del ciclo de dependencia sin añadir sobrecostos de rendimiento ni complejidad en tiempo de ejecución.
+
+### Antes de la clase:
+
+**1. Por qué SIGKILL no se puede atrapar y qué le pasó al proceso trabado**
+La señal `SIGKILL` (kill -9) no se puede atrapar ni ignorar porque no se envía al programa, sino que es interceptada directamente por el kernel del sistema operativo, el cual destruye el proceso de forma inmediata sin darle oportunidad de ejecutar ningún código de limpieza o cierre. En el caso del proceso trabado de la semana 7, los hilos se encontraban en un estado de interbloqueo permanente (Espera circular) esperando los candados de `INVENTARIO` y `LOG_TRANSACCIONES`. Al enviarle un `kill` normal (`SIGTERM`), el proceso recibe la petición de terminar amablemente, pero al tener sus hilos completamente bloqueados y suspendidos, es incapaz de ejecutar rutinas de limpieza seguras, dejando el estado a medias o requiriendo la intervención forzada del SO.
+
+**2. Tu plan de apagado ordenado**
+Si el servidor del estacionamiento muere en seco, los cajones en memoria no se guardan, los conductores que ya solicitaron acceso se quedan con la pluma cerrada, y el archivo de auditoría queda corrupto.
+Plan ordenado:
+
+1. **Rechazar nuevas conexiones:** El servidor debe dejar de escuchar peticiones de red y rechazar nuevos intentos de ingresos o cobros de las cajas.
+
+
+2. **Drenar operaciones en curso:** Esperar a que los hilos actuales terminen de evaluar si hay `cajonesDisponibles`, descuenten el lugar y emitan la orden de `abrirBarrera()`.
+
+
+3. **Persistencia de estado:** Tomar el mapa/estado del estacionamiento almacenado en el montón (Heap) y escribir la existencia final en la base de datos o almacenamiento en disco.
+
+
+4. **Cierre de recursos:** Liberar el candado de `LOG_TRANSACCIONES` y cerrar el descriptor del archivo de log abierto para evitar corrupción de datos.
+
+
+
+**3. La tabla de mecanismos aplicada a tu proyecto:**
+
+| Necesito... | Qué mecanismo uso | Por qué |
+| --- | --- | --- |
+| Avisarle a mi servidor que se apague
+
+ | Señales (ej. `SIGTERM`) | Es la vía nativa del sistema operativo para notificar asíncronamente a un proceso en segundo plano que inicie su apagado ordenado. |
+| Mandarle pedidos desde el generador
+
+ | Tuberías (Pipes) o Memoria Compartida | Son eficientes para transmitir flujos de datos rápidos y continuos entre procesos locales independientes dentro del mismo sistema. |
+| Que un cajero en otra máquina me mande pedidos
+
+ | Sockets de red (TCP/UDP) | Es el mecanismo necesario para comunicar procesos distribuidos que residen en hardware y redes distintas, permitiendo enviar datos remotos.
+
+ |
