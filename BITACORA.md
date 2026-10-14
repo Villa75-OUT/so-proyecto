@@ -534,3 +534,16 @@ Plan ordenado:
  | Sockets de red (TCP/UDP) | Es el mecanismo necesario para comunicar procesos distribuidos que residen en hardware y redes distintas, permitiendo enviar datos remotos.
 
  |
+
+ ### Bloque 2
+
+* **Las tres salidas comparadas:**
+En un entorno normal, las señales `SIGTERM` y `SIGINT` permiten que la Máquina Virtual de Java invoque el *ShutdownHook* para imprimir los resúmenes finales y cerrar recursos. En contraste, el log de `SIGKILL` se corta abruptamente de forma exacta en la línea de inicialización: `[16:39:24.420] Escribe pedidos con el formato ID,PRODUCTO,CANTIDAD`. El sistema operativo destruye el proceso al instante, impidiendo que imprima el mensaje de "Señal de apagado recibida" o el "Resumen final".
+
+
+* **Qué se perdió con SIGKILL en tu dominio:**
+En el dominio del "Estacionamiento TamuyCaro", se pierden los incrementos de la variable `piezasVendidas` (cajones ocupados) que solo vivían en la memoria RAM. En concreto, si un vehículo estaba procesando su entrada, se pierde el registro del boleto de acceso en la base de datos y la instrucción final de la barrera de peaje no se emite, dejando al cliente atrapado en la pluma de entrada con un registro fantasma.
+
+
+* **Por qué la bandera es `volatile`:**
+La palabra `volatile` obliga a que todos los hilos (el hilo principal del servidor y el hilo del *ShutdownHook*) lean y escriban la variable `apagando` directamente en la memoria principal (RAM). Sin esta palabra, el hilo que ejecuta el ciclo `while (!apagando)` podría guardar el valor inicial (`false`) en la memoria caché de su procesador para mayor velocidad; cuando el *ShutdownHook* cambie el valor a `true`, el hilo principal no verá el cambio en la RAM, continuará usando su caché desactualizada y el ciclo nunca se detendrá, ignorando la orden de apagado.

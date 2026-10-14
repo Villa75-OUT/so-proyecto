@@ -1,5 +1,7 @@
 // GeneradorPedidos.java - simula a un cajero que manda pedidos
+
 import java.util.Random;
+
 
 public class GeneradorPedidos {
 
