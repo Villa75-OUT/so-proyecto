@@ -40,7 +40,7 @@ public class ServidorPedidos {
 
         long pid = ProcessHandle.current().pid();
         registrar("Servidor de " + NEGOCIO + " listo. PID " + pid);
-        registrar("Escribe pedidos con el formato ID,PRODUCTO,CANTIDAD");
+        registrar("Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD");
 
         entrada = new Scanner(System.in);
 
@@ -129,8 +129,8 @@ public class ServidorPedidos {
             while ((linea = tuberia.readLine()) != null) {
                 
                 // FILTRO (Solución al TODO)
-                // Suponemos que los pedidos siempre traen el formato ID,PRODUCTO,CANTIDAD (tienen comas)
-                if (linea.contains(",")) {
+                
+                if (linea.contains(";")) {
                     contador++;
                     final String pedido = linea.trim();
                     final int numero = contador;
@@ -153,7 +153,7 @@ public class ServidorPedidos {
         String nombreHilo = Thread.currentThread().getName();
         registrar(nombreHilo + " empieza a atender: " + linea);
 
-        String[] partes = linea.split(",");
+        String[] partes = linea.split(";");
         Pedido pedidoActual = null;
         
         if (partes.length == 3) {
