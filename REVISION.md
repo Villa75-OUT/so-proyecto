@@ -20,3 +20,36 @@ Semana muy completa (bloque 1, 2, extra y proyecto), con una comparacion de pool
 
 ### Nota rapida semana 5 (2026-09-21)
 Dos cosas. (1) Bloque 1: escribiste la seccion critica en pseudocodigo (con `guardarEnBaseDeDatos` y `abrirBarrera`, en un bloque `javascript`); se pide el fragmento real de tu `vender` en `GestorInventario.java`, con donde empieza y donde termina. (2) Bloque 2: tu bitacora dice existencia final 9 en las cinco corridas (y en el analisis que la corrida 2 termino en -5), pero `evidencias/carrera.txt` trae las cinco `true` con existencia final 0, y el `Thread.sleep(1)` esta comentado en tu `GestorInventario.java`. La evidencia tiene que respaldar la tabla: descomenta el `sleep`, corre de nuevo las cinco, guardalas en `carrera.txt` y actualiza la tabla y el analisis con esos numeros. La corrida sin `sleep` guardala en otro archivo.
+
+## Revision 1 (semana 9)
+
+| Instrumento | Peso | Nivel |
+|---|---|---|
+| Evidencias | 50% | Suficiente |
+| BITACORA.md | 30% | Bueno |
+| Preguntas | 20% | Excelente |
+
+### Evidencias
+
+Catálogo de 9 productos, carrera demostrada y resuelta. El hueco es el
+interbloqueo: `evidencias/deadlock.txt` solo trae un mensaje de error de
+`jstack` ("More than one non-option argument... Use jhsdb jstack instead"),
+sin el ciclo real. Aparte de esta revisión: el archivo `<codigo>.csv` de
+autoevaluación entre pares que subió a este repositorio está vacío (0
+líneas), así que cuenta como no entregado para el 10% del integrador (ver
+bloque del equipo 8).
+
+### BITACORA.md
+
+Las 8 semanas completas (548 líneas), bien organizadas.
+
+### Preguntas
+
+Las dos excelentes: define bien condición de carrera y explica qué pasa con
+el servidor si se cierra la terminal desde la que se lanzó.
+
+### Para la siguiente revisión
+
+Repetir la prueba de interbloqueo usando `jstack` directamente (sin el flag
+que causó el error) y guardar la salida con el ciclo completo. Llenar el
+archivo de autoevaluación de pares, que subió vacío.
