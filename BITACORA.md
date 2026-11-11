@@ -701,3 +701,18 @@ Round Robin solo la calculé a mano (espera 5.5, retorno 9.25 con q=2). Mis medi
 3. Qué es la inanición, cómo la provoqué y cómo la resolví. Inanición es cuando un trabajo no se atiende nunca (o casi) porque siempre pasan otros por delante. La provoqué con GeneradorPedidos ... gigante: un pedido 999 de cantidad 50 que entra cuando los dos trabajadores ya están ocupados, seguido de una lluvia de pedidos chicos. Con SJF puro el 999 esperó ___ ms. La resolví con envejecimiento: el "tamaño efectivo" de cada pedido es cantidad - espera/divisor, así que cada segundo de espera lo hace más prioritario. Con divisor ___ el 999 empezó tras ___ ms. (Costo: con un divisor muy agresivo sube la espera promedio, ___ ms.)
 
 4. Relación entre mi planificador de pedidos y el kernel. Mis trabajadores equivalen a los núcleos, la cola de pedidos a la cola de procesos listos y siguiente() al planificador del kernel que decide quién corre. La medida de espera es la misma (tiempo en la cola de listos). La diferencia es que mi planificador no es expropiativo: un pedido que empieza corre hasta terminar, mientras que el kernel puede quitarle el procesador a mitad por el quantum. Y el nice del extra es el equivalente real de mi envejecimiento: ambos cambian la prioridad para repartir el tiempo de forma menos injusta.
+
+### Prueba de apagado con generador hijo y pedidos activos (11 de noviembre de 2026)
+
+Se ejecutó el servidor con una carga de 200 pedidos y se envió `SIGINT` mediante `Ctrl+C` mientras el generador seguía enviando pedidos. La salida observada y compartida durante la prueba se conservó como extracto en `evidencias/senales.txt`.
+
+| Indicador | Resultado observado |
+|---|---:|
+| Pedidos recibidos antes de la señal | 33 |
+| Piezas vendidas al cierre | 72 |
+| Señal | `SIGINT` |
+| Resultado | Se dejó de aceptar trabajo nuevo, se completaron tareas que ya estaban ejecutándose y se imprimió el resumen final. |
+
+La salida muestra que, después del mensaje de apagado, terminaron los pedidos 32 y 33 que estaban en ejecución, antes de imprimir el resumen. Esto aporta evidencia del drenado de trabajo activo. El resultado corresponde a la carga interrumpida; no significa que se hayan procesado los 200 pedidos solicitados, porque la señal se envió cuando se habían recibido 33.
+
+**Conclusión:** la prueba confirma el cierre ordenado ante `SIGINT` con trabajo concurrente en curso. El servidor deja de aceptar nuevos pedidos y espera a que terminen las tareas activas antes de mostrar el resumen. No se afirma aquí que se hayan procesado pedidos que todavía permanecían en el generador o en la tubería al momento de la señal.
