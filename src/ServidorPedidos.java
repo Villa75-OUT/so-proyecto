@@ -13,6 +13,7 @@ public class ServidorPedidos {
     static final AtomicInteger piezasVendidas = new AtomicInteger(0);
     static final Object bloqueoEnvio = new Object();
     static volatile boolean apagando = false;
+    static boolean resumenImpreso = false;
     static int contador = 0;
     static ExecutorService pool;
     static Process generador;
@@ -154,7 +155,9 @@ public class ServidorPedidos {
         }
     }
 
-    static void imprimirResumen() {
+    static synchronized void imprimirResumen() {
+        if (resumenImpreso) return;
+        resumenImpreso = true;
         registrar("Resumen final:");
         registrar("  Pedidos recibidos: " + contador);
         registrar("  Piezas vendidas: " + piezasVendidas.get());
