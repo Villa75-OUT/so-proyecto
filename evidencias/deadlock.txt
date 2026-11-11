@@ -1,2 +1,12 @@
-Error: More than one non-option argument
-Cannot connect to core dump or remote debug server. Use jhsdb jstack instead
+# EVIDENCIA PENDIENTE DE REGENERAR EN LA MÁQUINA LOCAL
+
+El contenido anterior no era una salida válida de jstack (error: "More than one non-option argument"). No se presenta como diagnóstico.
+
+Regenerar con la prueba corregida:
+1. Compilar: javac -d out src/PruebaBloqueo.java
+2. Ejecutar: java -cp out PruebaBloqueo
+3. En otra terminal, usar el PID que imprime:
+   jstack -l PID > evidencias/deadlock.txt
+4. Verificar en el archivo que aparece "Found 1 deadlock" (o sección equivalente), y que cajero-1 espera LOG retenido por cajero-2 mientras cajero-2 espera INVENTARIO retenido por cajero-1.
+5. Detener el proceso trabado con kill -9 PID después de guardar el reporte.
+
