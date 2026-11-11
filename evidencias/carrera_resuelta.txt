@@ -1,4 +1,4 @@
-===== CORRIDA 1 =====
+# HISTÓRICO: salida antigua de una ejecución con 10 cajeros. No corresponde a la prueba actual de 1,000 hilos; regenerar antes de usar como evidencia vigente.\n\n===== CORRIDA 1 =====
 Cajero 5: VENDIDO
 Cajero 4: VENDIDO
 Cajero 10: VENDIDO
