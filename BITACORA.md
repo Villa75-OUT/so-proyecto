@@ -320,6 +320,22 @@ if (cajonesDisponibles >= cajonesRequeridos) {
 ### Notas Cambios Bitacora
 Se le dio un formato mas legible a la bitacora ya que se encontraba algo desordenada
 
+### Evidencia de ejecución corregida (5 corridas, 1,000 hilos)
+
+Se ejecutó localmente `PruebaCarrera 10 1000` cinco veces. La captura de terminal confirma estos resultados en las cinco corridas:
+
+| Corrida | Inicial | Solicitudes | Confirmadas | Rechazadas | Final | CUADRA |
+|:--:|--:|--:|--:|--:|--:|:--:|
+| 1 | 10 | 1,000 | 10 | 990 | 0 | true |
+| 2 | 10 | 1,000 | 10 | 990 | 0 | true |
+| 3 | 10 | 1,000 | 10 | 990 | 0 | true |
+| 4 | 10 | 1,000 | 10 | 990 | 0 | true |
+| 5 | 10 | 1,000 | 10 | 990 | 0 | true |
+
+En cada ejecución, confirmadas + rechazadas = 1,000 y existencia inicial − confirmadas = existencia final (10 − 10 = 0). La prueba protegida no presenta sobreventa y conserva el inventario consistente.
+
+La evidencia actual está en `evidencias/carrera_resuelta.txt`. `evidencias/carrera.txt` queda como histórico de la ejecución anterior con 10 cajeros.
+
 ## Semana 6 - Exclusión mutua, espera activa y semáforos
 
 ### Antes de la clase:
