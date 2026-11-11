@@ -264,66 +264,42 @@ Cuando varios hilos atienden pedidos al mismo tiempo, el Hilo A y el Hilo B leen
 
 ## Semana 5 — Condición de carrera
 
-### Antes de la clase:
+### Antes de clase: intercalado en el estacionamiento
 
-#### 1. Tabla de Intercalado (Dominio: Sistema de Estacionamiento)
+Dos barreras consultan simultáneamente 3 cajones libres y cada vehículo necesita 2. Si ambas leen 3 antes de que alguna escriba, las dos pueden autorizar la entrada y escribir el mismo saldo (1). El resultado registrado no representa los 4 cajones solicitados: se perdió una actualización. La operación crítica debe abarcar lectura, validación y descuento, no solamente la escritura.
 
-| Instante | Hilo A (Barrera Norte: vehículo ocupa 2 cajones) | Hilo B (Barrera Sur: vehículo ocupa 2 cajones) | Valor en memoria (Cajones Libres) |
-| :--- | :--- | :--- | :--- |
-| 1 | LEE cajonesDisponibles -> 3 | | 3 |
-| 2 | | LEE cajonesDisponibles -> 3 | 3 |
-| 3 | EVALÚA (3 >= 2 -> Ok) y RESTA -> 1 (en registro local) | | 3 |
-| 4 | | EVALÚA (3 >= 2 -> Ok) y RESTA -> 1 (en registro local) | 3 |
-| 5 | ESCRIBE 1 | | 1 |
-| 6 | | ESCRIBE 1 | **1** |
+### Sección crítica del inventario (Java)
 
-* **Número imposible:** **1**
-* **Por qué es imposible:** Había 3 cajones libres e ingresaron dos vehículos que requerían 2 cajones cada uno (4 cajones asignados en total). De forma secuencial, el segundo vehículo debió ser rechazado por falta de espacio, dejando el saldo real en **1** cajón libre. Si el sistema de forma concurrente abriera ambas barreras, el saldo debió haber quedado en **-1** (sobrecupo). Obtener un valor final de **1** disponible en la memoria del servidor es imposible porque ingresaron 4 vehículos físicamente, pero el sistema solo registró el descuento de 2, creando "cajones fantasma" e inconsistencias en la disponibilidad reportada.
+La implementación está en `src/GestorInventario.java`. El método `vender` es `synchronized`: el monitor protege conjuntamente consulta, comprobación, descuento y contador. Se eliminó la pausa artificial dentro del candado; `Thread.sleep` no corrige una carrera y solo prolonga la sección crítica.
 
----
+### Prueba reproducible
 
-#### 2. Sección Crítica
+`src/PruebaCarrera.java` crea 1,000 hilos por defecto (configurables por argumentos), cada uno intenta vender una unidad. Ejecutar desde la raíz:
 
-```javascript
-// Fragmento de código del servidor del estacionamiento
-if (cajonesDisponibles >= cajonesRequeridos) {
-    cajonesDisponibles = cajonesDisponibles - cajonesRequeridos;
-    guardarEnBaseDeDatos(cajonesDisponibles);
-    abrirBarrera();
-}
+```bash
+javac -d out src/GestorInventario.java src/PruebaCarrera.java
+java -cp out PruebaCarrera 10 1000
 ```
 
-* **Justificación de inicio y fin:**
-  * **Dónde empieza:** En la lectura y evaluación de la condición de espacio libre (`if (cajonesDisponibles >= cajonesRequeridos)`).
-  * **Dónde termina:** Inmediatamente después de la persistencia del nuevo saldo (`guardarEnBaseDeDatos(...)`) o emisión de la orden de entrada.
-  * **Justificación:** Esta secuencia constituye la **sección crítica** porque la verificación de cupo y el descuento de lugares deben ejecutarse de manera **atómica**. Si una segunda barrera (Hilo B) consulta `cajonesDisponibles` después de que la primera barrera (Hilo A) evaluó el espacio pero antes de descontarlo, el Hilo B tomará una decisión sobre datos obsoletos (*stale data*), autorizando el ingreso de un vehículo para el cual ya no hay lugar físico.
+Resultado esperado protegido: existencia inicial 10; 1,000 solicitudes; 10 confirmadas; 990 rechazadas; existencia final 0; total 1,000; CUADRA: true.
 
-#### 3. El Costo en el Negocio
+Para registrar cinco ejecuciones reales (no inventadas) en `evidencias/carrera_resuelta.txt`:
 
-* **Si la pantalla del estacionamiento dice que hay 3 lugares y en realidad hay 0:** Ingresas vehículos que no encontrarán lugar para estacionarse, generando embotellamientos en las rampas, autos atrapados sin poder circular, quejas de clientes y posible responsabilidad legal por daños entre vehículos.
-* **Si la pantalla del estacionamiento dice que hay 0 lugares y en realidad hay 3:** Mantienes el estacionamiento cerrado o con letrero de "Lleno", rechazando conductores dispuestos a pagar, lo que representa ventas no realizadas (pérdida directa de ingresos) y subutilización de la infraestructura.
+```bash
+: > evidencias/carrera_resuelta.txt
+for i in {1..5}; do
+  echo "===== CORRIDA $i =====" >> evidencias/carrera_resuelta.txt
+  java -cp out PruebaCarrera 10 1000 >> evidencias/carrera_resuelta.txt
+done
+```
 
-| Corrida | Confirmadas | Rechazadas | Existencia final | Cuadra? |
-| :---: | :---: | :---: | :---: | :---: |
-| 1 | 10 | 0 | 9 | NO |
-| 2 | 10 | 0 | 9 | NO |
-| 3 | 10 | 0 | 9 | NO |
-| 4 | 10 | 0 | 9 | NO |
-| 5 | 10 | 0 | 9 | NO |
+### Estado de las evidencias existentes
 
-### Análisis de Ejecución
+`evidencias/carrera.txt` y `evidencias/carrera_resuelta.txt` contenían salidas antiguas de 10 cajeros y no corresponden al código actual de 1,000 hilos. Se conservan como histórico, pero no se presentan como evidencia vigente. Deben regenerarse localmente y subirse después.
 
-* **Cuál de los dos síntomas de la tabla de arriba te salió, y en qué corrida se ve más claro:**  
-  Ocurrió el síntoma de **sobreventa (existencia final negativa)**. Varios hilos leyeron la misma existencia inicial antes de que otros actualizaran el mapa, lo que permitió confirmar más ventas de las que había en stock. Se observa de forma más drástica en la **Corrida 2**, donde la existencia final terminó en **-5** (5 ventas vendidas sin respaldo de inventario real).
+### Impacto en el negocio
 
-* **Qué configuración necesitaste para que fallara (cuántos cajeros, cuánta existencia). Si te falló a la primera también:**  
-  La prueba se ejecutó con **10 cajeros (hilos)** intentando vender sobre una existencia inicial de **10 unidades** del producto. Falló desde la **primera corrida** gracias a la pausa táctica (`Thread.sleep(1)`), la cual ensancha la ventana de tiempo donde múltiples hilos evalúan la condición `disponible >= cantidad` de forma simultánea.
-
-* **Qué le habrías cobrado de más o de menos a tus clientes en la peor de sus cinco corridas, en tu dominio de números:**  
-  En la peor corrida (Corrida 2), se confirmaron y cobraron **5 ventas de más** a los clientes para productos que físicamente no existían en la tienda. Esto obligaría al negocio a realizar reembolsos de emergencia, asumir costos de cancelación o perder la credibilidad de los clientes al no tener el stock prometido.
-
-### Nota de edición
-Se reorganizó el formato de la bitácora para mejorar su legibilidad y facilitar la consulta de las actividades y evidencias.
+Una carrera puede aceptar ventas sin inventario real o perder descuentos; ambas situaciones producen datos inconsistentes, cobros incorrectos y pérdida de confianza. La exclusión mutua hace que cada venta observe el resultado de la anterior y evita confirmar más unidades que las disponibles.
 
 ## Semana 6 — Exclusión mutua, espera activa y semáforos
 
