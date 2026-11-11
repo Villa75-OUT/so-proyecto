@@ -463,6 +463,20 @@ Para romper la cuarta condición (**Espera circular**), se asigna una jerarquía
 4. **`4. CONTADORES_SESION`** (Candado de métricas y peticiones activas)
 
 
+### Evidencia: corrección pendiente de captura local
+
+La salida anterior de `evidencias/deadlock.txt` no era válida: contenía un error de argumentos de `jstack`, no un volcado de hilos. Por ello, no se afirma que esa salida detectara el interbloqueo. Se corrigió `src/PruebaBloqueo.java` con un `CountDownLatch` para que ambos cajeros tomen primero sus respectivos monitores y después soliciten el monitor contrario de forma determinista.
+
+Para producir la evidencia real:
+```bash
+javac -d out src/PruebaBloqueo.java
+java -cp out PruebaBloqueo
+# En otra terminal, sustituye PID por el número impreso:
+jstack -l PID > evidencias/deadlock.txt
+grep -n -A20 -B2 "Found.*deadlock\|Java-level deadlock" evidencias/deadlock.txt
+```
+El reporte debe mostrar cajero-1 esperando LOG, retenido por cajero-2, y cajero-2 esperando INVENTARIO, retenido por cajero-1. Guarda el archivo antes de terminar el proceso trabado (`kill -9 PID`). La evidencia de `jstack` debe generarse localmente; no se inventa aquí.
+
 ### Análisis de Diagnóstico de Interbloqueo (jstack vs ps)
 
 #### 1. Evidencia del ciclo detectado por `jstack`
