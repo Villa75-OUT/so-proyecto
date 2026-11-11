@@ -6,12 +6,13 @@ import java.time.format.DateTimeFormatter;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit; // Necesario para los tiempos de espera
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class ServidorPedidos {
 
     // Nombre del negocio
     static final String NEGOCIO = "Estacionamiento TamuyCaro";
-    static int piezasVendidas = 0;
+    static AtomicInteger piezasVendidas = new AtomicInteger(0);
     
     // Variables movidas a nivel de clase para que métodos y el ShutdownHook accedan a ellas
     static volatile boolean apagando = false;
@@ -70,7 +71,7 @@ public class ServidorPedidos {
 
             registrar("Resumen final:");
             registrar("  Pedidos recibidos:  " + contador);
-            registrar("  Piezas vendidas:    " + piezasVendidas);
+            registrar("  Piezas vendidas:    " + piezasVendidas.get());
 
             // Cierre de recursos y archivos abiertos
             if (entrada != null) {
@@ -100,7 +101,7 @@ public class ServidorPedidos {
 
         if (!apagando) {
             registrar("Pedidos recibidos: " + contador);
-            registrar("Piezas vendidas segun el contador: " + piezasVendidas);
+            registrar("Piezas vendidas segun el contador: " + piezasVendidas.get());
             registrar("Servidor detenido tras " + contador + " pedidos");
             
             // Apagado limpio del pool si se sale por "bye" o fin de archivo (Ctrl+D)
@@ -183,7 +184,7 @@ public class ServidorPedidos {
         
         // Cuidado: Esta operación sin 'synchronized' sufre de condición de carrera
         // (explicado en la semana 4/5 de tu bitácora).
-        piezasVendidas = piezasVendidas + 1;
+        piezasVendidas.incrementAndGet();
         
         registrar(nombreHilo + " terminó");
     }
