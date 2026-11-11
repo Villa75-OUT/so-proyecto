@@ -1,42 +1,47 @@
-// PruebaBloqueo.java - dos hilos que se abrazan hasta morir
-public class PruebaBloqueo {
+import java.util.concurrent.CountDownLatch;
 
-    // Dos recursos distintos. En tu servidor serian el inventario y el log.
+public class PruebaBloqueo {
     static final Object INVENTARIO = new Object();
     static final Object LOG = new Object();
+    static final CountDownLatch ambosCandadosTomados = new CountDownLatch(2);
 
-    public static void main(String[] args) {
-
+    public static void main(String[] args) throws InterruptedException {
         System.out.println("PID " + ProcessHandle.current().pid());
 
         Thread cajero1 = new Thread(() -> {
             synchronized (INVENTARIO) {
-    System.out.println("cajero-2: tomo INVENTARIO");
-    dormir(500);
-    synchronized (LOG) {
-        System.out.println("cajero-2: tengo los dos");
-    }
-}
+                System.out.println("cajero-1: tomo INVENTARIO");
+                ambosCandadosTomados.countDown();
+                esperarAmbos();
+                System.out.println("cajero-1: quiero LOG");
+                synchronized (LOG) {
+                    System.out.println("cajero-1: tengo ambos (no debería llegar)");
+                }
+            }
         }, "cajero-1");
 
         Thread cajero2 = new Thread(() -> {
-            synchronized (LOG) {                   // orden INVERTIDO a proposito
+            synchronized (LOG) {
                 System.out.println("cajero-2: tomo LOG");
-                dormir(500);
+                ambosCandadosTomados.countDown();
+                esperarAmbos();
                 System.out.println("cajero-2: quiero INVENTARIO");
                 synchronized (INVENTARIO) {
-                    System.out.println("cajero-2: tengo los dos");
+                    System.out.println("cajero-2: tengo ambos (no debería llegar)");
                 }
             }
         }, "cajero-2");
 
         cajero1.start();
         cajero2.start();
-
-        System.out.println("Los dos hilos arrancaron. Si no ves 'tengo los dos', hay bloqueo.");
+        System.out.println("Los dos hilos iniciaron; espera el deadlock intencional.");
     }
 
-    static void dormir(long ms) {
-        try { Thread.sleep(ms); } catch (InterruptedException e) { }
+    private static void esperarAmbos() {
+        try {
+            ambosCandadosTomados.await();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 }
