@@ -4,10 +4,13 @@
 
 ## Índice
 
-- [Semana 2 - Procesos y arquitectura del sistema
-](#semana-2---procesos-y-arquitectura-del-sistema)
-- [Semana 7
-](#semana-7)
+- [Semana 1 — Encuadre y configuración del entorno](#semana-1-encuadre-y-configuracion-del-entorno)
+- [Semana 2 — Procesos y arquitectura del sistema](#semana-2-procesos-y-arquitectura-del-sistema)
+- [Semana 3 — Contenedores y gestión de memoria](#semana-3-contenedores-y-gestion-de-memoria)
+- [Semana 4 — Hilos y concurrencia](#semana-4-hilos-y-concurrencia)
+- [Semana 5 — Condición de carrera](#semana-5-condicion-de-carrera)
+- [Semana 6 — Exclusión mutua, espera activa y semáforos](#semana-6-exclusion-mutua-espera-activa-y-semaforos)
+- [Semana 7 — Interbloqueo y apagado del servidor](#semana-7-interbloqueo-y-apagado-del-servidor)
 
 ## Semana 1 — Encuadre y configuración del entorno
 
