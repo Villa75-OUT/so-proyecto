@@ -15,3 +15,26 @@
 === SIGKILL ===
 [16:32:38.933] Servidor de Estacionamiento TamuyCaro listo. PID 70219
 [16:32:38.940] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD
+
+
+=== SIGINT CON GENERADOR HIJO Y PEDIDOS ACTIVOS ===
+Salida compartida por el usuario durante la prueba de apagado (11 de noviembre de 2026):
+[16:49:24.214] Recibido el pedido 26. Hilos activos: 5
+[16:49:24.214] pool-1-thread-2 empieza a atender pedido 26: 26;camioneta;1
+[16:49:24.315] Recibido el pedido 27. Hilos activos: 5
+[16:49:24.416] Recibido el pedido 28. Hilos activos: 5
+[16:49:24.517] Recibido el pedido 29. Hilos activos: 5
+[16:49:24.617] Recibido el pedido 30. Hilos activos: 5
+[16:49:24.718] Recibido el pedido 31. Hilos activos: 5
+[16:49:24.818] Recibido el pedido 32. Hilos activos: 5
+[16:49:24.919] Recibido el pedido 33. Hilos activos: 5
+^C
+[16:49:25.011] Señal de apagado recibida. No se aceptan pedidos nuevos.
+[16:49:25.069] pool-1-thread-4 procesó con éxito Pedido { ID: 32 | Producto: bus | Cantidad: 3 }
+[16:49:25.170] pool-1-thread-1 procesó con éxito Pedido { ID: 33 | Producto: camioneta | Cantidad: 2 }
+[16:49:25.171] Resumen final:
+[16:49:25.172]   Pedidos recibidos: 33
+[16:49:25.173]   Piezas vendidas: 72
+[16:49:25.173] Servidor apagado.
+
+Resultado: SIGINT inició el cierre, dejó de aceptar pedidos y permitió que terminaran las tareas que estaban ejecutándose. El resumen reportó 33 pedidos recibidos y 72 piezas vendidas. El fragmento compartido no contiene la salida completa de los 33 pedidos, por lo que se conserva como extracto de evidencia y no como registro íntegro.
