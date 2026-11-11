@@ -1,7 +1,15 @@
 # Bitácora del proyecto
-.
 
-## Semana 1 - Encuadre y configuración del entorno
+> Registro de actividades, evidencias, resultados y reflexiones del proyecto de sistemas.
+
+## Índice
+
+- [Semana 2 - Procesos y arquitectura del sistema
+](#semana-2---procesos-y-arquitectura-del-sistema)
+- [Semana 7
+](#semana-7)
+
+## Semana 1 — Encuadre y configuración del entorno
 
 ### Encuadre y configuración del entorno (U1)
 
@@ -58,9 +66,9 @@ Durante la cadena de arranque, el hardware ejecuta el gestor de arranque, el cua
 
 ---
 
-## Semana 2 - Procesos y arquitectura del sistema
+## Semana 2 — Procesos y arquitectura del sistema
 
-### Avance del proyecto Semana 2
+### Avance del proyecto — Semana 2
 
 Dominio: Estacionamiento
 
@@ -88,7 +96,7 @@ el unico que puede hacer esto es la interfaz que recibe las solicitudes, valida 
 
 ---
 
-## Semana 3 - Contenedores y gestión de memoria
+## Semana 3 — Contenedores y gestión de memoria
 
 ### Contenedores y concepto de proceso (U1-U2)
 
@@ -121,7 +129,6 @@ En mi ejecución, el servidor (`ServidorPedidos`) arrancó con PID 1349, y al la
 
 Si elimino `hijo.waitFor()`, el proceso padre ya no se detiene a esperar a que el hijo termine: sigue ejecutando el resto del código (el `while(true)` con los `Thread.sleep(5000)`) de inmediato, en paralelo con el hijo. Los dos procesos correrían de forma concurrente e independiente, sin que el padre tenga forma de saber cuándo ni con qué código de salida terminó el hijo. Esto también abre la puerta a que, si el padre termina antes de tiempo, el hijo podría quedar "huérfano" (reasignado a PID 1 / init) o, si termina y nadie llama a `wait()` sobre él, podría quedar como proceso zombi hasta que el padre finalmente lo consulte o termine.
 
-
 **Por qué el hijo no puede modificar una variable de mi servidor**
 
 Cada proceso tiene su propio espacio de direcciones: el SO le da a cada uno un mapa de memoria separado (pila, montón, datos, código) que empieza "en cero" desde su propia perspectiva, y garantiza que ningún proceso pueda leer ni escribir en el mapa de otro. Como `GeneradorPedidos` y `ServidorPedidos` son dos procesos distintos, el hijo no tiene ninguna referencia ni acceso a las variables que viven en la memoria del padre.
@@ -140,11 +147,11 @@ Cada proceso tiene su propio espacio de direcciones: el SO le da a cada uno un m
 
 ---
 
-## Semana 4 - Hilos y concurrencia
+## Semana 4 — Hilos y concurrencia
 
 ### Hilos: pedidos concurrentes (U2)
 
-### Antes de la clase:
+### Actividad previa a clase
 
 **1. El recorrido de estados de tu servidor atendiendo un pedido**
 Secuencia de estados de un hilo del servidor procesando el ingreso de un vehículo al estacionamiento:
@@ -169,7 +176,6 @@ Secuencia de estados de un hilo del servidor procesando el ingreso de un vehícu
 **3. Una predicción**
 Si dos hilos atienden el ingreso de dos vehículos al mismo tiempo y ambos leen la misma variable de cajones disponibles (por ejemplo, si queda solo 1 cajón libre): ambos hilos leerán en su **pila local** que hay 1 lugar disponible. El hilo A asignará el lugar 1, y el hilo B, al no haberse enterado aún del cambio en el **heap compartido**, también asignará el mismo lugar 1. Ocurrirá una **condición de carrera** (*race condition*) provocando sobrecupo o una inconsistencia en el conteo de cajones.
 
-
 ### Antes de la clase:
 
 **1. Hilos antes y durante la atención de pedidos**
@@ -193,7 +199,6 @@ Si dos hilos atienden el ingreso de dos vehículos al mismo tiempo y ambos leen 
 
 **3. Por qué `ps -ef` muestra una sola línea**
 El comando `ps -ef` agrupa la información únicamente a nivel de **proceso** (mostrando el PID principal asignado por el kernel de Linux). Dado que un proceso multihilo comparte el mismo espacio de memoria, descriptores de archivos y un único ID de proceso (PID), `ps -ef` colapsa la representación visual a una sola entrada. Para visualizar cada uno de los Light-Weight Processes (LWP) o hilos de forma independiente, se debe indicar explícitamente mediante parámetros adicionales como `ps -o pid,nlwp...` o la bandera `-H` en `top`.
-
 
 ### Comparativa: Un hilo por pedido vs. Pool de 4 hilos
 
@@ -254,7 +259,7 @@ Al no estar protegido el contador global, ocurre una **condición de carrera (*r
 
 Cuando varios hilos atienden pedidos al mismo tiempo, el Hilo A y el Hilo B leen el mismo valor inicial (por ejemplo, `2`). Ambos incrementan localmente a `3` y ambos escriben `3` en la memoria. Como resultado, uno de los dos incrementos se "pierde" en el camino, haciendo que el conteo final de cajones o vehículos registrados sea menor al número real de pedidos atendidos.
 
-## Semana 5 - Condicion de Carrera
+## Semana 5 — Condición de carrera
 
 ### Antes de la clase:
 
@@ -290,13 +295,10 @@ if (cajonesDisponibles >= cajonesRequeridos) {
   * **Dónde termina:** Inmediatamente después de la persistencia del nuevo saldo (`guardarEnBaseDeDatos(...)`) o emisión de la orden de entrada.
   * **Justificación:** Esta secuencia constituye la **sección crítica** porque la verificación de cupo y el descuento de lugares deben ejecutarse de manera **atómica**. Si una segunda barrera (Hilo B) consulta `cajonesDisponibles` después de que la primera barrera (Hilo A) evaluó el espacio pero antes de descontarlo, el Hilo B tomará una decisión sobre datos obsoletos (*stale data*), autorizando el ingreso de un vehículo para el cual ya no hay lugar físico.
 
-
-
 #### 3. El Costo en el Negocio
 
 * **Si la pantalla del estacionamiento dice que hay 3 lugares y en realidad hay 0:** Ingresas vehículos que no encontrarán lugar para estacionarse, generando embotellamientos en las rampas, autos atrapados sin poder circular, quejas de clientes y posible responsabilidad legal por daños entre vehículos.
 * **Si la pantalla del estacionamiento dice que hay 0 lugares y en realidad hay 3:** Mantienes el estacionamiento cerrado o con letrero de "Lleno", rechazando conductores dispuestos a pagar, lo que representa ventas no realizadas (pérdida directa de ingresos) y subutilización de la infraestructura.
-
 
 | Corrida | Confirmadas | Rechazadas | Existencia final | Cuadra? |
 | :---: | :---: | :---: | :---: | :---: |
@@ -317,10 +319,10 @@ if (cajonesDisponibles >= cajonesRequeridos) {
 * **Qué le habrías cobrado de más o de menos a tus clientes en la peor de sus cinco corridas, en tu dominio de números:**  
   En la peor corrida (Corrida 2), se confirmaron y cobraron **5 ventas de más** a los clientes para productos que físicamente no existían en la tienda. Esto obligaría al negocio a realizar reembolsos de emergencia, asumir costos de cancelación o perder la credibilidad de los clientes al no tener el stock prometido.
 
-### Notas Cambios Bitacora
-Se le dio un formato mas legible a la bitacora ya que se encontraba algo desordenada
+### Nota de edición
+Se reorganizó el formato de la bitácora para mejorar su legibilidad y facilitar la consulta de las actividades y evidencias.
 
-## Semana 6 - Exclusión mutua, espera activa y semáforos
+## Semana 6 — Exclusión mutua, espera activa y semáforos
 
 ### Antes de la clase:
 
@@ -362,8 +364,7 @@ En el contexto de un estacionamiento, el uso de un **`Semaphore(N)` con N mayor 
 
 > **Solución óptima:** Leer las líneas primero (operación pesada de E/S fuera de la sección crítica) y sincronizar únicamente el bucle que modifica la estructura del `HashMap`.
 
-
-### Antes de la clase Bloque 2
+### Actividad previa a clase — Bloque 2
 
 | Corrida | Antes: confirmadas | Antes: final | Después: confirmadas | Después: final |
 | :---: | :---: | :---: | :---: | :---: |
@@ -373,8 +374,6 @@ En el contexto de un estacionamiento, el uso de un **`Semaphore(N)` con N mayor 
 | 4 | 10 | 9 | 10 | 10 |
 | 5 | 10 | 9 | 10 | 10 |
 
-
-
 ---
 
 #### 1. Delimitación de la Sección Crítica
@@ -383,7 +382,6 @@ En el contexto de un estacionamiento, el uso de un **`Semaphore(N)` con N mayor 
 
 ```java
 public synchronized boolean vender(String producto, int cantidad) {
-   
 
 
     Integer disponible = existencias.get(producto);
@@ -399,13 +397,13 @@ public synchronized boolean vender(String producto, int cantidad) {
 
     ventasRechazadas++;
     return false;
-    
+
 }
 
 ```
 -----
 
-## Semana 7
+## Semana 7 — Interbloqueo y apagado del servidor
 
 ### Antes de la clase: Bloque 1 - Las cuatro condiciones de Coffman
 
@@ -445,7 +443,6 @@ Para romper la cuarta condición (**Espera circular**), se asigna una jerarquía
 2. **`2. CAJA_FACTURACION`** (Candado de folios y comprobantes)
 3. **`3. LOG_TRANSACCIONES`** (Candado del archivo/tabla de auditoría)
 4. **`4. CONTADORES_SESION`** (Candado de métricas y peticiones activas)
-
 
 ### Análisis de Diagnóstico de Interbloqueo (jstack vs ps)
 
@@ -508,16 +505,11 @@ Plan ordenado:
 
 1. **Rechazar nuevas conexiones:** El servidor debe dejar de escuchar peticiones de red y rechazar nuevos intentos de ingresos o cobros de las cajas.
 
-
 2. **Drenar operaciones en curso:** Esperar a que los hilos actuales terminen de evaluar si hay `cajonesDisponibles`, descuenten el lugar y emitan la orden de `abrirBarrera()`.
-
 
 3. **Persistencia de estado:** Tomar el mapa/estado del estacionamiento almacenado en el montón (Heap) y escribir la existencia final en la base de datos o almacenamiento en disco.
 
-
 4. **Cierre de recursos:** Liberar el candado de `LOG_TRANSACCIONES` y cerrar el descriptor del archivo de log abierto para evitar corrupción de datos.
-
-
 
 **3. La tabla de mecanismos aplicada a tu proyecto:**
 
@@ -540,10 +532,8 @@ Plan ordenado:
 * **Las tres salidas comparadas:**
 En un entorno normal, las señales `SIGTERM` y `SIGINT` permiten que la Máquina Virtual de Java invoque el *ShutdownHook* para imprimir los resúmenes finales y cerrar recursos. En contraste, el log de `SIGKILL` se corta abruptamente de forma exacta en la línea de inicialización: `[16:39:24.420] Escribe pedidos con el formato ID,PRODUCTO,CANTIDAD`. El sistema operativo destruye el proceso al instante, impidiendo que imprima el mensaje de "Señal de apagado recibida" o el "Resumen final".
 
-
 * **Qué se perdió con SIGKILL en tu dominio:**
 En el dominio del "Estacionamiento TamuyCaro", se pierden los incrementos de la variable `piezasVendidas` (cajones ocupados) que solo vivían en la memoria RAM. En concreto, si un vehículo estaba procesando su entrada, se pierde el registro del boleto de acceso en la base de datos y la instrucción final de la barrera de peaje no se emite, dejando al cliente atrapado en la pluma de entrada con un registro fantasma.
-
 
 * **Por qué la bandera es `volatile`:**
 La palabra `volatile` obliga a que todos los hilos (el hilo principal del servidor y el hilo del *ShutdownHook*) lean y escriban la variable `apagando` directamente en la memoria principal (RAM). Sin esta palabra, el hilo que ejecuta el ciclo `while (!apagando)` podría guardar el valor inicial (`false`) en la memoria caché de su procesador para mayor velocidad; cuando el *ShutdownHook* cambie el valor a `true`, el hilo principal no verá el cambio en la RAM, continuará usando su caché desactualizada y el ciclo nunca se detendrá, ignorando la orden de apagado.
