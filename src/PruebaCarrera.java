@@ -1,43 +1,29 @@
-
 public class PruebaCarrera {
-
     public static void main(String[] args) throws InterruptedException {
-
-       
         String producto = "paracetamol";
-        int existenciaInicial = 10;
-        int cajeros = 50;
+        int existenciaInicial = args.length > 0 ? Integer.parseInt(args[0]) : 10;
+        int cajeros = args.length > 1 ? Integer.parseInt(args[1]) : 1000;
+        if (existenciaInicial < 0 || cajeros <= 0)
+            throw new IllegalArgumentException("Existencia >= 0 y cajeros > 0");
 
         GestorInventario inventario = new GestorInventario();
         inventario.agregar(producto, existenciaInicial);
-
         Thread[] hilos = new Thread[cajeros];
+        for (int i = 0; i < cajeros; i++)
+            hilos[i] = new Thread(() -> inventario.vender(producto, 1), "cajero-" + (i + 1));
 
-     
-        for (int i = 0; i < cajeros; i++) {
-            final int numero = i + 1;
-            hilos[i] = new Thread(() -> {
-                boolean vendido = inventario.vender(producto, 1);
-                System.out.println("Cajero " + numero + ": "
-                        + (vendido ? "VENDIDO" : "rechazado"));
-            });
-        }
-
-        // Arrancan todos lo mas junto posible.
         for (Thread h : hilos) h.start();
-
-        // Esperamos a que todos terminen antes de contar.
         for (Thread h : hilos) h.join();
 
-        System.out.println("---------------------------------------");
-        System.out.println("Existencia inicial:   " + existenciaInicial);
-        System.out.println("Cajeros:              " + cajeros);
-        System.out.println("Ventas confirmadas:   " + inventario.getVentasConfirmadas());
-        System.out.println("Ventas rechazadas:    " + inventario.getVentasRechazadas());
-        System.out.println("Existencia final:     " + inventario.existencia(producto));
-        System.out.println("---------------------------------------");
-        System.out.println("CUADRA? inicial - confirmadas == final ?  "
-                + ((existenciaInicial - inventario.getVentasConfirmadas())
-                    == inventario.existencia(producto)));
+        int confirmadas = inventario.getVentasConfirmadas();
+        int rechazadas = inventario.getVentasRechazadas();
+        int finalStock = inventario.existencia(producto);
+        System.out.println("Existencia inicial: " + existenciaInicial);
+        System.out.println("Solicitudes/hilos:  " + cajeros);
+        System.out.println("Ventas confirmadas: " + confirmadas);
+        System.out.println("Ventas rechazadas: " + rechazadas);
+        System.out.println("Existencia final:   " + finalStock);
+        System.out.println("Total solicitudes:  " + (confirmadas + rechazadas));
+        System.out.println("CUADRA:             " + (existenciaInicial - confirmadas == finalStock));
     }
 }
