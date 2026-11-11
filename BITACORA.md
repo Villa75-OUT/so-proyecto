@@ -517,6 +517,8 @@ Se rompió la **Cuarta condición: Espera Circular**.
 * **Sin expropiación:** Quitarle un cerrojo por la fuerza a un hilo en ejecución dejaría las estructuras de datos a mitad de modificación, corruptas e inconsistentes.
 * **Por qué la Espera Circular es la solución idónea:** Al establecer un **orden global numerado para la adquisición de candados** (por ejemplo, exigir siempre adquirir el recurso `1. INVENTARIO` antes del recurso `3. LOG_TRANSACCIONES`), se garantiza matemáticamente que ningún hilo pueda solicitar un recurso de menor jerarquía mientras sostiene uno de mayor jerarquía. Esto imposibilita la formación del ciclo de dependencia sin añadir sobrecostos de rendimiento ni complejidad en tiempo de ejecución.
 
+## Semana 8 - Señales y apagado ordenado
+
 ### Antes de la clase:
 
 **1. Por qué SIGKILL no se puede atrapar y qué le pasó al proceso trabado**
@@ -567,6 +569,19 @@ En el dominio del "Estacionamiento TamuyCaro", se pierden los incrementos de la 
 
 * **Por qué la bandera es `volatile`:**
 La palabra `volatile` obliga a que todos los hilos (el hilo principal del servidor y el hilo del *ShutdownHook*) lean y escriban la variable `apagando` directamente en la memoria principal (RAM). Sin esta palabra, el hilo que ejecuta el ciclo `while (!apagando)` podría guardar el valor inicial (`false`) en la memoria caché de su procesador para mayor velocidad; cuando el *ShutdownHook* cambie el valor a `true`, el hilo principal no verá el cambio en la RAM, continuará usando su caché desactualizada y el ciclo nunca se detendrá, ignorando la orden de apagado.
+
+### Pruebas de señales ejecutadas y verificadas (11 de noviembre de 2026)
+
+Se ejecutó el servidor en tres procesos independientes y se envió una señal distinta a cada uno. Las salidas reales se guardaron en `evidencias/senales.txt`.
+
+| Señal | PID | Resultado observado |
+|---|---:|---|
+| `SIGTERM` | 70143 | Se imprimió "Señal de apagado recibida", seguido del resumen final. |
+| `SIGINT` | 70186 | Se imprimió "Señal de apagado recibida", seguido del resumen final. |
+| `SIGKILL` | 70219 | El proceso terminó sin ejecutar el `ShutdownHook`; no aparece resumen final. |
+
+En las tres ejecuciones se recibieron 0 pedidos y se registraron 0 piezas vendidas. Por lo tanto, esta prueba comprueba la diferencia entre las señales y el comportamiento del `ShutdownHook`, pero **no comprueba todavía el drenado de pedidos activos**. `SIGTERM` y `SIGINT` permiten el cierre ordenado de la JVM; `SIGKILL` es aplicado directamente por el kernel y no puede ser interceptado por el programa.
+
 
 
 ### Tabla comparativa final
