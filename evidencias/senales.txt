@@ -1,9 +1,17 @@
 === SIGTERM ===
-[19:20:02.882] Servidor de Estacionamiento TamuyCaro listo. PID 108914
-[19:20:02.897] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD
+[16:32:30.873] Servidor de Estacionamiento TamuyCaro listo. PID 70143
+[16:32:30.879] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD
+[16:32:32.834] Señal de apagado recibida. No se aceptan pedidos nuevos.
+[16:32:32.835] Resumen final:
+[16:32:32.839]   Pedidos recibidos:  0
+[16:32:32.839]   Piezas vendidas:    0
 === SIGINT ===
-[19:20:22.941] Servidor de Estacionamiento TamuyCaro listo. PID 109229
-[19:20:22.954] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD
+[16:32:34.915] Servidor de Estacionamiento TamuyCaro listo. PID 70186
+[16:32:34.926] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD
+[16:32:36.866] Señal de apagado recibida. No se aceptan pedidos nuevos.
+[16:32:36.867] Resumen final:
+[16:32:36.870]   Pedidos recibidos:  0
+[16:32:36.870]   Piezas vendidas:    0
 === SIGKILL ===
-[19:20:32.927] Servidor de Estacionamiento TamuyCaro listo. PID 109402
-[19:20:32.934] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD
+[16:32:38.933] Servidor de Estacionamiento TamuyCaro listo. PID 70219
+[16:32:38.940] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD
