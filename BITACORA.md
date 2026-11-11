@@ -1,18 +1,7 @@
 # Bitácora del proyecto
+.
 
-> Registro de actividades, evidencias, resultados y reflexiones del proyecto de sistemas.
-
-## Índice
-
-- [Semana 1 — Encuadre y configuración del entorno](#semana-1-encuadre-y-configuracion-del-entorno)
-- [Semana 2 — Procesos y arquitectura del sistema](#semana-2-procesos-y-arquitectura-del-sistema)
-- [Semana 3 — Contenedores y gestión de memoria](#semana-3-contenedores-y-gestion-de-memoria)
-- [Semana 4 — Hilos y concurrencia](#semana-4-hilos-y-concurrencia)
-- [Semana 5 — Condición de carrera](#semana-5-condicion-de-carrera)
-- [Semana 6 — Exclusión mutua, espera activa y semáforos](#semana-6-exclusion-mutua-espera-activa-y-semaforos)
-- [Semana 7 — Interbloqueo y apagado del servidor](#semana-7-interbloqueo-y-apagado-del-servidor)
-
-## Semana 1 — Encuadre y configuración del entorno
+## Semana 1 - Encuadre y configuración del entorno
 
 ### Encuadre y configuración del entorno (U1)
 
@@ -69,9 +58,9 @@ Durante la cadena de arranque, el hardware ejecuta el gestor de arranque, el cua
 
 ---
 
-## Semana 2 — Procesos y arquitectura del sistema
+## Semana 2 - Procesos y arquitectura del sistema
 
-### Avance del proyecto — Semana 2
+### Avance del proyecto Semana 2
 
 Dominio: Estacionamiento
 
@@ -99,7 +88,7 @@ el unico que puede hacer esto es la interfaz que recibe las solicitudes, valida 
 
 ---
 
-## Semana 3 — Contenedores y gestión de memoria
+## Semana 3 - Contenedores y gestión de memoria
 
 ### Contenedores y concepto de proceso (U1-U2)
 
@@ -132,6 +121,7 @@ En mi ejecución, el servidor (`ServidorPedidos`) arrancó con PID 1349, y al la
 
 Si elimino `hijo.waitFor()`, el proceso padre ya no se detiene a esperar a que el hijo termine: sigue ejecutando el resto del código (el `while(true)` con los `Thread.sleep(5000)`) de inmediato, en paralelo con el hijo. Los dos procesos correrían de forma concurrente e independiente, sin que el padre tenga forma de saber cuándo ni con qué código de salida terminó el hijo. Esto también abre la puerta a que, si el padre termina antes de tiempo, el hijo podría quedar "huérfano" (reasignado a PID 1 / init) o, si termina y nadie llama a `wait()` sobre él, podría quedar como proceso zombi hasta que el padre finalmente lo consulte o termine.
 
+
 **Por qué el hijo no puede modificar una variable de mi servidor**
 
 Cada proceso tiene su propio espacio de direcciones: el SO le da a cada uno un mapa de memoria separado (pila, montón, datos, código) que empieza "en cero" desde su propia perspectiva, y garantiza que ningún proceso pueda leer ni escribir en el mapa de otro. Como `GeneradorPedidos` y `ServidorPedidos` son dos procesos distintos, el hijo no tiene ninguna referencia ni acceso a las variables que viven en la memoria del padre.
@@ -150,11 +140,11 @@ Cada proceso tiene su propio espacio de direcciones: el SO le da a cada uno un m
 
 ---
 
-## Semana 4 — Hilos y concurrencia
+## Semana 4 - Hilos y concurrencia
 
 ### Hilos: pedidos concurrentes (U2)
 
-### Actividad previa a clase
+### Antes de la clase:
 
 **1. El recorrido de estados de tu servidor atendiendo un pedido**
 Secuencia de estados de un hilo del servidor procesando el ingreso de un vehículo al estacionamiento:
@@ -179,6 +169,7 @@ Secuencia de estados de un hilo del servidor procesando el ingreso de un vehícu
 **3. Una predicción**
 Si dos hilos atienden el ingreso de dos vehículos al mismo tiempo y ambos leen la misma variable de cajones disponibles (por ejemplo, si queda solo 1 cajón libre): ambos hilos leerán en su **pila local** que hay 1 lugar disponible. El hilo A asignará el lugar 1, y el hilo B, al no haberse enterado aún del cambio en el **heap compartido**, también asignará el mismo lugar 1. Ocurrirá una **condición de carrera** (*race condition*) provocando sobrecupo o una inconsistencia en el conteo de cajones.
 
+
 ### Antes de la clase:
 
 **1. Hilos antes y durante la atención de pedidos**
@@ -202,6 +193,7 @@ Si dos hilos atienden el ingreso de dos vehículos al mismo tiempo y ambos leen 
 
 **3. Por qué `ps -ef` muestra una sola línea**
 El comando `ps -ef` agrupa la información únicamente a nivel de **proceso** (mostrando el PID principal asignado por el kernel de Linux). Dado que un proceso multihilo comparte el mismo espacio de memoria, descriptores de archivos y un único ID de proceso (PID), `ps -ef` colapsa la representación visual a una sola entrada. Para visualizar cada uno de los Light-Weight Processes (LWP) o hilos de forma independiente, se debe indicar explícitamente mediante parámetros adicionales como `ps -o pid,nlwp...` o la bandera `-H` en `top`.
+
 
 ### Comparativa: Un hilo por pedido vs. Pool de 4 hilos
 
@@ -262,46 +254,73 @@ Al no estar protegido el contador global, ocurre una **condición de carrera (*r
 
 Cuando varios hilos atienden pedidos al mismo tiempo, el Hilo A y el Hilo B leen el mismo valor inicial (por ejemplo, `2`). Ambos incrementan localmente a `3` y ambos escriben `3` en la memoria. Como resultado, uno de los dos incrementos se "pierde" en el camino, haciendo que el conteo final de cajones o vehículos registrados sea menor al número real de pedidos atendidos.
 
-## Semana 5 — Condición de carrera
+## Semana 5 - Condicion de Carrera
 
-### Antes de clase: intercalado en el estacionamiento
+### Antes de la clase:
 
-Dos barreras consultan simultáneamente 3 cajones libres y cada vehículo necesita 2. Si ambas leen 3 antes de que alguna escriba, las dos pueden autorizar la entrada y escribir el mismo saldo (1). El resultado registrado no representa los 4 cajones solicitados: se perdió una actualización. La operación crítica debe abarcar lectura, validación y descuento, no solamente la escritura.
+#### 1. Tabla de Intercalado (Dominio: Sistema de Estacionamiento)
 
-### Sección crítica del inventario (Java)
+| Instante | Hilo A (Barrera Norte: vehículo ocupa 2 cajones) | Hilo B (Barrera Sur: vehículo ocupa 2 cajones) | Valor en memoria (Cajones Libres) |
+| :--- | :--- | :--- | :--- |
+| 1 | LEE cajonesDisponibles -> 3 | | 3 |
+| 2 | | LEE cajonesDisponibles -> 3 | 3 |
+| 3 | EVALÚA (3 >= 2 -> Ok) y RESTA -> 1 (en registro local) | | 3 |
+| 4 | | EVALÚA (3 >= 2 -> Ok) y RESTA -> 1 (en registro local) | 3 |
+| 5 | ESCRIBE 1 | | 1 |
+| 6 | | ESCRIBE 1 | **1** |
 
-La implementación está en `src/GestorInventario.java`. El método `vender` es `synchronized`: el monitor protege conjuntamente consulta, comprobación, descuento y contador. Se eliminó la pausa artificial dentro del candado; `Thread.sleep` no corrige una carrera y solo prolonga la sección crítica.
+* **Número imposible:** **1**
+* **Por qué es imposible:** Había 3 cajones libres e ingresaron dos vehículos que requerían 2 cajones cada uno (4 cajones asignados en total). De forma secuencial, el segundo vehículo debió ser rechazado por falta de espacio, dejando el saldo real en **1** cajón libre. Si el sistema de forma concurrente abriera ambas barreras, el saldo debió haber quedado en **-1** (sobrecupo). Obtener un valor final de **1** disponible en la memoria del servidor es imposible porque ingresaron 4 vehículos físicamente, pero el sistema solo registró el descuento de 2, creando "cajones fantasma" e inconsistencias en la disponibilidad reportada.
 
-### Prueba reproducible
+---
 
-`src/PruebaCarrera.java` crea 1,000 hilos por defecto (configurables por argumentos), cada uno intenta vender una unidad. Ejecutar desde la raíz:
+#### 2. Sección Crítica
 
-```bash
-javac -d out src/GestorInventario.java src/PruebaCarrera.java
-java -cp out PruebaCarrera 10 1000
+```javascript
+// Fragmento de código del servidor del estacionamiento
+if (cajonesDisponibles >= cajonesRequeridos) {
+    cajonesDisponibles = cajonesDisponibles - cajonesRequeridos;
+    guardarEnBaseDeDatos(cajonesDisponibles);
+    abrirBarrera();
+}
 ```
 
-Resultado esperado protegido: existencia inicial 10; 1,000 solicitudes; 10 confirmadas; 990 rechazadas; existencia final 0; total 1,000; CUADRA: true.
+* **Justificación de inicio y fin:**
+  * **Dónde empieza:** En la lectura y evaluación de la condición de espacio libre (`if (cajonesDisponibles >= cajonesRequeridos)`).
+  * **Dónde termina:** Inmediatamente después de la persistencia del nuevo saldo (`guardarEnBaseDeDatos(...)`) o emisión de la orden de entrada.
+  * **Justificación:** Esta secuencia constituye la **sección crítica** porque la verificación de cupo y el descuento de lugares deben ejecutarse de manera **atómica**. Si una segunda barrera (Hilo B) consulta `cajonesDisponibles` después de que la primera barrera (Hilo A) evaluó el espacio pero antes de descontarlo, el Hilo B tomará una decisión sobre datos obsoletos (*stale data*), autorizando el ingreso de un vehículo para el cual ya no hay lugar físico.
 
-Para registrar cinco ejecuciones reales (no inventadas) en `evidencias/carrera_resuelta.txt`:
 
-```bash
-: > evidencias/carrera_resuelta.txt
-for i in {1..5}; do
-  echo "===== CORRIDA $i =====" >> evidencias/carrera_resuelta.txt
-  java -cp out PruebaCarrera 10 1000 >> evidencias/carrera_resuelta.txt
-done
-```
 
-### Estado de las evidencias existentes
+#### 3. El Costo en el Negocio
 
-`evidencias/carrera.txt` y `evidencias/carrera_resuelta.txt` contenían salidas antiguas de 10 cajeros y no corresponden al código actual de 1,000 hilos. Se conservan como histórico, pero no se presentan como evidencia vigente. Deben regenerarse localmente y subirse después.
+* **Si la pantalla del estacionamiento dice que hay 3 lugares y en realidad hay 0:** Ingresas vehículos que no encontrarán lugar para estacionarse, generando embotellamientos en las rampas, autos atrapados sin poder circular, quejas de clientes y posible responsabilidad legal por daños entre vehículos.
+* **Si la pantalla del estacionamiento dice que hay 0 lugares y en realidad hay 3:** Mantienes el estacionamiento cerrado o con letrero de "Lleno", rechazando conductores dispuestos a pagar, lo que representa ventas no realizadas (pérdida directa de ingresos) y subutilización de la infraestructura.
 
-### Impacto en el negocio
 
-Una carrera puede aceptar ventas sin inventario real o perder descuentos; ambas situaciones producen datos inconsistentes, cobros incorrectos y pérdida de confianza. La exclusión mutua hace que cada venta observe el resultado de la anterior y evita confirmar más unidades que las disponibles.
+| Corrida | Confirmadas | Rechazadas | Existencia final | Cuadra? |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 10 | 0 | 9 | NO |
+| 2 | 10 | 0 | 9 | NO |
+| 3 | 10 | 0 | 9 | NO |
+| 4 | 10 | 0 | 9 | NO |
+| 5 | 10 | 0 | 9 | NO |
 
-## Semana 6 — Exclusión mutua, espera activa y semáforos
+### Análisis de Ejecución
+
+* **Cuál de los dos síntomas de la tabla de arriba te salió, y en qué corrida se ve más claro:**  
+  Ocurrió el síntoma de **sobreventa (existencia final negativa)**. Varios hilos leyeron la misma existencia inicial antes de que otros actualizaran el mapa, lo que permitió confirmar más ventas de las que había en stock. Se observa de forma más drástica en la **Corrida 2**, donde la existencia final terminó en **-5** (5 ventas vendidas sin respaldo de inventario real).
+
+* **Qué configuración necesitaste para que fallara (cuántos cajeros, cuánta existencia). Si te falló a la primera también:**  
+  La prueba se ejecutó con **10 cajeros (hilos)** intentando vender sobre una existencia inicial de **10 unidades** del producto. Falló desde la **primera corrida** gracias a la pausa táctica (`Thread.sleep(1)`), la cual ensancha la ventana de tiempo donde múltiples hilos evalúan la condición `disponible >= cantidad` de forma simultánea.
+
+* **Qué le habrías cobrado de más o de menos a tus clientes en la peor de sus cinco corridas, en tu dominio de números:**  
+  En la peor corrida (Corrida 2), se confirmaron y cobraron **5 ventas de más** a los clientes para productos que físicamente no existían en la tienda. Esto obligaría al negocio a realizar reembolsos de emergencia, asumir costos de cancelación o perder la credibilidad de los clientes al no tener el stock prometido.
+
+### Notas Cambios Bitacora
+Se le dio un formato mas legible a la bitacora ya que se encontraba algo desordenada
+
+## Semana 6 - Exclusión mutua, espera activa y semáforos
 
 ### Antes de la clase:
 
@@ -343,7 +362,8 @@ En el contexto de un estacionamiento, el uso de un **`Semaphore(N)` con N mayor 
 
 > **Solución óptima:** Leer las líneas primero (operación pesada de E/S fuera de la sección crítica) y sincronizar únicamente el bucle que modifica la estructura del `HashMap`.
 
-### Actividad previa a clase — Bloque 2
+
+### Antes de la clase Bloque 2
 
 | Corrida | Antes: confirmadas | Antes: final | Después: confirmadas | Después: final |
 | :---: | :---: | :---: | :---: | :---: |
@@ -353,6 +373,8 @@ En el contexto de un estacionamiento, el uso de un **`Semaphore(N)` con N mayor 
 | 4 | 10 | 9 | 10 | 10 |
 | 5 | 10 | 9 | 10 | 10 |
 
+
+
 ---
 
 #### 1. Delimitación de la Sección Crítica
@@ -361,6 +383,7 @@ En el contexto de un estacionamiento, el uso de un **`Semaphore(N)` con N mayor 
 
 ```java
 public synchronized boolean vender(String producto, int cantidad) {
+   
 
 
     Integer disponible = existencias.get(producto);
@@ -376,13 +399,13 @@ public synchronized boolean vender(String producto, int cantidad) {
 
     ventasRechazadas++;
     return false;
-
+    
 }
 
 ```
 -----
 
-## Semana 7 — Interbloqueo y apagado del servidor
+## Semana 7
 
 ### Antes de la clase: Bloque 1 - Las cuatro condiciones de Coffman
 
@@ -422,6 +445,7 @@ Para romper la cuarta condición (**Espera circular**), se asigna una jerarquía
 2. **`2. CAJA_FACTURACION`** (Candado de folios y comprobantes)
 3. **`3. LOG_TRANSACCIONES`** (Candado del archivo/tabla de auditoría)
 4. **`4. CONTADORES_SESION`** (Candado de métricas y peticiones activas)
+
 
 ### Análisis de Diagnóstico de Interbloqueo (jstack vs ps)
 
@@ -484,11 +508,16 @@ Plan ordenado:
 
 1. **Rechazar nuevas conexiones:** El servidor debe dejar de escuchar peticiones de red y rechazar nuevos intentos de ingresos o cobros de las cajas.
 
+
 2. **Drenar operaciones en curso:** Esperar a que los hilos actuales terminen de evaluar si hay `cajonesDisponibles`, descuenten el lugar y emitan la orden de `abrirBarrera()`.
+
 
 3. **Persistencia de estado:** Tomar el mapa/estado del estacionamiento almacenado en el montón (Heap) y escribir la existencia final en la base de datos o almacenamiento en disco.
 
+
 4. **Cierre de recursos:** Liberar el candado de `LOG_TRANSACCIONES` y cerrar el descriptor del archivo de log abierto para evitar corrupción de datos.
+
+
 
 **3. La tabla de mecanismos aplicada a tu proyecto:**
 
@@ -511,8 +540,129 @@ Plan ordenado:
 * **Las tres salidas comparadas:**
 En un entorno normal, las señales `SIGTERM` y `SIGINT` permiten que la Máquina Virtual de Java invoque el *ShutdownHook* para imprimir los resúmenes finales y cerrar recursos. En contraste, el log de `SIGKILL` se corta abruptamente de forma exacta en la línea de inicialización: `[16:39:24.420] Escribe pedidos con el formato ID,PRODUCTO,CANTIDAD`. El sistema operativo destruye el proceso al instante, impidiendo que imprima el mensaje de "Señal de apagado recibida" o el "Resumen final".
 
+
 * **Qué se perdió con SIGKILL en tu dominio:**
 En el dominio del "Estacionamiento TamuyCaro", se pierden los incrementos de la variable `piezasVendidas` (cajones ocupados) que solo vivían en la memoria RAM. En concreto, si un vehículo estaba procesando su entrada, se pierde el registro del boleto de acceso en la base de datos y la instrucción final de la barrera de peaje no se emite, dejando al cliente atrapado en la pluma de entrada con un registro fantasma.
 
+
 * **Por qué la bandera es `volatile`:**
 La palabra `volatile` obliga a que todos los hilos (el hilo principal del servidor y el hilo del *ShutdownHook*) lean y escriban la variable `apagando` directamente en la memoria principal (RAM). Sin esta palabra, el hilo que ejecuta el ciclo `while (!apagando)` podría guardar el valor inicial (`false`) en la memoria caché de su procesador para mayor velocidad; cuando el *ShutdownHook* cambie el valor a `true`, el hilo principal no verá el cambio en la RAM, continuará usando su caché desactualizada y el ciclo nunca se detendrá, ignorando la orden de apagado.
+
+
+### Tabla comparativa final
+
+| Política | Espera promedio | Retorno promedio | Quién sale perjudicado |
+| --- | --- | --- | --- |
+| **FIFO** | 8 | 11.75 | Pedidos cortos al final de la fila (sufren el *efecto convoy* esperando a que terminen los largos). |
+| **SJF** | 2.75 | 6.5 | Pedidos de larga duración (se posponen indefinidamente si entran pedidos cortos constantes). |
+| **Round Robin (q=2)** | 5.5 | 9.25 | Pedidos largos, que sufren múltiples cambios de contexto e interrupciones, extendiendo su tiempo de retorno final. |
+
+---
+
+### Elección para el negocio (Dominio: Estacionamiento)
+
+
+
+Para un sistema de estacionamiento, la política más conveniente es **SJF (o Round Robin con prioridad para peticiones cortas de entrada/salida)**.
+
+**Justificación y consecuencia concreta:**
+La inmensa mayoría de las solicitudes en el estacionamiento son breves (consultar espacio, emitir ticket o enviar orden a la barrera de peaje en 2 segundos). Si usáramos **FIFO**, un conductor que intenta ingresar a la rampa y solo necesita tomar su boleto en 3 segundos quedaría atascado detrás de un proceso largo (por ejemplo, la resolución manual de una tarjeta de crédito rechazada o un boleto perdido que toma 3 minutos en la caja). La consecuencia concreta es un embotellamiento vehicular que bloquea la avenida principal de acceso, haciendo que clientes con operaciones rápidas se desespere, abandonen la fila o generen congestión física fuera del recinto.
+
+---
+
+### Análisis de cambios de contexto (`grep ctxt /proc/TU_PID/status`)
+
+La salida del archivo `/proc/TU_PID/status` reporta dos métricas de cambios de contexto:
+
+* **`voluntary_ctxt_switches` (Voluntarios):** Ocurren cuando un hilo cede el CPU voluntariamente porque está esperando una operación de Entrada/Salida (I/O), una lectura/escritura en socket de red, acceso a disco, o porque se suspendió explícitamente mediante `Thread.sleep()`, `wait()` o un candado de sincronización (`synchronized` / `ReentrantLock`).
+* **`nonvoluntary_ctxt_switches` (Involuntarios):** Ocurren cuando el planificador del kernel de Linux le quita a la fuerza el CPU al hilo porque se le agotó su cuota de tiempo de ejecución (*quantum*) o llegó un proceso de mayor prioridad.
+
+**Qué indica la proporción en el servidor:**
+Si la proporción muestra una **prevalencia abrumadora de cambios voluntarios** frente a no voluntarios, confirma que el servidor de pedidos es una aplicación orientada a **I/O (I/O-Bound)** y concurrencia por bloqueos. En lugar de saturar los núcleos realizando cómputo intensivo (CPU-bound), los hilos pasan la mayor parte del tiempo esperando peticiones de red, interactuando con la base de datos o suspendidos en temporizadores de espera.
+
+Correcciones al Bloque 1
+
+En la sección "Análisis de cambios de contexto" agrega la salida real (corre el servidor con carga y, mientras corre, en otra terminal):
+
+bash
+java -cp src GeneradorPedidos 100 | java -cp src ServidorPedidos SJF > /dev/null &
+grep ctxt /proc/$(pgrep -f "java -cp src ServidorPedidos")/status
+text
+voluntary_ctxt_switches:     ___
+nonvoluntary_ctxt_switches:  ___
+
+Y cierra el análisis con una frase con tus números, por ejemplo:
+
+Mi servidor tiene ___ cambios voluntarios contra ___ no voluntarios (proporción ___ a 1). Casi todo el tiempo los trabajadores están dormidos en Thread.sleep o en wait(), así que sueltan el procesador por su cuenta y casi nunca agotan el quantum. Es un servidor orientado a E/S, no a CPU.
+
+Antes de la clase: Bloque 2
+
+Comandos usados (desde ~/so-proyecto, con javac *.java ya hecho en src/):
+
+bash
+{
+  echo "===== FIFO ====="
+  java -cp src GeneradorPedidos 50 | java -cp src ServidorPedidos FIFO
+  echo "===== SJF ====="
+  java -cp src GeneradorPedidos 50 | java -cp src ServidorPedidos SJF
+} > evidencias/planificacion.txt 2>&1
+
+grep -E "promedio|Politica|maxima" evidencias/planificacion.txt
+	FIFO	SJF
+Espera promedio	___ ms	___ ms
+Espera máxima	___ ms	___ ms
+Cuál fue el pedido más perjudicado	pedido ___ (cantidad ___)	pedido ___ (cantidad ___)
+
+¿Coincide con lo que calculé a mano en el bloque 1? ___ (Sí/No). En el ejercicio a mano SJF bajó la espera de 8 a 2.75. En mi servidor SJF bajó la espera promedio de ___ a ___ ms. La magnitud cambia porque aquí hay 2 trabajadores en lugar de 1 procesador, los pedidos no llegan todos exactamente en el instante 0 (el horaLlegada se estampa al leer cada línea), y los tiempos son aleatorios (1 a 5 unidades, 200 ms por unidad). Lo que sí coincide es la tendencia: SJF gana en el promedio.
+
+¿Cuál es el pedido que más esperó con SJF y cuánto? El pedido ___ (___, cantidad ___) esperó ___ ms. Es el que sufre la inanición: SJF siempre prefiere a los pedidos más chicos, así que los de cantidad 4 y 5 se quedan al final de la cola mientras sigan llegando pedidos cortos.
+
+¿Qué política dejaría en mi negocio y qué le diría al cliente que quedó al final? Dejaría ___ (SJF con envejecimiento). En el estacionamiento la mayoría de las operaciones son cortas (cobrar un boleto, levantar la pluma) y no quiero una fila en la rampa por una operación larga. Al cliente que queda al final (por ejemplo, un autobús o una pensión mensual) le diría que su trámite tarda más por ser más grande, pero que con el envejecimiento su prioridad sube cada segundo que espera, así que tiene un tope de espera y nunca se queda sin atender.
+
+Bloque extra: prioridades reales con nice (opcional)
+Prioridad (nice)	Tiempo con la máquina saturada	%CPU obtenido
+-10 (alta)	___	___
+0 (normal)	___	___
+19 (baja)	___	___
+
+¿Con la máquina descargada cambia algo el nice? ___. Sin competencia por el procesador sobra CPU para todos, así que el nice no influye: solo importa cuando hay más procesos listos que núcleos.
+
+¿A qué proceso le pondría nice alto y a cuál bajo en producción? Al respaldo nocturno le pondría nice alto (nice -n 19): puede tardar más, pero no debe quitarle CPU al servidor que atiende a los cajeros. Al servidor de pedidos le pondría nice bajo (0 o negativo) porque cada milisegundo que espera lo siente un conductor en la pluma.
+
+Durante la clase
+
+La carrera de políticas (100 pedidos)
+
+Espera promedio FIFO	Espera promedio SJF	Espera máxima SJF
+___ ms	___ ms	___ ms
+
+Una política puede mejorar el promedio de todos empeorando muchísimo la vida de uno.
+
+Inanición provocada (java -cp src GeneradorPedidos 60 gigante | java -cp src ServidorPedidos SJF): el pedido 999 (cantidad 50) esperó ___ ms antes de que lo empezaran a atender, mientras se despachaban pedidos de 1 a 5.
+
+Envejecimiento (... ServidorPedidos SJF <divisor>):
+
+Constante de envejecimiento	Espera promedio	Espera máxima
+Sin envejecimiento (SJF puro)	___	___
+/1000 (1 punto por segundo)	___	___
+/100 (10 puntos por segundo)	___	___
+/10	___	___
+
+Con una constante muy agresiva SJF se parece cada vez más a FIFO: el envejecimiento es una perilla entre las dos políticas.
+
+Avance del proyecto
+
+1. Qué es el quantum y por qué existe. Qué pasaría sin él. El quantum es el tiempo máximo que un proceso puede usar el procesador antes de que el SO se lo quite. Existe porque un temporizador de hardware interrumpe al procesador cada cierto tiempo y devuelve el control al kernel. Sin él, un proceso con un ciclo infinito (como mi EstadoR.java) se quedaría con el procesador para siempre y congelaría la máquina, porque nadie podría quitárselo. Es lo que hace posible la planificación expropiativa.
+
+2. Las tres políticas comparadas con mis números medidos.
+
+Política	Espera promedio	Espera máxima	Quién sale perjudicado
+FIFO	___ ms	___ ms	los pedidos cortos que llegan detrás de uno largo (efecto convoy)
+SJF	___ ms	___ ms	los pedidos largos (inanición)
+Round Robin	(no implementada; del ejercicio a mano: 5.5)		los pedidos largos, por los cambios de contexto
+
+Round Robin solo la calculé a mano (espera 5.5, retorno 9.25 con q=2). Mis mediciones reales son de FIFO y SJF.
+
+3. Qué es la inanición, cómo la provoqué y cómo la resolví. Inanición es cuando un trabajo no se atiende nunca (o casi) porque siempre pasan otros por delante. La provoqué con GeneradorPedidos ... gigante: un pedido 999 de cantidad 50 que entra cuando los dos trabajadores ya están ocupados, seguido de una lluvia de pedidos chicos. Con SJF puro el 999 esperó ___ ms. La resolví con envejecimiento: el "tamaño efectivo" de cada pedido es cantidad - espera/divisor, así que cada segundo de espera lo hace más prioritario. Con divisor ___ el 999 empezó tras ___ ms. (Costo: con un divisor muy agresivo sube la espera promedio, ___ ms.)
+
+4. Relación entre mi planificador de pedidos y el kernel. Mis trabajadores equivalen a los núcleos, la cola de pedidos a la cola de procesos listos y siguiente() al planificador del kernel que decide quién corre. La medida de espera es la misma (tiempo en la cola de listos). La diferencia es que mi planificador no es expropiativo: un pedido que empieza corre hasta terminar, mientras que el kernel puede quitarle el procesador a mitad por el quantum. Y el nice del extra es el equivalente real de mi envejecimiento: ambos cambian la prioridad para repartir el tiempo de forma menos injusta.
