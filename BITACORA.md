@@ -830,3 +830,56 @@ Dividiendo los $45,316\text{ kB}$ ($46,403,584\text{ bytes}$) de incremento en `
 *Por qué ocupa tanto más en memoria:* En disco es solo texto plano secuencial en ASCII/UTF-8. En Java, cada registro requiere la cabecera del objeto `Producto` (12-16 bytes), sus referencias a dos objetos `String` (`id` y `nombre`, cada uno con su propia cabecera de objeto, arreglo interno `byte[]` en UTF-16/Latin1 y atributos), el nodo interno `HashMap.Node` (clave, valor, `hash` y puntero `next` de 32 bytes), además del arreglo de cubetas (*buckets*) del `HashMap` y las páginas de memoria reservadas por el *Garbage Collector*.
 * **Capacidad máxima en 2 GB de RAM:**
 Descontando los $\sim 45.7\text{ MB}$ base que ocupa la JVM al arrancar, quedan $\sim 2,002\text{ MB}$ ($2,051,476\text{ kB}$) disponibles para datos. A razón de $45,316\text{ kB}$ por cada $50,000$ productos, el servidor podría cachear alrededor de **2,263,500 productos** (~2.26 millones) antes de agotar los 2 GB.
+
+
+---
+
+## Semana 12
+
+### 1. Tabla de las dos muertes y cómo distinguirlas en la práctica
+
+| Criterio | `OutOfMemoryError` (JVM) | `OOM killer` (Kernel de Linux) |
+| --- | --- | --- |
+| **Quién mata el proceso** | La propia Máquina Virtual de Java (JVM). | El kernel de Linux (administrador de memoria del SO). |
+| **Qué recurso se agotó** | El *heap* asignado a Java (`-Xmx`). | La RAM física total de la máquina (o el límite del *cgroup*/contenedor). |
+| **Qué se ve en consola/log** | Excepción `java.lang.OutOfMemoryError: Java heap space` con su *stack trace*. | Solo la palabra `Killed` en la terminal y nada en el log de Java. |
+| **Código de salida (`$?`)** | `1` | `137` ($128 + 9$, por recibir la señal `SIGKILL`). |
+| **¿Corre el *shutdown hook*?** | Sí alcanza a ejecutarse en la mayoría de casos. | No; `SIGKILL` termina el proceso al instante sin darle oportunidad de guardar resumen. |
+
+**¿Cómo distinguirlas en la práctica? (Comandos):**
+
+1. Revisar el código de salida inmediato tras caer el proceso con `echo $?` (si da `1` fue Java; si da `137` fue `SIGKILL` del kernel).
+2. Revisar el log propio del servidor para buscar la excepción `OutOfMemoryError`.
+3. Si el proceso desapareció en silencio sin dejar rastro en el log de la aplicación, consultar los mensajes del kernel con:
+```bash
+dmesg | grep -i -E "killed process|out of memory"
+
+```
+
+
+Si aparece una línea `Out of memory: Killed process <PID> (java)`, fue el **OOM killer** del kernel.
+
+---
+
+### 2. Análisis de riesgo de tu servidor actual (`Estacionamiento TamuyCaro`)
+
+Revisando el código actual de `PlanificadorPedidos.java`, `GestorInventario.java` y `ServidorPedidos.java`:
+
+| Estructura | ¿Crece sin límite? | Qué pasaría en 6 meses corriendo |
+| --- | --- | --- |
+| **La cola de pedidos del planificador (`List<Pedido> cola`)** | **Sí** (no tiene tope de capacidad ni contrapresión). | Si los cajeros o sensores de entrada generan más solicitudes de estacionamiento de las que los trabajadores despachan, la lista `cola` crecerá indefinidamente hasta agotar el `-Xmx` de la JVM y provocar un `OutOfMemoryError`. |
+| **El catálogo en memoria (`Map<String, Producto> catalogo`)** | **No** (solo se carga una vez al arrancar desde `catalogo.txt` con los lotes/tarifas del estacionamiento). | Mantendría un tamaño fijo y acotado durante los 6 meses (~10 productos/cajones distintos), sin riesgo de fuga. |
+| **Lista de hilos trabajadores (`List<Thread> trabajadores`) y contadores atómicos** | **No** (el pool está acotado a un número fijo de trabajadores y los contadores son primitivos `int`/`long`). | No acumulan objetos históricos en memoria; cada `Pedido` atendido deja de referenciarse y es limpiado por el *Garbage Collector*. |
+
+---
+
+### 3. Estrategia elegida para cuando la cola se llene (Dominio: Estacionamiento)
+
+En **Estacionamiento TamuyCaro** la estrategia adecuada cuando el buffer se satura es **`RECHAZAR`** (devolviendo un aviso inmediato de *"Estacionamiento saturado / intente en unos minutos"*).
+
+**Argumento del negocio:**
+
+* **Por qué no `DESCARTAR_VIEJO`:** Un conductor que ya está formado en la pluma de entrada esperando su boleto o asignación de cajón no puede desaparecer silenciosamente de la fila; si descartas el pedido más viejo sin avisar, el cliente se queda atrapado frente a la pluma sin que el sistema lo atienda jamás.
+* **Por qué no `BLOQUEAR` indefinidamente:** Bloquear a los productores detiene las cajas/plumas de entrada y genera fila física sobre la vía pública.
+* **Por qué `RECHAZAR`:** Es exactamente como funciona un letrero de **"CUPO LLENO"** en un estacionamiento real. Es preferible informarle al cliente de inmediato que el sistema está saturado para que busque otra opción o regrese más tarde, protegiendo la estabilidad del servidor y evitando que colapse para los clientes que ya están adentro.
+
