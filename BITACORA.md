@@ -805,3 +805,28 @@ Porque **reservar direcciones virtuales no equivale a ocupar RAM física**. Al a
 | **La variable local `cantidad` dentro de `vender`** | Pila (*Stack*) | Es un tipo primitivo local (`int`) dentro de un método; vive en la pila privada del hilo trabajador que atiende la venta y se libera automáticamente al terminar el método. |
 | **La constante con el nombre de mi negocio** | Datos (*Data / Method Area*) | Al ser `static final String NEGOCIO = "Estacionamiento TamuyCaro"`, está asociada a la clase y no a una instancia; se carga una vez y se libera al finalizar el proceso. |
 | **La pila del hilo que atiende el pedido 7** | Pila (*Stack*) | Cada hilo (`trabajador-1`
+
+
+
+#### 4. Medición del catálogo en memoria (`VmRSS`)
+
+Comando usado para generar `datos/catalogo_grande.txt` (no incluido en el repositorio por tamaño):
+```bash
+for i in \$(seq 1 50000); do
+  echo "$i;producto$i;$((RANDOM \% 500 + 10)).50;$((RANDOM % 100))"
+done > datos/catalogo_grande.txt
+
+```
+
+| Archivo | Productos | VmRSS antes de cargar | VmRSS después | Diferencia | Tiempo de carga |
+| --- | --- | --- | --- | --- | --- |
+| **`catalogo.txt`** | 10 | 45708 kB | 45952 kB | +244 kB (~0.24 MB) | 3 ms |
+| **`catalogo_grande.txt`** | 50000 | 45676 kB | 90992 kB | +45316 kB (~44.25 MB) | 123 ms |
+
+**Análisis de memoria:**
+
+* **Costo de RAM por producto vs tamaño en disco:**
+Dividiendo los $45,316\text{ kB}$ ($46,403,584\text{ bytes}$) de incremento en `VmRSS` entre los $50,000$ productos, cada producto cuesta aproximadamente **928 bytes en RAM** (considerando páginas asignadas al heap y metadatos de la JVM), frente a los apenas **~29 bytes** que ocupa cada línea en `catalogo_grande.txt` (`1.4 MB` en disco).
+*Por qué ocupa tanto más en memoria:* En disco es solo texto plano secuencial en ASCII/UTF-8. En Java, cada registro requiere la cabecera del objeto `Producto` (12-16 bytes), sus referencias a dos objetos `String` (`id` y `nombre`, cada uno con su propia cabecera de objeto, arreglo interno `byte[]` en UTF-16/Latin1 y atributos), el nodo interno `HashMap.Node` (clave, valor, `hash` y puntero `next` de 32 bytes), además del arreglo de cubetas (*buckets*) del `HashMap` y las páginas de memoria reservadas por el *Garbage Collector*.
+* **Capacidad máxima en 2 GB de RAM:**
+Descontando los $\sim 45.7\text{ MB}$ base que ocupa la JVM al arrancar, quedan $\sim 2,002\text{ MB}$ ($2,051,476\text{ kB}$) disponibles para datos. A razón de $45,316\text{ kB}$ por cada $50,000$ productos, el servidor podría cachear alrededor de **2,263,500 productos** (~2.26 millones) antes de agotar los 2 GB.

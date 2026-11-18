@@ -1,91 +1,130 @@
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.List;
+import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class GestorInventario {
-    // ConcurrentHashMap evita errores si dos productos distintos se modifican a la vez
-    private final Map<String, Integer> existencias = new ConcurrentHashMap<>();
-    private final Map<String, Object> candados = new ConcurrentHashMap<>();
-    
+    // El catalogo completo en memoria, indexado por nombre
+    private final Map<String, Producto> catalogo = new HashMap<>();
+
     private final AtomicInteger ventasConfirmadas = new AtomicInteger(0);
     private final AtomicInteger ventasRechazadas = new AtomicInteger(0);
 
-    // Crea un candado único para el producto si aún no existe
-    private Object obtenerCandado(String producto) {
-        return candados.computeIfAbsent(producto, k -> new Object());
-    }
+    // La carga ocurre UNA SOLA VEZ, al arrancar.
+    public synchronized void cargarDesde(String ruta) throws IOException {
+        long inicio = System.currentTimeMillis();
 
-    public void agregar(String producto, int cantidad) {
-        synchronized (obtenerCandado(producto)) {
-            existencias.put(producto, cantidad);
+        for (String linea : Files.readAllLines(Path.of(ruta))) {
+            if (linea.isBlank() || linea.startsWith("#")) continue;
+
+            // Parte la linea en ID;NOMBRE;PRECIO;EXISTENCIA
+            String[] partes = linea.split(";");
+            if (partes.length >= 4) {
+                try {
+                    String id = partes[0].trim();
+                    String nombre = partes[1].trim();
+                    double precio = Double.parseDouble(partes[2].trim());
+                    int existencia = Integer.parseInt(partes[3].trim());
+
+                    Producto producto = new Producto(id, nombre, precio, existencia);
+                    catalogo.put(nombre, producto);
+                } catch (NumberFormatException e) {
+                    // Ignorar linea con formato numerico invalido
+                }
+            }
         }
+
+        long ms = System.currentTimeMillis() - inicio;
+        System.out.println("Catalogo cargado: " + catalogo.size()
+                + " productos en " + ms + " ms");
+
+
+
     }
 
-    public boolean vender(String producto, int cantidad) {
+
+    public synchronized void agregar(String producto, int cantidad) {
+        catalogo.put(producto, new Producto("0", producto, 0.0, cantidad));
+    }
+
+    public synchronized boolean vender(String nombre, int cantidad) {
+
+    public synchronized boolean vender(String nombre, int cantidad) {
         if (cantidad <= 0) {
             ventasRechazadas.incrementAndGet();
             return false;
         }
-        synchronized (obtenerCandado(producto)) {
-            Integer disponible = existencias.get(producto);
-            if (disponible == null || disponible < cantidad) {
-                ventasRechazadas.incrementAndGet();
-                return false;
-            }
-            existencias.put(producto, disponible - cantidad);
+        Producto p = catalogo.get(nombre); // O(1), sin tocar el disco
+        if (p == null) {
+            ventasRechazadas.incrementAndGet();
+            return false;
+        }
+
+        if (p.getExistencia() >= cantidad) {
+            p.setExistencia(p.getExistencia() - cantidad);
             ventasConfirmadas.incrementAndGet();
             return true;
         }
+        ventasRechazadas.incrementAndGet();
+        return false;
     }
 
-    // --- AQUÍ SE INTEGRA EL MÉTODO TRANSFERIR SIN DEADLOCK ---
-    public boolean transferir(String desde, String hacia, int cantidad) {
-        if (cantidad <= 0 || desde.equals(hacia)) return false;
+    public synchronized int existencia(String nombre) {
+        Producto p = catalogo.get(nombre);
+        return p == null ? 0 : p.getExistencia();
+    }
 
-        // Ordenar alfabéticamente garantiza que todos los hilos pidan los candados en el mismo orden
-        String primero = desde.compareTo(hacia) < 0 ? desde : hacia;
-        String segundo = desde.compareTo(hacia) < 0 ? hacia : desde;
+    public synchronized double precio(String nombre) {
+        Producto p = catalogo.get(nombre);
+        return p == null ? -1 : p.getPrecio();
+    }
 
-        synchronized (obtenerCandado(primero)) {
-            synchronized (obtenerCandado(segundo)) {
-                Integer dispDesde = existencias.get(desde);
-                if (dispDesde == null || dispDesde < cantidad) {
-                    return false; // No hay suficiente stock para transferir
+    public synchronized int getVentasConfirmadas() { return ventasConfirmadas.get(); }
+    public synchronized int getVentasRechazadas() { return ventasRechazadas.get(); }
+
+    static void memoria(String etiqueta) {
+        Runtime rt = Runtime.getRuntime();
+        long usadaMB = (rt.totalMemory() - rt.freeMemory()) / (1024 * 1024);
+        System.out.println("[MEM] " + etiqueta + ": " + usadaMB + " MB en el heap");
+    }
+
+    // Main de medicion para comparar VmRSS antes y despues de cargar el catalogo
+    public static void main(String[] args) throws Exception {
+        String ruta = args.length > 0 ? args[0] : "datos/catalogo.txt";
+        long pid = ProcessHandle.current().pid();
+        System.out.println("PID: " + pid + " | Archivo: " + ruta);
+
+        System.gc();
+        Thread.sleep(200);
+        memoria("Antes de cargar");
+        System.out.println("VmRSS antes: " + leerVmRSS(pid));
+
+        GestorInventario gestor = new GestorInventario();
+        gestor.cargarDesde(ruta);
+
+        System.gc();
+        Thread.sleep(200);
+        memoria("Despues de cargar");
+        System.out.println("VmRSS despues: " + leerVmRSS(pid));
+
+        // Si se pasa "esperar" como segundo argumento, queda vivo 10s para evidencias
+        if (args.length > 1 && args[1].equals("esperar")) {
+            Thread.sleep(10000);
+        }
+    }
+
+    static String leerVmRSS(long pid) {
+        try {
+            for (String linea : Files.readAllLines(Path.of("/proc/" + pid + "/status"))) {
+                if (linea.startsWith("VmRSS:")) {
+                    return linea.replace("VmRSS:", "").trim();
                 }
-                existencias.put(desde, dispDesde - cantidad);
-                existencias.put(hacia, existencias.getOrDefault(hacia, 0) + cantidad);
-                return true;
             }
-        }
+        } catch (IOException ignored) {}
+        return "N/A";
     }
 
-    public int existencia(String producto) {
-        synchronized (obtenerCandado(producto)) {
-            return existencias.getOrDefault(producto, 0);
-        }
-    }
 
-    public int getVentasConfirmadas() { return ventasConfirmadas.get(); }
-    public int getVentasRechazadas() { return ventasRechazadas.get(); }
-
-    public void cargarDesde(String archivo) throws IOException {
-        List<String> lineas = Files.readAllLines(Paths.get(archivo));
-        for (String linea : lineas) {
-            if (linea.trim().isEmpty()) continue;
-            String[] partes = linea.split(",");
-            if (partes.length >= 4) {
-                try {
-                    String producto = partes[1].trim();
-                    int cantidad = Integer.parseInt(partes[3].trim());
-                    agregar(producto, cantidad); // Usa el candado individual del producto
-                } catch (NumberFormatException e) {
-                    // Ignorar línea con cantidad inválida
-                }
-            }
-        }
-    }
 }

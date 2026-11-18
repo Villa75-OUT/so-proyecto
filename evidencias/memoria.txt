@@ -1,0 +1,13 @@
+=== /proc/25737/status ===
+VmSize:	 4852640 kB
+VmRSS:	   91008 kB
+VmData:	  153072 kB
+VmStk:	     132 kB
+Threads:	21
+=== ps ===
+    PID  MINFL  MAJFL %MEM
+  25737  17735      0  1.2
+=== free -h ===
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:           6,9Gi       4,5Gi       626Mi       958Mi       2,5Gi       2,5Gi
+Inter:         4,0Gi       1,6Gi       2,4Gi
