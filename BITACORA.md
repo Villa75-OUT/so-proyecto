@@ -759,7 +759,49 @@ Promedios Round Robin:
 
 ---
 
+#### 4. Resultados experimentales: FIFO vs SJF (50 pedidos, 2 trabajadores)
+
+| Métrica | FIFO | SJF |
+| :--- | :---: | :---: |
+| **Espera promedio** | 2090.88 ms | 1320.88 ms |
+| **Espera máxima** | 4724 ms | 4563 ms |
+| **Cuál fue el pedido más perjudicado** | Pedido ID 50 (camioneta, cantidad 1) | Pedido ID 16 (bus, cantidad 3) |
+
+**Análisis de resultados:**
+
+* **¿Coincide con lo que calculaste a mano en el bloque 1? Si no, por qué:**
+  Sí coincide en el comportamiento fundamental: **SJF reduce drásticamente el tiempo de espera promedio** respecto a FIFO (de 2090.88 ms a 1320.88 ms). La diferencia respecto al ejercicio a mano es que en la simulación real tenemos **2 trabajadores en paralelo** (en vez de 1 solo procesador), los pedidos **no llegan todos en el instante 0** (el generador los envía cada 100 ms), y las duraciones son aleatorias entre 1 y 3 unidades (200 a 600 ms).
+
+* **¿Cuál es el pedido que más esperó con SJF, y cuánto? (Inanición):**
+  El pedido que sufrió inanición fue el **Pedido ID 16 (servicio: `bus`, cantidad: `3`)**, que esperó **4563 ms** (más de 4.5 segundos) en la cola. Como es un pedido largo de 3 unidades (600 ms de atención), cada vez que llegaban pedidos cortos de cantidad 1 o 2, SJF los adelantaba en la fila.
+
+* **¿Cuál política dejarías en tu negocio y qué le dirías al cliente que quedó al final?**
+  En **Estacionamiento TamuyCaro** dejaría **SJF** porque reduce el tiempo promedio de espera de la mayoría de los clientes y evita que se forme fila en la calle por culpa de un vehículo lento. Al conductor del **bus (Pedido ID 16)** que quedó al final le diría: *"Disculpe la demora; como su unidad requiere maniobra especial y estancia larga de 3 bloques, dimos paso rápido a los autos de entrada/salida exprés para liberar el acceso principal y poder maniobrar su autobús con calma y sin tráfico detrás"*.
 
 
+## Semana 11 - Memoria virtual y caché
 
-```
+### Antes de la clase
+
+#### 1. Tabla de memoria de mi servidor
+
+| Medida | Valor | Qué significa en mi servidor |
+| :--- | :---: | :--- |
+| **VmSize** | 4786116 kB (~4.56 GB) | Es el espacio total de direcciones virtuales que la JVM reservó al arrancar (incluyendo el techo máximo del *heap*, pilas de sus 20 hilos y bibliotecas), aunque casi nada esté ocupado en RAM todavía. |
+| **VmRSS** | 49012 kB (~47.86 MB) | Es la memoria física real (marcos de RAM) que está ocupando el proceso de `ServidorPedidos` en ese instante (apenas el 0.6% de la RAM del sistema). |
+| **Proporción entre los dos** | ~97.65 a 1 (VmRSS es ~1.02% de VmSize) | Por cada megabyte real usado en RAM, la JVM tiene casi 98 MB reservados en su mapa de direcciones virtuales. |
+| **Fallos menores (`MINFL`)** | 7104 | Veces que el proceso tocó una página virtual nueva y el kernel se la asignó en RAM física rápidamente sin ir al disco. |
+| **Fallos mayores (`MAJFL`)** | 1 | Veces que hubo que traer una página desde el disco (prácticamente nulo: el servidor corre fluido en RAM sin paginar a disco). |
+
+#### 2. ¿Por qué `VmSize` es tanto mayor que `VmRSS` y por qué no es un problema?
+
+Porque **reservar direcciones virtuales no equivale a ocupar RAM física**. Al arrancar, la JVM le pide al kernel un espacio enorme de direcciones virtuales (para el *heap* máximo, metadatos y las pilas de cada hilo) simplemente anotando esos rangos en la tabla de páginas del proceso para garantizar continuidad. Sin embargo, el sistema operativo aplica asignación bajo demanda (*lazy allocation*): solo entrega marcos físicos reales (`VmRSS`) conforme el programa va tocando esas páginas de 4 KB. No es un desperdicio porque el espacio virtual no utilizado no consume ni un byte de RAM física, dejando los 2.5 GiB disponibles de la máquina libres para otros procesos o caché de disco.
+
+#### 3. Dónde vive cada cosa de mi sistema (Estacionamiento TamuyCaro)
+
+| Cosa | Zona | Por qué ahí |
+| :--- | :--- | :--- |
+| **El HashMap con mi catálogo** | Montón (*Heap*) | Se crea dinámicamente con `new HashMap<>()` y almacena los objetos `Producto` (cajones/servicios de estacionamiento) creados en ejecución; permanece ahí hasta que deje de referenciarse y lo libere el recolector de basura. |
+| **La variable local `cantidad` dentro de `vender`** | Pila (*Stack*) | Es un tipo primitivo local (`int`) dentro de un método; vive en la pila privada del hilo trabajador que atiende la venta y se libera automáticamente al terminar el método. |
+| **La constante con el nombre de mi negocio** | Datos (*Data / Method Area*) | Al ser `static final String NEGOCIO = "Estacionamiento TamuyCaro"`, está asociada a la clase y no a una instancia; se carga una vez y se libera al finalizar el proceso. |
+| **La pila del hilo que atiende el pedido 7** | Pila (*Stack*) | Cada hilo (`trabajador-1`
