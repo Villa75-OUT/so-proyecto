@@ -49,7 +49,7 @@ public class GestorInventario {
         catalogo.put(producto, new Producto("0", producto, 0.0, cantidad));
     }
 
-    public synchronized boolean vender(String nombre, int cantidad) {
+
 
     public synchronized boolean vender(String nombre, int cantidad) {
         if (cantidad <= 0) {

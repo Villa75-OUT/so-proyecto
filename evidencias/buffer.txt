@@ -1,0 +1,28 @@
+===== BLOQUEAR =====
+[15:50:21.457] Resumen final:
+[15:50:21.458]   Pedidos recibidos: 2000
+[15:50:21.459]   Piezas vendidas: 4024
+[15:50:21.464]   Tiempo total: 40655 ms
+[15:50:21.482]   Buffer: capacidad=50 politica=BLOQUEAR aceptados=2000 rechazados=0 descartados=0 ocupacion_maxima=50 (100%)
+[15:50:21.482] Servidor apagado.
+===== RECHAZAR =====
+[15:50:27.223] Resumen final:
+[15:50:27.224]   Pedidos recibidos: 2000
+[15:50:27.224]   Piezas vendidas: 555
+[15:50:27.229]   Tiempo total: 5672 ms
+[15:50:27.246]   Buffer: capacidad=50 politica=RECHAZAR aceptados=285 rechazados=1715 descartados=0 ocupacion_maxima=50 (100%)
+[15:50:27.246] Servidor apagado.
+===== DESCARTAR_VIEJO =====
+[15:50:33.015] Resumen final:
+[15:50:33.016]   Pedidos recibidos: 2000
+[15:50:33.016]   Piezas vendidas: 557
+[15:50:33.021]   Tiempo total: 5704 ms
+[15:50:33.039]   Buffer: capacidad=50 politica=DESCARTAR_VIEJO aceptados=2000 rechazados=0 descartados=1717 ocupacion_maxima=50 (100%)
+[15:50:33.039] Servidor apagado.
+===== SIN_LIMITE =====
+[15:51:51.745] Resumen final:
+[15:51:51.746]   Pedidos recibidos: 2000
+[15:51:51.746]   Piezas vendidas: 3937
+[15:51:51.750]   Tiempo total: 39763 ms
+[15:51:51.768]   Buffer: capacidad=SIN_LIMITE politica=BLOQUEAR aceptados=2000 rechazados=0 descartados=0 ocupacion_maxima=1759 (0%)
+[15:51:51.768] Servidor apagado.

@@ -883,3 +883,23 @@ En **Estacionamiento TamuyCaro** la estrategia adecuada cuando el buffer se satu
 * **Por qué no `BLOQUEAR` indefinidamente:** Bloquear a los productores detiene las cajas/plumas de entrada y genera fila física sobre la vía pública.
 * **Por qué `RECHAZAR`:** Es exactamente como funciona un letrero de **"CUPO LLENO"** en un estacionamiento real. Es preferible informarle al cliente de inmediato que el sistema está saturado para que busque otra opción o regrese más tarde, protegiendo la estabilidad del servidor y evitando que colapse para los clientes que ya están adentro.
 
+#### 4. Resultados del buffer acotado (2000 pedidos, capacidad = 50, 2 trabajadores)
+
+| Política | Aceptados | Rechazados | Descartados | Ocupación máxima | Tiempo total |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`BLOQUEAR`** | 2000 | 0 | 0 | 50 (100%) | 40,655 ms (~40.6 s) |
+| **`RECHAZAR`** | 285 | 1715 | 0 | 50 (100%) | 5,672 ms (~5.7 s) |
+| **`DESCARTAR_VIEJO`** | 2000 | 0 | 1717 | 50 (100%) | 5,704 ms (~5.7 s) |
+| **`Sin límite`** | [PEGA AQUÍ] | 0 | 0 | [PEGA AQUÍ] | [PEGA AQUÍ] |
+
+**Análisis de comportamiento:**
+
+* **¿Por qué `BLOQUEAR` tarda más que las otras dos, y a quién le pasa el problema?**
+  `BLOQUEAR` tardó **40.6 segundos** (casi 7 veces más que las otras) porque obliga a los 2 trabajadores a procesar los **2,000 pedidos completos** sin tirar ninguno. El problema de la lentitud se lo pasa directamente al **productor** (`GeneradorPedidos`, es decir, las casetas/plumas de entrada), que se queda bloqueado en `wait()` cada vez que la cola llega a 50, frenando su ritmo de emisión al ritmo real al que los trabajadores despachan vehículos.
+
+* **¿Qué le dirías al cliente cuyo pedido fue rechazado, y qué pasa con el cliente descartado por viejo?**
+  * *Al cliente rechazado (`RECHAZAR`):* Se le muestra de inmediato en la pantalla de la pluma o app: *"Estacionamiento TamuyCaro saturado temporalmente (cupo en espera lleno). Por favor intente de nuevo en unos minutos o utilice otra sucursal"*. El cliente recibe una respuesta honesta al instante y no pierde tiempo.
+  * *Con el cliente descartado (`DESCARTAR_VIEJO`):* Es el peor escenario para un estacionamiento, porque el conductor que llegó primero y ya estaba esperando turno es borrado silenciosamente de la cola para meter a uno recién llegado; el cliente nunca recibe aviso de rechazo y se queda esperando indefinidamente frente a la barrera.
+
+* **¿Qué capacidad le pondrías a tu buffer en producción y con qué argumento?**
+  Le pondría una capacidad de **30 a 50 pedidos en espera** con política **`RECHAZAR`**. En nuestras mediciones, la ocupación máxima alcanzó el **100% (50 lugares en fila)** bajo ráfaga intensa. Poner un buffer gigante (como 1,000 o 5,000) no haría que los trabajadores atiendan más rápido, solo crearía una fila virtual de varios minutos de espera y consumiría RAM innecesaria; con 50 lugares se absorben picos breves de llegada (por ejemplo, cuando termina un evento cercano) y, si se llena, se avisa rápido al cliente antes de que la fila obstruya la calle.

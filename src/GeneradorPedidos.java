@@ -21,7 +21,7 @@ public class GeneradorPedidos {
             int cantidad = random.nextInt(3) + 1;
             System.out.println(i + ";" + servicio + ";" + cantidad);
             System.out.flush();
-            Thread.sleep(100);
+            Thread.sleep(2);
         }
     }
 }
