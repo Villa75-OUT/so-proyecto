@@ -1,0 +1,322 @@
+===== FIFO =====
+[12:04:18.382] Servidor de Estacionamiento TamuyCaro listo. PID 24109 | Politica: FIFO
+[12:04:18.390] Recibido el pedido 1 (en cola: 1)
+[12:04:18.393] trabajador-1 empieza a atender Pedido { ID: 1 | Producto: auto | Cantidad: 2 }
+[12:04:18.469] Recibido el pedido 2 (en cola: 1)
+[12:04:18.469] trabajador-2 empieza a atender Pedido { ID: 2 | Producto: moto | Cantidad: 2 }
+[12:04:18.569] Recibido el pedido 3 (en cola: 1)
+[12:04:18.670] Recibido el pedido 4 (en cola: 2)
+[12:04:18.770] Recibido el pedido 5 (en cola: 3)
+[12:04:18.795] trabajador-1 procesó con éxito Pedido { ID: 1 | Producto: auto | Cantidad: 2 }
+[12:04:18.795] trabajador-1 empieza a atender Pedido { ID: 3 | Producto: valet | Cantidad: 1 }
+[12:04:18.870] trabajador-2 procesó con éxito Pedido { ID: 2 | Producto: moto | Cantidad: 2 }
+[12:04:18.870] trabajador-2 empieza a atender Pedido { ID: 4 | Producto: bus | Cantidad: 3 }
+[12:04:18.870] Recibido el pedido 6 (en cola: 2)
+[12:04:18.971] Recibido el pedido 7 (en cola: 3)
+[12:04:18.995] trabajador-1 procesó con éxito Pedido { ID: 3 | Producto: valet | Cantidad: 1 }
+[12:04:18.996] trabajador-1 empieza a atender Pedido { ID: 5 | Producto: moto | Cantidad: 1 }
+[12:04:19.071] Recibido el pedido 8 (en cola: 3)
+[12:04:19.172] Recibido el pedido 9 (en cola: 4)
+[12:04:19.196] trabajador-1 procesó con éxito Pedido { ID: 5 | Producto: moto | Cantidad: 1 }
+[12:04:19.197] trabajador-1 empieza a atender Pedido { ID: 6 | Producto: camioneta | Cantidad: 2 }
+[12:04:19.272] Recibido el pedido 10 (en cola: 4)
+[12:04:19.373] Recibido el pedido 11 (en cola: 5)
+[12:04:19.471] trabajador-2 procesó con éxito Pedido { ID: 4 | Producto: bus | Cantidad: 3 }
+[12:04:19.471] trabajador-2 empieza a atender Pedido { ID: 7 | Producto: auto | Cantidad: 3 }
+[12:04:19.473] Recibido el pedido 12 (en cola: 5)
+[12:04:19.574] Recibido el pedido 13 (en cola: 6)
+[12:04:19.597] trabajador-1 procesó con éxito Pedido { ID: 6 | Producto: camioneta | Cantidad: 2 }
+[12:04:19.598] trabajador-1 empieza a atender Pedido { ID: 8 | Producto: moto | Cantidad: 2 }
+[12:04:19.674] Recibido el pedido 14 (en cola: 6)
+[12:04:19.775] Recibido el pedido 15 (en cola: 7)
+[12:04:19.875] Recibido el pedido 16 (en cola: 8)
+[12:04:19.976] Recibido el pedido 17 (en cola: 9)
+[12:04:19.998] trabajador-1 procesó con éxito Pedido { ID: 8 | Producto: moto | Cantidad: 2 }
+[12:04:19.999] trabajador-1 empieza a atender Pedido { ID: 9 | Producto: moto | Cantidad: 2 }
+[12:04:20.072] trabajador-2 procesó con éxito Pedido { ID: 7 | Producto: auto | Cantidad: 3 }
+[12:04:20.072] trabajador-2 empieza a atender Pedido { ID: 10 | Producto: valet | Cantidad: 2 }
+[12:04:20.076] Recibido el pedido 18 (en cola: 8)
+[12:04:20.177] Recibido el pedido 19 (en cola: 9)
+[12:04:20.277] Recibido el pedido 20 (en cola: 10)
+[12:04:20.378] Recibido el pedido 21 (en cola: 11)
+[12:04:20.399] trabajador-1 procesó con éxito Pedido { ID: 9 | Producto: moto | Cantidad: 2 }
+[12:04:20.400] trabajador-1 empieza a atender Pedido { ID: 11 | Producto: camioneta | Cantidad: 2 }
+[12:04:20.473] trabajador-2 procesó con éxito Pedido { ID: 10 | Producto: valet | Cantidad: 2 }
+[12:04:20.473] trabajador-2 empieza a atender Pedido { ID: 12 | Producto: moto | Cantidad: 2 }
+[12:04:20.478] Recibido el pedido 22 (en cola: 10)
+[12:04:20.579] Recibido el pedido 23 (en cola: 11)
+[12:04:20.679] Recibido el pedido 24 (en cola: 12)
+[12:04:20.780] Recibido el pedido 25 (en cola: 13)
+[12:04:20.800] trabajador-1 procesó con éxito Pedido { ID: 11 | Producto: camioneta | Cantidad: 2 }
+[12:04:20.801] trabajador-1 empieza a atender Pedido { ID: 13 | Producto: camioneta | Cantidad: 1 }
+[12:04:20.873] trabajador-2 procesó con éxito Pedido { ID: 12 | Producto: moto | Cantidad: 2 }
+[12:04:20.874] trabajador-2 empieza a atender Pedido { ID: 14 | Producto: camioneta | Cantidad: 1 }
+[12:04:20.880] Recibido el pedido 26 (en cola: 12)
+[12:04:20.981] Recibido el pedido 27 (en cola: 13)
+[12:04:21.001] trabajador-1 procesó con éxito Pedido { ID: 13 | Producto: camioneta | Cantidad: 1 }
+[12:04:21.002] trabajador-1 empieza a atender Pedido { ID: 15 | Producto: moto | Cantidad: 3 }
+[12:04:21.074] trabajador-2 procesó con éxito Pedido { ID: 14 | Producto: camioneta | Cantidad: 1 }
+[12:04:21.075] trabajador-2 empieza a atender Pedido { ID: 16 | Producto: bus | Cantidad: 1 }
+[12:04:21.081] Recibido el pedido 28 (en cola: 12)
+[12:04:21.182] Recibido el pedido 29 (en cola: 13)
+[12:04:21.275] trabajador-2 procesó con éxito Pedido { ID: 16 | Producto: bus | Cantidad: 1 }
+[12:04:21.276] trabajador-2 empieza a atender Pedido { ID: 17 | Producto: auto | Cantidad: 2 }
+[12:04:21.282] Recibido el pedido 30 (en cola: 13)
+[12:04:21.383] Recibido el pedido 31 (en cola: 14)
+[12:04:21.483] Recibido el pedido 32 (en cola: 15)
+[12:04:21.584] Recibido el pedido 33 (en cola: 16)
+[12:04:21.602] trabajador-1 procesó con éxito Pedido { ID: 15 | Producto: moto | Cantidad: 3 }
+[12:04:21.603] trabajador-1 empieza a atender Pedido { ID: 18 | Producto: bus | Cantidad: 2 }
+[12:04:21.677] trabajador-2 procesó con éxito Pedido { ID: 17 | Producto: auto | Cantidad: 2 }
+[12:04:21.677] trabajador-2 empieza a atender Pedido { ID: 19 | Producto: camioneta | Cantidad: 1 }
+[12:04:21.684] Recibido el pedido 34 (en cola: 15)
+[12:04:21.785] Recibido el pedido 35 (en cola: 16)
+[12:04:21.878] trabajador-2 procesó con éxito Pedido { ID: 19 | Producto: camioneta | Cantidad: 1 }
+[12:04:21.878] trabajador-2 empieza a atender Pedido { ID: 20 | Producto: moto | Cantidad: 2 }
+[12:04:21.885] Recibido el pedido 36 (en cola: 16)
+[12:04:21.986] Recibido el pedido 37 (en cola: 17)
+[12:04:22.003] trabajador-1 procesó con éxito Pedido { ID: 18 | Producto: bus | Cantidad: 2 }
+[12:04:22.004] trabajador-1 empieza a atender Pedido { ID: 21 | Producto: moto | Cantidad: 2 }
+[12:04:22.086] Recibido el pedido 38 (en cola: 17)
+[12:04:22.186] Recibido el pedido 39 (en cola: 18)
+[12:04:22.279] trabajador-2 procesó con éxito Pedido { ID: 20 | Producto: moto | Cantidad: 2 }
+[12:04:22.279] trabajador-2 empieza a atender Pedido { ID: 22 | Producto: camioneta | Cantidad: 2 }
+[12:04:22.287] Recibido el pedido 40 (en cola: 18)
+[12:04:22.387] Recibido el pedido 41 (en cola: 19)
+[12:04:22.404] trabajador-1 procesó con éxito Pedido { ID: 21 | Producto: moto | Cantidad: 2 }
+[12:04:22.404] trabajador-1 empieza a atender Pedido { ID: 23 | Producto: bus | Cantidad: 1 }
+[12:04:22.488] Recibido el pedido 42 (en cola: 19)
+[12:04:22.588] Recibido el pedido 43 (en cola: 20)
+[12:04:22.605] trabajador-1 procesó con éxito Pedido { ID: 23 | Producto: bus | Cantidad: 1 }
+[12:04:22.605] trabajador-1 empieza a atender Pedido { ID: 24 | Producto: camioneta | Cantidad: 1 }
+[12:04:22.680] trabajador-2 procesó con éxito Pedido { ID: 22 | Producto: camioneta | Cantidad: 2 }
+[12:04:22.680] trabajador-2 empieza a atender Pedido { ID: 25 | Producto: bus | Cantidad: 3 }
+[12:04:22.689] Recibido el pedido 44 (en cola: 19)
+[12:04:22.790] Recibido el pedido 45 (en cola: 20)
+[12:04:22.805] trabajador-1 procesó con éxito Pedido { ID: 24 | Producto: camioneta | Cantidad: 1 }
+[12:04:22.806] trabajador-1 empieza a atender Pedido { ID: 26 | Producto: auto | Cantidad: 1 }
+[12:04:22.890] Recibido el pedido 46 (en cola: 20)
+[12:04:22.991] Recibido el pedido 47 (en cola: 21)
+[12:04:23.006] trabajador-1 procesó con éxito Pedido { ID: 26 | Producto: auto | Cantidad: 1 }
+[12:04:23.007] trabajador-1 empieza a atender Pedido { ID: 27 | Producto: bus | Cantidad: 1 }
+[12:04:23.091] Recibido el pedido 48 (en cola: 21)
+[12:04:23.191] Recibido el pedido 49 (en cola: 22)
+[12:04:23.207] trabajador-1 procesó con éxito Pedido { ID: 27 | Producto: bus | Cantidad: 1 }
+[12:04:23.207] trabajador-1 empieza a atender Pedido { ID: 28 | Producto: camioneta | Cantidad: 2 }
+[12:04:23.281] trabajador-2 procesó con éxito Pedido { ID: 25 | Producto: bus | Cantidad: 3 }
+[12:04:23.281] trabajador-2 empieza a atender Pedido { ID: 29 | Producto: bus | Cantidad: 1 }
+[12:04:23.292] Recibido el pedido 50 (en cola: 21)
+[12:04:23.482] trabajador-2 procesó con éxito Pedido { ID: 29 | Producto: bus | Cantidad: 1 }
+[12:04:23.482] trabajador-2 empieza a atender Pedido { ID: 30 | Producto: camioneta | Cantidad: 3 }
+[12:04:23.608] trabajador-1 procesó con éxito Pedido { ID: 28 | Producto: camioneta | Cantidad: 2 }
+[12:04:23.608] trabajador-1 empieza a atender Pedido { ID: 31 | Producto: moto | Cantidad: 3 }
+[12:04:24.083] trabajador-2 procesó con éxito Pedido { ID: 30 | Producto: camioneta | Cantidad: 3 }
+[12:04:24.083] trabajador-2 empieza a atender Pedido { ID: 32 | Producto: auto | Cantidad: 2 }
+[12:04:24.209] trabajador-1 procesó con éxito Pedido { ID: 31 | Producto: moto | Cantidad: 3 }
+[12:04:24.209] trabajador-1 empieza a atender Pedido { ID: 33 | Producto: bus | Cantidad: 2 }
+[12:04:24.484] trabajador-2 procesó con éxito Pedido { ID: 32 | Producto: auto | Cantidad: 2 }
+[12:04:24.484] trabajador-2 empieza a atender Pedido { ID: 34 | Producto: valet | Cantidad: 1 }
+[12:04:24.609] trabajador-1 procesó con éxito Pedido { ID: 33 | Producto: bus | Cantidad: 2 }
+[12:04:24.610] trabajador-1 empieza a atender Pedido { ID: 35 | Producto: bus | Cantidad: 2 }
+[12:04:24.685] trabajador-2 procesó con éxito Pedido { ID: 34 | Producto: valet | Cantidad: 1 }
+[12:04:24.685] trabajador-2 empieza a atender Pedido { ID: 36 | Producto: bus | Cantidad: 1 }
+[12:04:24.885] trabajador-2 procesó con éxito Pedido { ID: 36 | Producto: bus | Cantidad: 1 }
+[12:04:24.886] trabajador-2 empieza a atender Pedido { ID: 37 | Producto: moto | Cantidad: 2 }
+[12:04:25.010] trabajador-1 procesó con éxito Pedido { ID: 35 | Producto: bus | Cantidad: 2 }
+[12:04:25.010] trabajador-1 empieza a atender Pedido { ID: 38 | Producto: bus | Cantidad: 3 }
+[12:04:25.286] trabajador-2 procesó con éxito Pedido { ID: 37 | Producto: moto | Cantidad: 2 }
+[12:04:25.287] trabajador-2 empieza a atender Pedido { ID: 39 | Producto: valet | Cantidad: 2 }
+[12:04:25.611] trabajador-1 procesó con éxito Pedido { ID: 38 | Producto: bus | Cantidad: 3 }
+[12:04:25.612] trabajador-1 empieza a atender Pedido { ID: 40 | Producto: valet | Cantidad: 2 }
+[12:04:25.687] trabajador-2 procesó con éxito Pedido { ID: 39 | Producto: valet | Cantidad: 2 }
+[12:04:25.688] trabajador-2 empieza a atender Pedido { ID: 41 | Producto: valet | Cantidad: 3 }
+[12:04:26.012] trabajador-1 procesó con éxito Pedido { ID: 40 | Producto: valet | Cantidad: 2 }
+[12:04:26.012] trabajador-1 empieza a atender Pedido { ID: 42 | Producto: camioneta | Cantidad: 2 }
+[12:04:26.288] trabajador-2 procesó con éxito Pedido { ID: 41 | Producto: valet | Cantidad: 3 }
+[12:04:26.289] trabajador-2 empieza a atender Pedido { ID: 43 | Producto: camioneta | Cantidad: 3 }
+[12:04:26.413] trabajador-1 procesó con éxito Pedido { ID: 42 | Producto: camioneta | Cantidad: 2 }
+[12:04:26.413] trabajador-1 empieza a atender Pedido { ID: 44 | Producto: bus | Cantidad: 3 }
+[12:04:26.889] trabajador-2 procesó con éxito Pedido { ID: 43 | Producto: camioneta | Cantidad: 3 }
+[12:04:26.890] trabajador-2 empieza a atender Pedido { ID: 45 | Producto: valet | Cantidad: 3 }
+[12:04:27.014] trabajador-1 procesó con éxito Pedido { ID: 44 | Producto: bus | Cantidad: 3 }
+[12:04:27.014] trabajador-1 empieza a atender Pedido { ID: 46 | Producto: auto | Cantidad: 2 }
+[12:04:27.415] trabajador-1 procesó con éxito Pedido { ID: 46 | Producto: auto | Cantidad: 2 }
+[12:04:27.415] trabajador-1 empieza a atender Pedido { ID: 47 | Producto: valet | Cantidad: 3 }
+[12:04:27.490] trabajador-2 procesó con éxito Pedido { ID: 45 | Producto: valet | Cantidad: 3 }
+[12:04:27.491] trabajador-2 empieza a atender Pedido { ID: 48 | Producto: bus | Cantidad: 1 }
+[12:04:27.691] trabajador-2 procesó con éxito Pedido { ID: 48 | Producto: bus | Cantidad: 1 }
+[12:04:27.691] trabajador-2 empieza a atender Pedido { ID: 49 | Producto: valet | Cantidad: 3 }
+[12:04:28.016] trabajador-1 procesó con éxito Pedido { ID: 47 | Producto: valet | Cantidad: 3 }
+[12:04:28.016] trabajador-1 empieza a atender Pedido { ID: 50 | Producto: camioneta | Cantidad: 1 }
+[12:04:28.217] trabajador-1 procesó con éxito Pedido { ID: 50 | Producto: camioneta | Cantidad: 1 }
+[12:04:28.292] trabajador-2 procesó con éxito Pedido { ID: 49 | Producto: valet | Cantidad: 3 }
+[12:04:28.322] Resumen final:
+[12:04:28.324]   Politica: FIFO
+[12:04:28.325]   Pedidos recibidos: 50
+[12:04:28.325]   Pedidos atendidos: 50
+[12:04:28.326]   Piezas vendidas: 98
+[12:04:28.359]   Espera promedio: 2090,88 ms
+[12:04:28.361]   Espera maxima: 4724 ms
+[12:04:28.361]   Pedido mas perjudicado: Pedido { ID: 50 | Producto: camioneta | Cantidad: 1 }
+[12:04:28.361] Servidor apagado.
+===== SJF =====
+[12:04:28.433] Servidor de Estacionamiento TamuyCaro listo. PID 24159 | Politica: SJF
+[12:04:28.441] Recibido el pedido 1 (en cola: 1)
+[12:04:28.449] trabajador-1 empieza a atender Pedido { ID: 1 | Producto: valet | Cantidad: 1 }
+[12:04:28.503] Recibido el pedido 2 (en cola: 1)
+[12:04:28.503] trabajador-2 empieza a atender Pedido { ID: 2 | Producto: bus | Cantidad: 1 }
+[12:04:28.603] Recibido el pedido 3 (en cola: 1)
+[12:04:28.650] trabajador-1 procesó con éxito Pedido { ID: 1 | Producto: valet | Cantidad: 1 }
+[12:04:28.650] trabajador-1 empieza a atender Pedido { ID: 3 | Producto: moto | Cantidad: 3 }
+[12:04:28.703] Recibido el pedido 4 (en cola: 1)
+[12:04:28.704] trabajador-2 procesó con éxito Pedido { ID: 2 | Producto: bus | Cantidad: 1 }
+[12:04:28.704] trabajador-2 empieza a atender Pedido { ID: 4 | Producto: moto | Cantidad: 2 }
+[12:04:28.804] Recibido el pedido 5 (en cola: 1)
+[12:04:28.904] Recibido el pedido 6 (en cola: 2)
+[12:04:29.005] Recibido el pedido 7 (en cola: 3)
+[12:04:29.104] trabajador-2 procesó con éxito Pedido { ID: 4 | Producto: moto | Cantidad: 2 }
+[12:04:29.105] trabajador-2 empieza a atender Pedido { ID: 5 | Producto: valet | Cantidad: 1 }
+[12:04:29.106] Recibido el pedido 8 (en cola: 3)
+[12:04:29.206] Recibido el pedido 9 (en cola: 4)
+[12:04:29.251] trabajador-1 procesó con éxito Pedido { ID: 3 | Producto: moto | Cantidad: 3 }
+[12:04:29.252] trabajador-1 empieza a atender Pedido { ID: 9 | Producto: valet | Cantidad: 1 }
+[12:04:29.306] trabajador-2 procesó con éxito Pedido { ID: 5 | Producto: valet | Cantidad: 1 }
+[12:04:29.306] trabajador-2 empieza a atender Pedido { ID: 6 | Producto: valet | Cantidad: 2 }
+[12:04:29.306] Recibido el pedido 10 (en cola: 3)
+[12:04:29.407] Recibido el pedido 11 (en cola: 4)
+[12:04:29.452] trabajador-1 procesó con éxito Pedido { ID: 9 | Producto: valet | Cantidad: 1 }
+[12:04:29.453] trabajador-1 empieza a atender Pedido { ID: 11 | Producto: camioneta | Cantidad: 1 }
+[12:04:29.508] Recibido el pedido 12 (en cola: 4)
+[12:04:29.608] Recibido el pedido 13 (en cola: 5)
+[12:04:29.653] trabajador-1 procesó con éxito Pedido { ID: 11 | Producto: camioneta | Cantidad: 1 }
+[12:04:29.654] trabajador-1 empieza a atender Pedido { ID: 12 | Producto: valet | Cantidad: 1 }
+[12:04:29.707] trabajador-2 procesó con éxito Pedido { ID: 6 | Producto: valet | Cantidad: 2 }
+[12:04:29.707] trabajador-2 empieza a atender Pedido { ID: 8 | Producto: moto | Cantidad: 2 }
+[12:04:29.708] Recibido el pedido 14 (en cola: 4)
+[12:04:29.809] Recibido el pedido 15 (en cola: 5)
+[12:04:29.854] trabajador-1 procesó con éxito Pedido { ID: 12 | Producto: valet | Cantidad: 1 }
+[12:04:29.855] trabajador-1 empieza a atender Pedido { ID: 10 | Producto: moto | Cantidad: 2 }
+[12:04:29.909] Recibido el pedido 16 (en cola: 5)
+[12:04:30.010] Recibido el pedido 17 (en cola: 6)
+[12:04:30.108] trabajador-2 procesó con éxito Pedido { ID: 8 | Producto: moto | Cantidad: 2 }
+[12:04:30.108] trabajador-2 empieza a atender Pedido { ID: 17 | Producto: moto | Cantidad: 1 }
+[12:04:30.110] Recibido el pedido 18 (en cola: 6)
+[12:04:30.211] Recibido el pedido 19 (en cola: 7)
+[12:04:30.255] trabajador-1 procesó con éxito Pedido { ID: 10 | Producto: moto | Cantidad: 2 }
+[12:04:30.256] trabajador-1 empieza a atender Pedido { ID: 19 | Producto: valet | Cantidad: 1 }
+[12:04:30.309] trabajador-2 procesó con éxito Pedido { ID: 17 | Producto: moto | Cantidad: 1 }
+[12:04:30.309] trabajador-2 empieza a atender Pedido { ID: 14 | Producto: valet | Cantidad: 2 }
+[12:04:30.311] Recibido el pedido 20 (en cola: 6)
+[12:04:30.412] Recibido el pedido 21 (en cola: 7)
+[12:04:30.456] trabajador-1 procesó con éxito Pedido { ID: 19 | Producto: valet | Cantidad: 1 }
+[12:04:30.457] trabajador-1 empieza a atender Pedido { ID: 21 | Producto: camioneta | Cantidad: 1 }
+[12:04:30.512] Recibido el pedido 22 (en cola: 7)
+[12:04:30.612] Recibido el pedido 23 (en cola: 8)
+[12:04:30.657] trabajador-1 procesó con éxito Pedido { ID: 21 | Producto: camioneta | Cantidad: 1 }
+[12:04:30.658] trabajador-1 empieza a atender Pedido { ID: 23 | Producto: camioneta | Cantidad: 1 }
+[12:04:30.710] trabajador-2 procesó con éxito Pedido { ID: 14 | Producto: valet | Cantidad: 2 }
+[12:04:30.711] trabajador-2 empieza a atender Pedido { ID: 20 | Producto: moto | Cantidad: 2 }
+[12:04:30.713] Recibido el pedido 24 (en cola: 7)
+[12:04:30.813] Recibido el pedido 25 (en cola: 8)
+[12:04:30.858] trabajador-1 procesó con éxito Pedido { ID: 23 | Producto: camioneta | Cantidad: 1 }
+[12:04:30.859] trabajador-1 empieza a atender Pedido { ID: 25 | Producto: bus | Cantidad: 1 }
+[12:04:30.914] Recibido el pedido 26 (en cola: 8)
+[12:04:31.014] Recibido el pedido 27 (en cola: 9)
+[12:04:31.059] trabajador-1 procesó con éxito Pedido { ID: 25 | Producto: bus | Cantidad: 1 }
+[12:04:31.060] trabajador-1 empieza a atender Pedido { ID: 27 | Producto: auto | Cantidad: 1 }
+[12:04:31.111] trabajador-2 procesó con éxito Pedido { ID: 20 | Producto: moto | Cantidad: 2 }
+[12:04:31.111] trabajador-2 empieza a atender Pedido { ID: 24 | Producto: auto | Cantidad: 2 }
+[12:04:31.115] Recibido el pedido 28 (en cola: 8)
+[12:04:31.216] Recibido el pedido 29 (en cola: 9)
+[12:04:31.260] trabajador-1 procesó con éxito Pedido { ID: 27 | Producto: auto | Cantidad: 1 }
+[12:04:31.261] trabajador-1 empieza a atender Pedido { ID: 28 | Producto: valet | Cantidad: 1 }
+[12:04:31.316] Recibido el pedido 30 (en cola: 9)
+[12:04:31.417] Recibido el pedido 31 (en cola: 10)
+[12:04:31.461] trabajador-1 procesó con éxito Pedido { ID: 28 | Producto: valet | Cantidad: 1 }
+[12:04:31.462] trabajador-1 empieza a atender Pedido { ID: 29 | Producto: camioneta | Cantidad: 1 }
+[12:04:31.512] trabajador-2 procesó con éxito Pedido { ID: 24 | Producto: auto | Cantidad: 2 }
+[12:04:31.512] trabajador-2 empieza a atender Pedido { ID: 31 | Producto: auto | Cantidad: 1 }
+[12:04:31.517] Recibido el pedido 32 (en cola: 9)
+[12:04:31.618] Recibido el pedido 33 (en cola: 10)
+[12:04:31.662] trabajador-1 procesó con éxito Pedido { ID: 29 | Producto: camioneta | Cantidad: 1 }
+[12:04:31.663] trabajador-1 empieza a atender Pedido { ID: 33 | Producto: auto | Cantidad: 1 }
+[12:04:31.713] trabajador-2 procesó con éxito Pedido { ID: 31 | Producto: auto | Cantidad: 1 }
+[12:04:31.713] trabajador-2 empieza a atender Pedido { ID: 26 | Producto: valet | Cantidad: 2 }
+[12:04:31.718] Recibido el pedido 34 (en cola: 9)
+[12:04:31.818] Recibido el pedido 35 (en cola: 10)
+[12:04:31.863] trabajador-1 procesó con éxito Pedido { ID: 33 | Producto: auto | Cantidad: 1 }
+[12:04:31.864] trabajador-1 empieza a atender Pedido { ID: 35 | Producto: bus | Cantidad: 1 }
+[12:04:31.919] Recibido el pedido 36 (en cola: 10)
+[12:04:32.019] Recibido el pedido 37 (en cola: 11)
+[12:04:32.064] trabajador-1 procesó con éxito Pedido { ID: 35 | Producto: bus | Cantidad: 1 }
+[12:04:32.065] trabajador-1 empieza a atender Pedido { ID: 37 | Producto: moto | Cantidad: 2 }
+[12:04:32.114] trabajador-2 procesó con éxito Pedido { ID: 26 | Producto: valet | Cantidad: 2 }
+[12:04:32.114] trabajador-2 empieza a atender Pedido { ID: 7 | Producto: valet | Cantidad: 3 }
+[12:04:32.120] Recibido el pedido 38 (en cola: 10)
+[12:04:32.220] Recibido el pedido 39 (en cola: 11)
+[12:04:32.321] Recibido el pedido 40 (en cola: 12)
+[12:04:32.421] Recibido el pedido 41 (en cola: 13)
+[12:04:32.466] trabajador-1 procesó con éxito Pedido { ID: 37 | Producto: moto | Cantidad: 2 }
+[12:04:32.466] trabajador-1 empieza a atender Pedido { ID: 38 | Producto: moto | Cantidad: 1 }
+[12:04:32.521] Recibido el pedido 42 (en cola: 13)
+[12:04:32.622] Recibido el pedido 43 (en cola: 14)
+[12:04:32.667] trabajador-1 procesó con éxito Pedido { ID: 38 | Producto: moto | Cantidad: 1 }
+[12:04:32.667] trabajador-1 empieza a atender Pedido { ID: 40 | Producto: auto | Cantidad: 1 }
+[12:04:32.715] trabajador-2 procesó con éxito Pedido { ID: 7 | Producto: valet | Cantidad: 3 }
+[12:04:32.715] trabajador-2 empieza a atender Pedido { ID: 42 | Producto: auto | Cantidad: 1 }
+[12:04:32.722] Recibido el pedido 44 (en cola: 13)
+[12:04:32.822] Recibido el pedido 45 (en cola: 14)
+[12:04:32.868] trabajador-1 procesó con éxito Pedido { ID: 40 | Producto: auto | Cantidad: 1 }
+[12:04:32.869] trabajador-1 empieza a atender Pedido { ID: 41 | Producto: camioneta | Cantidad: 2 }
+[12:04:32.916] trabajador-2 procesó con éxito Pedido { ID: 42 | Producto: auto | Cantidad: 1 }
+[12:04:32.917] trabajador-2 empieza a atender Pedido { ID: 43 | Producto: camioneta | Cantidad: 2 }
+[12:04:32.923] Recibido el pedido 46 (en cola: 13)
+[12:04:33.024] Recibido el pedido 47 (en cola: 14)
+[12:04:33.124] Recibido el pedido 48 (en cola: 15)
+[12:04:33.225] Recibido el pedido 49 (en cola: 16)
+[12:04:33.269] trabajador-1 procesó con éxito Pedido { ID: 41 | Producto: camioneta | Cantidad: 2 }
+[12:04:33.269] trabajador-1 empieza a atender Pedido { ID: 46 | Producto: auto | Cantidad: 1 }
+[12:04:33.317] trabajador-2 procesó con éxito Pedido { ID: 43 | Producto: camioneta | Cantidad: 2 }
+[12:04:33.317] trabajador-2 empieza a atender Pedido { ID: 48 | Producto: bus | Cantidad: 1 }
+[12:04:33.325] Recibido el pedido 50 (en cola: 15)
+[12:04:33.470] trabajador-1 procesó con éxito Pedido { ID: 46 | Producto: auto | Cantidad: 1 }
+[12:04:33.470] trabajador-1 empieza a atender Pedido { ID: 44 | Producto: moto | Cantidad: 2 }
+[12:04:33.518] trabajador-2 procesó con éxito Pedido { ID: 48 | Producto: bus | Cantidad: 1 }
+[12:04:33.518] trabajador-2 empieza a atender Pedido { ID: 47 | Producto: auto | Cantidad: 2 }
+[12:04:33.871] trabajador-1 procesó con éxito Pedido { ID: 44 | Producto: moto | Cantidad: 2 }
+[12:04:33.871] trabajador-1 empieza a atender Pedido { ID: 13 | Producto: bus | Cantidad: 3 }
+[12:04:33.919] trabajador-2 procesó con éxito Pedido { ID: 47 | Producto: auto | Cantidad: 2 }
+[12:04:33.919] trabajador-2 empieza a atender Pedido { ID: 15 | Producto: auto | Cantidad: 3 }
+[12:04:34.471] trabajador-1 procesó con éxito Pedido { ID: 13 | Producto: bus | Cantidad: 3 }
+[12:04:34.472] trabajador-1 empieza a atender Pedido { ID: 16 | Producto: bus | Cantidad: 3 }
+[12:04:34.520] trabajador-2 procesó con éxito Pedido { ID: 15 | Producto: auto | Cantidad: 3 }
+[12:04:34.521] trabajador-2 empieza a atender Pedido { ID: 18 | Producto: moto | Cantidad: 3 }
+[12:04:35.072] trabajador-1 procesó con éxito Pedido { ID: 16 | Producto: bus | Cantidad: 3 }
+[12:04:35.073] trabajador-1 empieza a atender Pedido { ID: 22 | Producto: moto | Cantidad: 3 }
+[12:04:35.121] trabajador-2 procesó con éxito Pedido { ID: 18 | Producto: moto | Cantidad: 3 }
+[12:04:35.122] trabajador-2 empieza a atender Pedido { ID: 30 | Producto: camioneta | Cantidad: 3 }
+[12:04:35.673] trabajador-1 procesó con éxito Pedido { ID: 22 | Producto: moto | Cantidad: 3 }
+[12:04:35.674] trabajador-1 empieza a atender Pedido { ID: 32 | Producto: bus | Cantidad: 3 }
+[12:04:35.722] trabajador-2 procesó con éxito Pedido { ID: 30 | Producto: camioneta | Cantidad: 3 }
+[12:04:35.723] trabajador-2 empieza a atender Pedido { ID: 34 | Producto: bus | Cantidad: 3 }
+[12:04:36.274] trabajador-1 procesó con éxito Pedido { ID: 32 | Producto: bus | Cantidad: 3 }
+[12:04:36.274] trabajador-1 empieza a atender Pedido { ID: 36 | Producto: bus | Cantidad: 3 }
+[12:04:36.323] trabajador-2 procesó con éxito Pedido { ID: 34 | Producto: bus | Cantidad: 3 }
+[12:04:36.323] trabajador-2 empieza a atender Pedido { ID: 39 | Producto: auto | Cantidad: 3 }
+[12:04:36.875] trabajador-1 procesó con éxito Pedido { ID: 36 | Producto: bus | Cantidad: 3 }
+[12:04:36.875] trabajador-1 empieza a atender Pedido { ID: 45 | Producto: moto | Cantidad: 3 }
+[12:04:36.924] trabajador-2 procesó con éxito Pedido { ID: 39 | Producto: auto | Cantidad: 3 }
+[12:04:36.924] trabajador-2 empieza a atender Pedido { ID: 49 | Producto: moto | Cantidad: 3 }
+[12:04:37.475] trabajador-1 procesó con éxito Pedido { ID: 45 | Producto: moto | Cantidad: 3 }
+[12:04:37.476] trabajador-1 empieza a atender Pedido { ID: 50 | Producto: auto | Cantidad: 3 }
+[12:04:37.525] trabajador-2 procesó con éxito Pedido { ID: 49 | Producto: moto | Cantidad: 3 }
+[12:04:38.076] trabajador-1 procesó con éxito Pedido { ID: 50 | Producto: auto | Cantidad: 3 }
+[12:04:38.102] Resumen final:
+[12:04:38.104]   Politica: SJF
+[12:04:38.105]   Pedidos recibidos: 50
+[12:04:38.105]   Pedidos atendidos: 50
+[12:04:38.105]   Piezas vendidas: 93
+[12:04:38.118]   Espera promedio: 1320,88 ms
+[12:04:38.119]   Espera maxima: 4563 ms
+[12:04:38.120]   Pedido mas perjudicado: Pedido { ID: 16 | Producto: bus | Cantidad: 3 }
+[12:04:38.120] Servidor apagado.

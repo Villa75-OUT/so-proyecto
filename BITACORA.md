@@ -716,3 +716,50 @@ Se ejecutó el servidor con una carga de 200 pedidos y se envió `SIGINT` median
 La salida muestra que, después del mensaje de apagado, terminaron los pedidos 32 y 33 que estaban en ejecución, antes de imprimir el resumen. Esto aporta evidencia del drenado de trabajo activo. El resultado corresponde a la carga interrumpida; no significa que se hayan procesado los 200 pedidos solicitados, porque la señal se envió cuando se habían recibido 33.
 
 **Conclusión:** la prueba confirma el cierre ordenado ante `SIGINT` con trabajo concurrente en curso. El servidor deja de aceptar nuevos pedidos y espera a que terminen las tareas activas antes de mostrar el resumen. No se afirma aquí que se hayan procesado pedidos que todavía permanecían en el generador o en la tubería al momento de la señal.
+
+## Semana 10
+
+### Bloque 1 (Cálculo y Tabla)
+
+**1. Retorno promedio de FIFO y SJF:**
+*(Recuerda: $\text{Retorno} = \text{Termina} - \text{Llegada}$; como todos llegan en $0$, $\text{Retorno} = \text{Termina}$)*
+
+* **FIFO:** Terminan en $8, 10, 14, 15 \rightarrow (8 + 10 + 14 + 15) / 4 = \mathbf{11.75}$
+* **SJF:** Terminan en $1, 3, 7, 15 \rightarrow (1 + 3 + 7 + 15) / 4 = \mathbf{6.5}$
+
+**2. Simulación de Round Robin con Quantum = 2:**
+
+* $t = 0 \to 2$: Corre **P1** (le quedan 6).
+* $t = 2 \to 4$: Corre **P2** (le quedan 0 $\rightarrow$ **Termina en 4**).
+* $t = 4 \to 6$: Corre **P3** (le quedan 2).
+* $t = 6 \to 7$: Corre **P4** (solo dura 1, termina antes del quantum $\rightarrow$ **Termina en 7**).
+* $t = 7 \to 9$: Corre **P1** (le quedan 4).
+* $t = 9 \to 11$: Corre **P3** (le quedan 0 $\rightarrow$ **Termina en 11**).
+* $t = 11 \to 13$: Corre **P1** (le quedan 2).
+* $t = 13 \to 15$: Corre **P1** (le quedan 0 $\rightarrow$ **Termina en 15**).
+
+Cálculo por pedido ($\text{Espera} = \text{Retorno} - \text{Duración}$):
+
+* **P1:** Retorno $= 15$, Espera $= 15 - 8 = 7$
+* **P2:** Retorno $= 4$, Espera $= 4 - 2 = 2$
+* **P3:** Retorno $= 11$, Espera $= 11 - 4 = 7$
+* **P4:** Retorno $= 7$, Espera $= 7 - 1 = 6$
+
+Promedios Round Robin:
+
+* **Espera promedio:** $(7 + 2 + 7 + 6) / 4 = 22 / 4 = \mathbf{5.5}$
+* **Retorno promedio:** $(15 + 4 + 11 + 7) / 4 = 37 / 4 = \mathbf{9.25}$
+
+
+| Política | Espera promedio | Retorno promedio | Quién sale perjudicado |
+| --- | --- | --- | --- |
+| **FIFO** | 8 | 11.75 | Los pedidos cortos que llegan detrás de uno muy largo (efecto convoy, como P2, P3 y P4). |
+| **SJF** | 2.75 | 6.5 | Los pedidos largos (como P1), ya que si siguen llegando pedidos cortos pueden sufrir inanición. |
+| **Round Robin (q=2)** | 5.5 | 9.25 | Los pedidos largos (P1 y P3) por tener que dividirse en varios turnos y esperar entre rondas, además del costo extra por cambios de contexto. |
+
+---
+
+
+
+
+```

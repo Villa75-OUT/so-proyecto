@@ -1,54 +1,57 @@
 import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class ServidorPedidos {
     static final String NEGOCIO = "Estacionamiento TamuyCaro";
     static final AtomicInteger piezasVendidas = new AtomicInteger(0);
+    static final AtomicInteger enProceso = new AtomicInteger(0);
     static final Object bloqueoEnvio = new Object();
     static volatile boolean apagando = false;
     static boolean resumenImpreso = false;
     static int contador = 0;
-    static ExecutorService pool;
+
+    static PlanificadorPedidos.Politica politica = PlanificadorPedidos.Politica.FIFO;
+    static PlanificadorPedidos planificador;
+    static List<Thread> trabajadores = new ArrayList<>();
     static Process generador;
 
-    static class Pedido {
-        private final String id;
-        private final String producto;
-        private final int cantidad;
-
-        Pedido(String id, String producto, int cantidad) {
-            this.id = id;
-            this.producto = producto;
-            this.cantidad = cantidad;
-        }
-
-        @Override
-        public String toString() {
-            return "Pedido { ID: " + id + " | Producto: " + producto
-                    + " | Cantidad: " + cantidad + " }";
-        }
-    }
-
     public static void main(String[] args) {
-        int cuantos = args.length > 0 ? Integer.parseInt(args[0]) : 20;
-        pool = Executors.newFixedThreadPool(4);
+        int cuantos = -1; // -1 indica que leera de System.in (tuberia)
+
+        for (String arg : args) {
+            if (arg.equalsIgnoreCase("SJF")) {
+                politica = PlanificadorPedidos.Politica.SJF;
+            } else if (arg.equalsIgnoreCase("FIFO")) {
+                politica = PlanificadorPedidos.Politica.FIFO;
+            } else {
+                try {
+                    cuantos = Integer.parseInt(arg);
+                } catch (NumberFormatException ignored) {}
+            }
+        }
+
+        planificador = new PlanificadorPedidos(politica);
+        iniciarTrabajadores(2);
 
         Runtime.getRuntime().addShutdownHook(new Thread(
             ServidorPedidos::apagar, "apagado"));
 
         registrar("Servidor de " + NEGOCIO + " listo. PID "
-                + ProcessHandle.current().pid());
-        registrar("Iniciando generador hijo para producir " + cuantos + " pedidos.");
+                + ProcessHandle.current().pid() + " | Politica: " + politica);
 
         try {
-            recibirDelGenerador(cuantos);
+            if (cuantos > 0) {
+                registrar("Iniciando generador hijo para producir " + cuantos + " pedidos.");
+                recibirDelGenerador(cuantos);
+            } else {
+                recibirDeEntradaEstandar();
+            }
         } catch (IOException e) {
             if (!apagando) {
                 registrar("Error al leer la tubería: " + e.getMessage());
@@ -58,6 +61,41 @@ public class ServidorPedidos {
             registrar("El hilo principal fue interrumpido.");
         } finally {
             finalizarNormalmente();
+        }
+    }
+
+    static void iniciarTrabajadores(int cantidad) {
+        for (int i = 0; i < cantidad; i++) {
+            final int id = i + 1;
+            Thread t = new Thread(() -> {
+                while (true) {
+                    try {
+                        Pedido p = planificador.siguiente(); // se bloquea si no hay
+                        enProceso.incrementAndGet();
+                        try {
+                            atender(p, id);
+                        } finally {
+                            enProceso.decrementAndGet();
+                        }
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                }
+            }, "trabajador-" + id);
+            t.start();
+            trabajadores.add(t);
+        }
+    }
+
+    static void recibirDeEntradaEstandar() throws IOException {
+        try (BufferedReader tuberia = new BufferedReader(
+                new InputStreamReader(System.in))) {
+            String linea;
+            while (!apagando && (linea = tuberia.readLine()) != null) {
+                if (!linea.trim().isEmpty()) {
+                    enviarPedido(linea.trim());
+                }
+            }
         }
     }
 
@@ -88,7 +126,7 @@ public class ServidorPedidos {
 
     static void enviarPedido(String linea) {
         synchronized (bloqueoEnvio) {
-            if (apagando || pool.isShutdown()) {
+            if (apagando) {
                 return;
             }
             String[] partes = linea.split(";", -1);
@@ -97,17 +135,19 @@ public class ServidorPedidos {
                 registrar("Línea ignorada por formato inválido: " + linea);
                 return;
             }
+            int cantidad;
             try {
-                Integer.parseInt(partes[2].trim());
+                cantidad = Integer.parseInt(partes[2].trim());
             } catch (NumberFormatException e) {
                 registrar("Línea ignorada: la cantidad no es un entero: " + linea);
                 return;
             }
 
             int numero = ++contador;
-            pool.submit(() -> atender(linea, numero));
-            registrar("Recibido el pedido " + numero + ". Hilos activos: "
-                    + Thread.activeCount());
+            Pedido pedido = new Pedido(partes[0].trim(), partes[1].trim(), cantidad);
+            planificador.encolar(pedido);
+            registrar("Recibido el pedido " + numero + " (en cola: "
+                    + planificador.pendientes() + ")");
         }
     }
 
@@ -121,9 +161,6 @@ public class ServidorPedidos {
             if (generador != null && generador.isAlive()) {
                 generador.destroy();
             }
-            if (pool != null) {
-                pool.shutdown();
-            }
         }
 
         esperarTrabajos();
@@ -133,25 +170,29 @@ public class ServidorPedidos {
     static void finalizarNormalmente() {
         synchronized (bloqueoEnvio) {
             apagando = true;
-            if (pool != null && !pool.isShutdown()) {
-                pool.shutdown();
-            }
         }
         esperarTrabajos();
         imprimirResumen();
     }
 
     static void esperarTrabajos() {
-        if (pool == null) return;
-        try {
-            if (!pool.awaitTermination(10, TimeUnit.SECONDS)) {
-                registrar("Tiempo agotado: se fuerza el cierre de tareas pendientes.");
-                pool.shutdownNow();
-                pool.awaitTermination(2, TimeUnit.SECONDS);
+        while (planificador != null && (planificador.pendientes() > 0 || enProceso.get() > 0)) {
+            try {
+                Thread.sleep(50);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
             }
-        } catch (InterruptedException e) {
-            pool.shutdownNow();
-            Thread.currentThread().interrupt();
+        }
+        for (Thread t : trabajadores) {
+            t.interrupt();
+        }
+        for (Thread t : trabajadores) {
+            try {
+                t.join(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 
@@ -159,23 +200,23 @@ public class ServidorPedidos {
         if (resumenImpreso) return;
         resumenImpreso = true;
         registrar("Resumen final:");
+        registrar("  Politica: " + politica);
         registrar("  Pedidos recibidos: " + contador);
+        registrar("  Pedidos atendidos: " + planificador.getAtendidos());
         registrar("  Piezas vendidas: " + piezasVendidas.get());
+        registrar(String.format("  Espera promedio: %.2f ms", planificador.esperaPromedio()));
+        registrar("  Espera maxima: " + planificador.getEsperaMaxima() + " ms");
+        registrar("  Pedido mas perjudicado: " + planificador.getPedidoMasPerjudicado());
         registrar("Servidor apagado.");
     }
 
-    static void atender(String linea, int numero) {
-        String nombreHilo = Thread.currentThread().getName();
-        registrar(nombreHilo + " empieza a atender pedido " + numero + ": " + linea);
-        String[] partes = linea.split(";");
+    static void atender(Pedido pedido, int idTrabajador) {
+        String nombreHilo = "trabajador-" + idTrabajador;
+        registrar(nombreHilo + " empieza a atender " + pedido);
         try {
-            Pedido pedido = new Pedido(partes[0].trim(), partes[1].trim(),
-                    Integer.parseInt(partes[2].trim()));
-            Thread.sleep(250);
-            piezasVendidas.addAndGet(pedido.cantidad);
+            Thread.sleep(200L * pedido.getCantidad());
+            piezasVendidas.addAndGet(pedido.getCantidad());
             registrar(nombreHilo + " procesó con éxito " + pedido);
-        } catch (NumberFormatException e) {
-            registrar(nombreHilo + " ERROR: cantidad inválida.");
         } catch (InterruptedException e) {
             registrar(nombreHilo + " fue interrumpido.");
             Thread.currentThread().interrupt();
