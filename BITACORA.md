@@ -903,3 +903,46 @@ En **Estacionamiento TamuyCaro** la estrategia adecuada cuando el buffer se satu
 
 * **¿Qué capacidad le pondrías a tu buffer en producción y con qué argumento?**
   Le pondría una capacidad de **30 a 50 pedidos en espera** con política **`RECHAZAR`**. En nuestras mediciones, la ocupación máxima alcanzó el **100% (50 lugares en fila)** bajo ráfaga intensa. Poner un buffer gigante (como 1,000 o 5,000) no haría que los trabajadores atiendan más rápido, solo crearía una fila virtual de varios minutos de espera y consumiría RAM innecesaria; con 50 lugares se absorben picos breves de llegada (por ejemplo, cuando termina un evento cercano) y, si se llena, se avisa rápido al cliente antes de que la fila obstruya la calle.
+
+  Aquí tienes la entrada lista en formato Markdown para pegar directamente en `BITACORA.md` (solo rellena los descriptores exactos que te dé `ls -l /proc/$PID_S13/fd` cuando corras el comando):
+
+
+## Semana 13 - Entrada/salida y llamadas al sistema
+
+### Antes de la clase
+
+#### 1. Explicación del log vacío de la semana 2
+
+Cuando redirigimos la salida de `ServidorPedidos` a un archivo (`> servidor.log 2>&1`), los mensajes tardaban en aparecer o quedaban vacíos al principio debido a los **dos niveles de buffering** existentes:
+
+* **Buffer de la aplicación:** Vive en el espacio de usuario (en el *heap* de Java), manejado por clases como `PrintStream` (`System.out`) o `BufferedWriter`. Se vacía mediante `flush()`, `close()`, al imprimir `\n` (cuando está en modo por líneas) o al llenarse el bloque (típicamente ~8 KB).
+* **Caché del kernel:** Vive en el espacio del núcleo del sistema operativo y es administrada por el SO. Recibe los datos cuando el proceso hace la llamada al sistema `write` y los escribe al disco físico después o cuando se invoca `fsync()`.
+
+Cuando `System.out` apunta a una **terminal**, Java opera en modo **por líneas** y hace flush en cada salto de línea (`\n`). Cuando apunta a un **archivo o tubería**, cambia a modo **por bloques** (~8 KB) para reducir llamadas al sistema (`syscall`), que son caras en cantidad. Por ello, las líneas de mi servidor se quedaron retenidas en el **buffer de la aplicación** (en Java) hasta que se llenó el bloque o se cerró/interrumpió el proceso.
+
+#### 2. Descriptores de archivo de mi servidor
+
+Límite de descriptores abiertos (`ulimit -n`): `1024`.
+
+Salida de `ls -l /proc/38776/fd`:
+
+```text
+total 0
+lrwx------ 1 arso-opossum arso-opossum 64 Nov 30 15:16 0 -> /dev/pts/1
+l-wx------ 1 arso-opossum arso-opossum 64 Nov 30 15:16 1 -> /tmp/srv13.log
+l-wx------ 1 arso-opossum arso-opossum 64 Nov 30 15:16 2 -> /tmp/srv13.log
+lr-x------ 1 arso-opossum arso-opossum 64 Nov 30 15:16 3 -> /usr/lib/jvm/java-21-openjdk-amd64/lib/modules
+```
+
+* **Descriptor `0` (`stdin`):** Entrada estándar (`System.in`), apuntando a la pseudo-terminal `/dev/pts/1` (por eso al correrlo en segundo plano sin entrada redirigida quedó suspendido esperando entrada de `tty`).
+* **Descriptor `1` (`stdout`):** Salida estándar (`System.out`), redirigida con permiso de escritura (`l-wx------`) a `/tmp/srv13.log`.
+* **Descriptor `2` (`stderr`):** Salida de errores (`System.err`), redirigida con `2>&1` al mismo archivo `/tmp/srv13.log`.
+* **Descriptor `3`:** Archivo de módulos base de la JVM (`/usr/lib/jvm/java-21-openjdk-amd64/lib/modules`), abierto en modo solo lectura (`lr-x------`) por el runtime de Java 21 para cargar clases estándar del sistema.
+
+#### 3. Decisión de buffering por tipo de dato (Estacionamiento TamuyCaro)
+
+| Qué escribe mi servidor | ¿Se puede perder si se apaga la máquina? | Buffer o flush inmediato? |
+| :--- | :---: | :--- |
+| **El log de actividad** | **Sí.** Perder las últimas líneas de traza ante un corte de luz repentino no afecta la operación del estacionamiento ni el cobro al cliente. | **Buffer por bloques / diferido.** Prioriza reducir llamadas al sistema `write` y mantener el rendimiento; es aceptable perder los últimos registros no vaciados si ocurre un apagón. |
+| **El recibo de una venta** | **No.** El cliente necesita su comprobante/folio de ingreso o pago y perderlo genera problemas de cobro, aclaración o control de caja. | **Flush inmediato** (y persistencia al generar el comprobante). La seguridad del dato del cliente pesa más que el ahorro de unas cuantas llamadas al sistema. |
+| **El descuento del inventario** | **No.** Si se descuenta un cajón, espacio o pensión en memoria y se cae el servidor antes de persistir, se pierden datos de disponibilidad o contabilidad. | **Flush inmediato / escritura segura al confirmar la operación.** Garantiza que el estado de ocupación del estacionamiento no quede desfasado tras un fallo de energía. |
