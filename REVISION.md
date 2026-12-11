@@ -53,3 +53,29 @@ el servidor si se cierra la terminal desde la que se lanzó.
 Repetir la prueba de interbloqueo usando `jstack` directamente (sin el flag
 que causó el error) y guardar la salida con el ciclo completo. Llenar el
 archivo de autoevaluación de pares, que subió vacío.
+
+## Revision 2 (semana 14)
+
+| Instrumento | Peso | Nivel |
+|---|---|---|
+| Evidencias | 50% | Bueno |
+| BITACORA.md | 30% | Bueno |
+| Preguntas | 20% | Excelente |
+
+### Evidencias
+
+Semanas 10, 11 y 12 completas y el servidor corre con buffer RECHAZAR y contadores. Las
+decisiones están medidas: SJF baja la espera de 2090.88 a 1320.88 ms, BLOQUEAR tarda 40.6 s
+contra 5.7 s de RECHAZAR. De la semana 13 solo está el bloque 1 en la bitácora: no hay
+recibos, `pedidos.log` queda con una línea y no hay `strace.txt`.
+
+### BITACORA.md
+
+Semanas 10 a 12 con tablas llenas y buena explicación. En la tabla del buffer de la semana 12
+la fila "Sin límite" quedó con `[PEGA AQUÍ]` en tres columnas. La 13 tiene el bloque 1 (log
+vacío, descriptores, decisión de buffering) pero no el 2.
+
+### Preguntas
+
+- S11-02 (qué es una página y su tamaño en Linux): correcta.
+- S12-07 (tu servidor desapareció sin dejar log, qué revisas y en qué orden): correcta.
