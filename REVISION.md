@@ -79,3 +79,51 @@ vacío, descriptores, decisión de buffering) pero no el 2.
 
 - S11-02 (qué es una página y su tamaño en Linux): correcta.
 - S12-07 (tu servidor desapareció sin dejar log, qué revisas y en qué orden): correcta.
+
+### Calificacion final
+
+| Rubro | Peso | Calificación |
+|---|---|---|
+| **Prácticas** | **35%** | **85.98** |
+| Revisión 1 (semana 9) | 33% | 74.00 |
+| Revisión 1: evidencias | 50% | 60.00 (Suficiente) |
+| Revisión 1: bitácora | 30% | 80.00 (Bueno) |
+| Revisión 1: preguntas | 20% | 100.00 (Excelente) |
+| Revisión 2 (semana 14) | 34% | 84.00 |
+| Revisión 2: evidencias | 50% | 80.00 (Bueno) |
+| Revisión 2: bitácora | 30% | 80.00 (Bueno) |
+| Revisión 2: preguntas | 20% | 100.00 (Excelente) |
+| Revisión 3 (semana 17) | 33% | 100.00 |
+| **Proyecto integrador** | **50%** | **89.86** |
+| Revisión 1 (semana 9) | 33% | 29.00 |
+| Revisión 1: evidencias del equipo | 45% | 0.00 (Insuficiente) |
+| Revisión 1: bitácora del equipo | 25% | 0.00 (Insuficiente) |
+| Revisión 1: tus preguntas | 20% | 100.00 (Excelente) |
+| Revisión 1: autoevaluación de tus compañeros | 10% | 90.00 |
+| Revisión 2 (semana 14) | 34% | 80.00 |
+| Revisión 2: evidencias del equipo | 45% | 80.00 (Bueno) |
+| Revisión 2: bitácora del equipo | 25% | 60.00 (Suficiente) |
+| Revisión 2: tus preguntas | 20% | 100.00 (Excelente) |
+| Revisión 2: autoevaluación de tus compañeros | 10% | 90.00 |
+| Revisión 3 (semana 17) | 33% | 100.00 |
+| Asistencia | 10% | 100.00 |
+| Actividades integradoras | 5% | 100.00 |
+| **Final** | | **90.02** |
+
+```
+Prácticas  = 0.33 * Revisión 1 + 0.34 * Revisión 2 + 0.33 * Revisión 3
+           = 0.33 * 74.00 + 0.34 * 84.00 + 0.33 * 100.00 = 85.98
+
+Integrador = la mayor de estas dos:
+  con las 3 revisiones: 0.33 * 29.00 + 0.34 * 80.00 + 0.33 * 100.00 = 69.77
+  sin la revisión 1:    (0.34 * 80.00 + 0.33 * 100.00) / 0.67 = 89.86
+           = 89.86
+
+Final = 0.35 * Prácticas + 0.50 * Proyecto integrador
+      + 0.10 * Asistencia + 0.05 * Actividades integradoras
+
+Final = 0.35 * 85.98 + 0.50 * 89.86 + 0.10 * 100.00 + 0.05 * 100.00
+      = 90.02
+```
+
+En el integrador, las preguntas que cuentan son las tuyas (las mismas de tus prácticas), no las de tus compañeros. Y se toma la mejor de las dos opciones: con la revisión 1 o sin ella.
